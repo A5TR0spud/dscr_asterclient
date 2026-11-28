@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dkmx0p5bvnjve"]
 
-[ext_resource type="Script" uid="uid://gtpqlwktlalr" path="res://Scripts/FilteredLineEdit.gd" id="1_7a1j1"]
+[ext_resource type="Script" uid="uid://gtpqlwktlalr" path="res://Scripts/NodeTypes/FilteredLineEdit.gd" id="1_7a1j1"]
 [ext_resource type="Script" uid="uid://nu6tjra0cn44" path="res://Scenes/Common/number_edit.gd" id="1_v2rx5"]
 
 [node name="NumberEdit" type="HBoxContainer" unique_id=256041095]

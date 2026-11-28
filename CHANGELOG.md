@@ -4,6 +4,7 @@
 
 ### Additions
 
+* Added Français/French translations by Mii (@itsmii_ on Discord)! Hell yeah!
 * Multiple renders (|-53) can be in each transmission
 
 ### Changes
@@ -14,11 +15,13 @@
 * Dictionary is now in DSCR mode by default
   * Signals will no longer be parsed if they are undefined
 * All volume labels are now clickable
+* Reduced Excessive Use of Title-case in English UI
 
 ### Fixes
 
 * Taskbar now shows normal instead of 0% when connected (Sugar)
 * Aligned center of rendered grid lines rather than edges to a grid size of 8x8 (Sugar)
+* Fixed double-quotes (") breaking tooltips thus spamming text that should be invisible
 
 ## 0.10.7.2
 

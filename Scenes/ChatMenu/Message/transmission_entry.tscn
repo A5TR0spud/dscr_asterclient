@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://7gga31jeosxl" path="res://Localization/LocaleNode.gd" id="4_527wi"]
 [ext_resource type="StyleBox" uid="uid://4hbvf66ek6pl" path="res://Styling/transmission_indent.tres" id="5_ulijb"]
 [ext_resource type="Script" uid="uid://c81wheph0v6l6" path="res://Scenes/ChatMenu/custom_underline_bold.gd" id="6_cjghy"]
+[ext_resource type="Script" uid="uid://ccpwpm7jeujcx" path="res://Scripts/NodeTypes/RichLabelEscapedHint.gd" id="6_vokgg"]
 [ext_resource type="PackedScene" uid="uid://cto24hb8qmf3w" path="res://Scenes/ReferenceTab/color_reference.tscn" id="7_ssv51"]
 [ext_resource type="PackedScene" uid="uid://dh3a6lfi6lj5o" path="res://Scenes/Song/audiater_node.tscn" id="8_cyuvh"]
 [ext_resource type="PackedScene" uid="uid://bcqkh2yjqiert" path="res://Scenes/Images/visualizer_node.tscn" id="9_xa35g"]
@@ -120,7 +121,7 @@ theme_override_styles/separator = ExtResource("5_ulijb")
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Message" type="RichTextLabel" parent="Body/Corpus" unique_id=1518872245]
+[node name="Message" type="RichTextLabel" parent="Body/Corpus" unique_id=1040925455]
 layout_mode = 2
 size_flags_horizontal = 3
 localize_numeral_system = false
@@ -133,6 +134,8 @@ fit_content = true
 meta_underlined = false
 hint_underlined = false
 selection_enabled = true
+script = ExtResource("6_vokgg")
+metadata/_custom_type_script = "uid://ccpwpm7jeujcx"
 
 [node name="CustomEffectsInstallerNode" type="Node" parent="Body/Corpus/Message" unique_id=438355690]
 script = ExtResource("6_cjghy")

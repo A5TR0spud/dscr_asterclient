@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bx77kcm12yq8h" path="res://Scenes/SettingsMenu/settings_tab.gd" id="1_0yg8b"]
 [ext_resource type="PackedScene" uid="uid://dnd1u3xl3gie1" path="res://Scenes/SettingsMenu/setting_entry.tscn" id="3_0yg8b"]
 [ext_resource type="AudioStream" uid="uid://q27rk7sfk50e" path="res://Assets/Sounds/dial.ogg" id="3_nlym6"]
-[ext_resource type="Script" uid="uid://dbvyvpj6id1sv" path="res://Scripts/ConfirmationButton.gd" id="5_2xmuf"]
+[ext_resource type="Script" uid="uid://dbvyvpj6id1sv" path="res://Scripts/NodeTypes/ConfirmationButton.gd" id="5_2xmuf"]
 [ext_resource type="Script" uid="uid://7gga31jeosxl" path="res://Localization/LocaleNode.gd" id="5_gal0n"]
 [ext_resource type="PackedScene" uid="uid://c1h04iufkd28w" path="res://Scenes/CallsignPicker/callsign_node.tscn" id="5_qann0"]
 [ext_resource type="PackedScene" uid="uid://bw4nasduhbqkb" path="res://Scenes/Common/bool_toggle_button.tscn" id="6_qann0"]
@@ -12,7 +12,6 @@
 allow_folding_all = true
 
 [node name="SettingsTab" type="VBoxContainer" unique_id=1649791393 node_paths=PackedStringArray("formatting", "do_bbcode", "color_ref_group", "color_ref", "truncate", "font_size", "undef_setting", "number_sep_setting", "right_sidebar", "parsebar", "pipe_escape", "confetti_setting", "ui_stretch", "ui_scale", "color_edit", "color_sample", "low_contrast", "app_attention", "sound_slider", "music_slider", "sound_sample", "music_sample", "music_parent", "ping_slider", "default_image_visible", "crunch_image", "invert_pitch", "invert_yaw", "invert_zoom", "image_setting_group", "callsign_backup", "callsign_failsafe")]
-anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2

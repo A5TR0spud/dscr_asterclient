@@ -372,7 +372,7 @@ static func signals_to_words(input: Array, do_whitespace_format: bool = false, c
 						if SettingsHandler.use_m0_ui and support_m0 and _notes.right(1).strip_edges():
 							_notes += " "
 						_notes += Localizer.translate("TRUNCATION")
-					hint += "\n" + _notes.replace("\"", "''")
+					hint += "\n" + _notes
 				color = calc_desc_color(desc.get(color_key))
 		elif is_number:
 			word = str(sig)
@@ -422,7 +422,7 @@ static func signals_to_words(input: Array, do_whitespace_format: bool = false, c
 			if do_clickable and is_signal:
 				o += "[url=" + str(sig) + "]"
 			if do_hint and hint:
-				o += str("[hint=\"", hint ,"\"]")
+				o += str("[hint=\"", AutocompleteManager.encode_special_chars(hint) ,"\"]")
 			if do_appearance_format:
 				if bold:
 					o += "[b]"

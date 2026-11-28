@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c3qmqbpvgdp8f" path="res://Scenes/SourcesMenu/websocket_entry.gd" id="1_cp446"]
 [ext_resource type="Script" uid="uid://7gga31jeosxl" path="res://Localization/LocaleNode.gd" id="2_75ije"]
-[ext_resource type="Script" uid="uid://dbvyvpj6id1sv" path="res://Scripts/ConfirmationButton.gd" id="3_bmpdh"]
+[ext_resource type="Script" uid="uid://dbvyvpj6id1sv" path="res://Scripts/NodeTypes/ConfirmationButton.gd" id="3_bmpdh"]
 
 [node name="WebsocketEntry" type="VBoxContainer" unique_id=1674375786]
 anchors_preset = 15

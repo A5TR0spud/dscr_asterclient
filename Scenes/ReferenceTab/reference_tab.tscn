@@ -4,11 +4,11 @@
 [ext_resource type="Script" uid="uid://cpdqgtv6o5dp" path="res://Scenes/ReferenceTab/reference_tab.gd" id="1_k3cvq"]
 [ext_resource type="Script" uid="uid://7gga31jeosxl" path="res://Localization/LocaleNode.gd" id="2_jk0c3"]
 [ext_resource type="PackedScene" uid="uid://ebnh5oxmelbl" path="res://Scenes/ReferenceTab/periodic_table.tscn" id="4_cydeu"]
-[ext_resource type="Script" uid="uid://v8wj07p1qiel" path="res://Scripts/Fit_By_Parent.gd" id="4_nqcgi"]
+[ext_resource type="Script" uid="uid://v8wj07p1qiel" path="res://Scripts/NodeTypes/Fit_By_Parent.gd" id="4_nqcgi"]
 [ext_resource type="Script" uid="uid://cwy0rhlrtctmt" path="res://Scenes/ReferenceTab/unit_conversion.gd" id="4_vb677"]
-[ext_resource type="Script" uid="uid://daa7cp85f4qgs" path="res://Scripts/NumberEdit.gd" id="5_vb677"]
+[ext_resource type="Script" uid="uid://daa7cp85f4qgs" path="res://Scripts/NodeTypes/NumberEdit.gd" id="5_vb677"]
 [ext_resource type="Script" uid="uid://dqvp5kv0ktkp4" path="res://Scenes/ReferenceTab/base_conversion.gd" id="6_f6m34"]
-[ext_resource type="Script" uid="uid://gtpqlwktlalr" path="res://Scripts/FilteredLineEdit.gd" id="6_n1kvl"]
+[ext_resource type="Script" uid="uid://gtpqlwktlalr" path="res://Scripts/NodeTypes/FilteredLineEdit.gd" id="6_n1kvl"]
 
 [node name="ReferenceTab" type="PanelContainer" unique_id=834008978]
 anchors_preset = 15

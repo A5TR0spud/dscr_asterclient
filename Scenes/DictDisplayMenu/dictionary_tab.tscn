@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://bqmlmpukp04k2" path="res://Scenes/DictDisplayMenu/dict_count_label.gd" id="3_1mk6h"]
 [ext_resource type="Script" uid="uid://b6d5ucfwdeqjh" path="res://Scenes/DictDisplayMenu/dictionary_display.gd" id="3_b08ua"]
 [ext_resource type="Script" uid="uid://cyqng7nb5maao" path="res://Scenes/DictDisplayMenu/new_signal_button.gd" id="5_b08ua"]
-[ext_resource type="Script" uid="uid://gtpqlwktlalr" path="res://Scripts/FilteredLineEdit.gd" id="6_b08ua"]
+[ext_resource type="Script" uid="uid://gtpqlwktlalr" path="res://Scripts/NodeTypes/FilteredLineEdit.gd" id="6_b08ua"]
 
 [node name="DictionaryTab" type="VBoxContainer" unique_id=1745367524]
 anchors_preset = 15

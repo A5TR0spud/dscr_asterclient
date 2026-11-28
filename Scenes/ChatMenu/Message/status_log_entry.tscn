@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://7gga31jeosxl" path="res://Localization/LocaleNode.gd" id="3_e0rju"]
 [ext_resource type="StyleBox" uid="uid://4hbvf66ek6pl" path="res://Styling/transmission_indent.tres" id="4_4wbxh"]
 [ext_resource type="Script" uid="uid://c81wheph0v6l6" path="res://Scenes/ChatMenu/custom_underline_bold.gd" id="5_loymf"]
+[ext_resource type="Script" uid="uid://ccpwpm7jeujcx" path="res://Scripts/NodeTypes/RichLabelEscapedHint.gd" id="5_pnqcd"]
 
 [node name="StatusLogEntry" type="VBoxContainer" unique_id=822668353]
 anchors_preset = 15
@@ -53,7 +54,7 @@ theme_override_styles/separator = ExtResource("4_4wbxh")
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Message" type="RichTextLabel" parent="Body/Corpus" unique_id=698847018]
+[node name="Message" type="RichTextLabel" parent="Body/Corpus" unique_id=22046454]
 layout_mode = 2
 size_flags_horizontal = 3
 localize_numeral_system = false
@@ -68,6 +69,8 @@ autowrap_mode = 2
 meta_underlined = false
 hint_underlined = false
 selection_enabled = true
+script = ExtResource("5_pnqcd")
+metadata/_custom_type_script = "uid://ccpwpm7jeujcx"
 
 [node name="CustomEffectsInstallerNode" type="Node" parent="Body/Corpus/Message" unique_id=1775524200]
 script = ExtResource("5_loymf")

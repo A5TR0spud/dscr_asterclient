@@ -9,23 +9,23 @@ BUTTON_DSMIDI,-577 -38,,DSMIDI,DSMIDI,DSMIDI
 BUTTON_LANG,-195 -174,,Change language,Zmiana języka,Changer la langue
 BUTTON_SCROLL,-119 -43,,Return to bottom,Przewiń w dół,Revenir en bas
 PLACEHOLDER_ENTRY,-43 -38,,Enter message here…,Wpisz wiadomość…,Envoyer un message
-SIGNAL_NAME,-42,,Signal Name,Hasło,Mot
+SIGNAL_NAME,-42,,Name,Hasło,Mot
 SIGNAL_NUMBER,-237,,Frequency,Sygnał,Signal
 TIME_AGO_HSEC,{0} -69 -118 -121,yes,{0} He-6 half-life ago,{0} He-6 sekundę temu,Il y a {0} demi-vie d’He-6
 ,,,{0} He-6 half-lifes ago,{0} He-6 sekundy temu,Il y a {0} demi-vies d’He-6
 ,,,,{0} He-6 sekund temu,
 DICT_HEADER,-237 -174,,Dictionary,Słownik,Dictionnaire
-DICT_DEFAULT,-124,,Default Formatting,Domyślne formatowanie,Formatage par défaut
-DICT_NUMBER,-11,,Numbers,Formatowanie liczb,Nombres
+DICT_DEFAULT,-124,,Default formatting,Domyślne formatowanie,Formatage par défaut
+DICT_NUMBER,-11,,Number formatting,Formatowanie liczb,Nombres
 DICT_SEARCH_MAKE,-38 -77 -163,,Search or create,Wyszukaj lub stwórz,Chercher ou créer
 DICT_OPEN_FILE,-40,,Open file,Otwórz plik,Ouvrir le dossier
-USERS_HEADER,-130 -23 -4 {0},,Online Users: {0},Nadające stacje: {0},Utilisateurs connectés: {0}
+USERS_HEADER,-130 -23 -4 {0},,Online users: {0},Nadające stacje: {0},Utilisateurs connectés: {0}
 USERS_ONLINE,-119,,Online,Nadają teraz,En ligne
 USERS_NICKED,-123,,Nicknamed,Ksywki,Nommé.es
 USERS_NICK_IS,{0} -100,,{0} is,{0} to,{0} est
-USERS_UNNICKED,-111,,unnamed,bez nazwy,sans nom
+USERS_UNNICKED,-124,,unnamed,bez nazwy,sans nom
 SETTINGS_HEADER,-241 -174,,Settings,Ustawienia,Paramètres
-SETTINGS_DIRECTORY,-40 -174,,Change Save Directory,Zmień Miejsce Zapisu,Changer le dossier de sauvegarde
+SETTINGS_DIRECTORY,-40 -174,,Change save directory,Zmień Miejsce Zapisu,Changer le dossier de sauvegarde
 SETTINGS_RECONNECT,-241 0 -41,,Reconnect,Połącz ponownie,Se reconnecter
 SETTINGS_DO_WHITESPACE,-26 -14 -42 -190 -85 -100 -223 -216 -15 -4,,Follow dictionary whitespace?,Formatuj białe znaki,Formatage des espaces blancs
 SETTINGS_DEFAULT_IMAGE,-26 -14 -104 -149 -53 -163 -85 -15 -4,,Show images by default?,Wyświetl obrazy domyślnie,Affichage des images par défaut
@@ -56,9 +56,9 @@ SETTINGS_USE_AT_UNDEF,-26 -14 -124 -42 -100 @UNDEF -15 -4,,Should unknown words 
 SETTINGS_THEME_COLOR,-110 -54 -100,,Theme color,Schemat kolorów,Couleur du thème
 SUBMIT,-174,,Submit,Zapisz,Confirmer
 CANCEL,-29,,Cancel,Cofnij zmiany,Annuler
-SETTINGS_VOLUME_SYSTEM,-115 -167 -39 -22 -100,,System Volume,Głośność ogólna,Volume système
-SETTINGS_VOLUME_MUSIC,-577 -167 -39 -22 -100,,Music Volume,Głośność muzyki,Volume musique
-SETTINGS_VOLUME_PING,-130 -128 -11 -167 -39 -22 -100,,Ping Volume,Głośność wzmianek,Volume notifications
+SETTINGS_VOLUME_SYSTEM,-115 -167 -39 -22 -100,,System volume,Głośność ogólna,Volume système
+SETTINGS_VOLUME_MUSIC,-577 -167 -39 -22 -100,,Music volume,Głośność muzyki,Volume musique
+SETTINGS_VOLUME_PING,-130 -128 -11 -167 -39 -22 -100,,Ping volume,Głośność wzmianek,Volume notifications
 SETTINGS_VOLUME_ZERO,-111,,Muted,Wycisz,Muet
 SETTINGS_VOLUME_DEFAULT,-114,,Default,Domyślna,Par défaut
 SETTINGS_VOLUME_LOUD,-108,,Loud,Wysoka,Fort
@@ -121,9 +121,9 @@ FORMAT_DOUBLE,2 -108 -190,,Double newline,podwójna linia,Saut de ligne
 FORMAT_ATTRACT,1 -189,,Remove space,usuń spację,Enlever un espace
 DICT_EDIT_BREAK,-26 -14 2 -229 -42 -122 1 -108 -190 -15 -4,,Break on double?,Złam po podwojeniu?,Fin de ligne si doublon
 DICT_EDIT_INDENTATION,-42 -86 -190,,Indentation:,Wcięcie:,Indentation
-DICT_EDIT_NO_INDENT,-38 -29 -85,,None,zachowaj,Aucune
-DICT_EDIT_INDENT,-38 -85,,Indent,zwiększ wcięcie,Indenter
-DICT_EDIT_DEDENT,-88 -85,,Dedent,zmniejsz wcięcie,Désindenter
+DICT_EDIT_NO_INDENT,-38 -29 -85,,none,zachowaj,Aucune
+DICT_EDIT_INDENT,-38 -85,,indent,zwiększ wcięcie,Indenter
+DICT_EDIT_DEDENT,-88 -85,,dedent,zmniejsz wcięcie,Désindenter
 DICT_EDIT_BOLD,-42 -22 -100,,Bold?,Wytłuść?,Gras
 DICT_EDIT_NO_BOLD,-114,,No,nie,Non
 DICT_EDIT_YES_BOLD,-108,,Yes,tak,Oui
@@ -159,8 +159,8 @@ DICT_OTHER,-223,,Other,Inny,Autre
 SOURCE_DICT_HEADER,-42,,Dictionaries,Słowniki,Dictionnaires
 SOURCE_DICT_PLACEHOLD,-237,,Name dictionary…,Nazwij słownik…,Nommez le dictionnaire…
 TAB_SOURCES,-40,,Sources,Źródła,Sources
-DICT_COUNT,-42 -23 -4 {0},yes,{0} Defined Signal,Zdefiniowano {0} hasło,{0} signal défini
-,,,{0} Defined Signals,Zdefiniowano {0} hasła,{0} signaux définis
+DICT_COUNT,-42 -23 -4 {0},yes,{0} defined signal,Zdefiniowano {0} hasło,{0} signal défini
+,,,{0} defined signals,Zdefiniowano {0} hasła,{0} signaux définis
 ,,,,Zdefiniowano {0} haseł,
 LIBRARY_SEARCH,-163,,Search…,Wyszukaj…,Chercher…
 CHAT_CHANNEL,{0},,{0},{0},{0}
@@ -174,12 +174,12 @@ TAB_REFERENCES,-208,,Reference,Ściągawka,Rappels
 REFERENCE_COLOR,-44 0 -54,,Octoid Spectrum,spektrum kolorów,Spectre des couleurs
 REFERENCE_PD,-55 -19,,Periodic Table of Elements,Układ okresowy pierwiastków,Tableau périodique des éléments
 SETTINGS_ELEMENTS_IN_M0,-26 -14 -130 -55 -29 -2 -2 -44 0 -55 -15 -4,,Note: this text is inaccessible in non-m0,,Note: ce texte est inaccessible hors Météorois
-REFERENCE_PD_ATOMIC_NUMBER,{0} -60,yes,{0} Proton,liczba atomowa {0},{0} proton
-,,,{0} Protons,liczba atomowa {0},{0} protons
+REFERENCE_PD_ATOMIC_NUMBER,{0} -60,yes,{0} proton,liczba atomowa {0},{0} proton
+,,,{0} protons,liczba atomowa {0},{0} protons
 ,,,,liczba atomowa {0},
-REFERENCE_PD_STP_SOLID,-139 -3 -165,,Solid @ STP,ciało stałe,Solide (CNTP)
-REFERENCE_PD_STP_LIQUID,-139 -3 -166,,Liquid @ STP,ciecz,Liquide (CNTP)
-REFERENCE_PD_STP_GAS,-139 -3 -167,,Gas @ STP,gaz,Gaz (CNTP)
+REFERENCE_PD_STP_SOLID,-139 -3 -165,,Solid (STP),ciało stałe,Solide (CNTP)
+REFERENCE_PD_STP_LIQUID,-139 -3 -166,,Liquid (STP),ciecz,Liquide (CNTP)
+REFERENCE_PD_STP_GAS,-139 -3 -167,,Gas (STP),gaz,Gaz (CNTP)
 REFERENCE_PD_METAL,-188 -30 -164 -39 -216,,Metal,metal,Métal
 REFERENCE_PD_METALLOID,-188 -30 -164 -39 -145 -85,,Metalloid,półmetal,Métalloïde
 REFERENCE_PD_NONMETAL,-188 -30 -164 -39 -216 -29,,Nonmetal,niemetal,Non-métal
@@ -189,91 +189,91 @@ REFERENCE_PD_DIATOMIC,-57 -14 2 -229 -56 -15,,Diatomic,dwuatomowy,Diatomique
 REF_M0,-44 0,,Meteorite Message 0,Meteoryt 0,Météorite 0
 REF_UNITS,-68,,Units,Jednostki,Unités
 REF_UNIT_LENGTHS,-20,,Lengths,Długość,Longueurs
-REF_UNIT_AKERMETER,-73,yes,Octoid Meter,ośmiometr,Octo-mètre
-,,,Octoid Meters,ośmiometry,Octo-mètres
+REF_UNIT_AKERMETER,-73,yes,octoid meter,ośmiometr,Octo-mètre
+,,,octoid meters,ośmiometry,Octo-mètres
 ,,,,ośmiometrów,
-REF_UNIT_CENTIMETER,-130 -197 -68 100 -8,yes,Centimetre,centymetr,Centimètre
-,,,Centimetres,centymetry,Centimètres
+REF_UNIT_CENTIMETER,-130 -197 -68 100 -8,yes,centimetre,centymetr,Centimètre
+,,,centimetres,centymetry,Centimètres
 ,,,,centymetrów,
-REF_UNIT_METER,-130 -197 -68,yes,Metric Metre,metr,Mètre
-,,,Metric Metres,metry,Mètres
+REF_UNIT_METER,-130 -197 -68,yes,metric metre,metr,Mètre
+,,,metric metres,metry,Mètres
 ,,,,metrów,
-REF_UNIT_LIGHT_ASEC,-72,yes,Octoid Lightsecond,ośmiosekunda świetlna,Octo-seconde-lumière
-,,,Octoid Lightseconds,ośmiosekundy świetlne,Octo-secondes-lumière
+REF_UNIT_LIGHT_ASEC,-72,yes,light-octoidsecond,ośmiosekunda świetlna,Octo-seconde-lumière
+,,,light-octoidseconds,ośmiosekundy świetlne,Octo-secondes-lumière
 ,,,,ośmiosekund świetlnych,
-REF_UNIT_LIGHTSEC,-67 -130 -69 -6,yes,Lightsecond,sekunda świetlna,Seconde-lumière
-,,,Lightseconds,sekundy świetlne,Secondes-lumière
+REF_UNIT_LIGHTSEC,-67 -130 -69 -6,yes,lightsecond,sekunda świetlna,Seconde-lumière
+,,,lightseconds,sekundy świetlne,Secondes-lumière
 ,,,,sekund świetlnych,
-REF_UNIT_AU,-139 -90 -91,y,Astronomical Unit,jednostka astronomiczna,Unité astronomique
-,,,Astronomical Units,jednostki astronomiczne,Unités astronomiques
+REF_UNIT_AU,-139 -90 -91,y,astronomical unit,jednostka astronomiczna,Unité astronomique
+,,,astronomical units,jednostki astronomiczne,Unités astronomiques
 ,,,,jednostek astronomicznych,
-REF_UNIT_LIGHTYEAR,-67 -139 -90 -92 -65 -6,y,Lightyear,rok świetlny,Année-lumière
-,,,Lightyears,lata świetlne,Années-lumière
+REF_UNIT_LIGHTYEAR,-67 -139 -90 -92 -65 -6,y,lightyear,rok świetlny,Année-lumière
+,,,lightyears,lata świetlne,Années-lumière
 ,,,,lat świetlnych,
-REF_UNIT_FOOT,-130 -158,y,Foot,stopa,Pied
-,,,Feet,stopy,Pieds
+REF_UNIT_FOOT,-130 -158,y,foot,stopa,Pied
+,,,feet,stopy,Pieds
 ,,,,stóp,
-REF_UNIT_INCH,-130 -158 12 -8,y,Inch,cal,Pouce
-,,,Inches,cale,Pouces
+REF_UNIT_INCH,-130 -158 12 -8,y,inch,cal,Pouce
+,,,inches,cale,Pouces
 ,,,,cali,
-REF_UNIT_MILE,1000 -219 -158,y,Mile,mila,Mille
-,,,Miles,mile,Milles
+REF_UNIT_MILE,1000 -219 -158,y,mile,mila,Mille
+,,,miles,mile,Milles
 ,,,,mil,
 REF_UNIT_DURATIONS,-65 -20,,Durations,Czas,Durées
-REF_UNIT_HESEC,-69,t,He-6 Half-life,okres półtrwania He-6,Demi-vie d’He-6
-,,,He-6 Half-lifes,okresy półtrwania He-6,Demi-vies d’He-6
+REF_UNIT_HESEC,-69,t,He-6 half-life,okres półtrwania He-6,Demi-vie d’He-6
+,,,He-6 half-lifes,okresy półtrwania He-6,Demi-vies d’He-6
 ,,,,okresów półtrwania He-6,
-REF_UNIT_SECOND,-130 -69,t,Second,sekunda,Seconde
-,,,Seconds,sekundy,Secondes
+REF_UNIT_SECOND,-130 -69,t,second,sekunda,Seconde
+,,,seconds,sekundy,Secondes
 ,,,,sekund,
-REF_UNIT_MINUTE,60 -130 -69,t,Minute,minuta,Minute
-,,,Minutes,minuty,Minutes
+REF_UNIT_MINUTE,60 -130 -69,t,minute,minuta,Minute
+,,,minutes,minuty,Minutes
 ,,,,minut,
-REF_UNIT_HOUR,3600 -130 -69,t,Hour,godzina,Heure
-,,,Hours,godziny,Heures
+REF_UNIT_HOUR,3600 -130 -69,t,hour,godzina,Heure
+,,,hours,godziny,Heures
 ,,,,godzin,
-REF_UNIT_DAY,-139 -139 -92,t,Earth Day,doba,Jour solaire terrestre
-,,,Earth Days,doby,Jours solaires terrestres
+REF_UNIT_DAY,-139 -139 -92,t,terran day,doba,Jour solaire terrestre
+,,,terran days,doby,Jours solaires terrestres
 ,,,,dób,
-REF_UNIT_OCTMONTH,-71,t,Octoid Moon-month,ośmiomiesiąc,Octo-mois lunaire
-,,,Octoid Moon-months,ośmiomiesięce,Octo-mois lunaires
+REF_UNIT_OCTMONTH,-71,t,octoid moon-month,ośmiomiesiąc,Octo-mois lunaire
+,,,octoid moon-months,ośmiomiesięce,Octo-mois lunaires
 ,,,,ośmiomiesięcy,
-REF_UNIT_OCTYEAR,-70,t,Octoid Year,ośmiorok,Octo-année
-,,,Octoid Years,ośmiolata,Octo-années
+REF_UNIT_OCTYEAR,-70,t,octoid year,ośmiorok,Octo-année
+,,,octoid years,ośmiolata,Octo-années
 ,,,,ośmiolat,
-REF_UNIT_YEAR,-139 -90 -92,t,Earth Year,rok,Année terrestre
-,,,Earth Years,lata,Années terrestres
+REF_UNIT_YEAR,-139 -90 -92,t,terran year,rok,Année terrestre
+,,,terran years,lata,Années terrestres
 ,,,,lat,
 REF_UNIT_MASSES,-74,,Masses,Masa,Masses
-REF_UNIT_AKERGRAM,-75,t,Octoid Gram,ośmiogram,Octo-gramme
-,,,Octoid Grams,ośmiogramy,Octo-grammes
+REF_UNIT_AKERGRAM,-75,t,octoid gram,ośmiogram,Octo-gramme
+,,,octoid grams,ośmiogramy,Octo-grammes
 ,,,,ośmiogramów,
-REF_UNIT_KILOGRAM,-130 -197 -68,t,Metric Kilogram,kilogram,Kilogramme
-,,,Metric Kilograms,kilogramy,Kilogrammes
+REF_UNIT_KILOGRAM,-130 -197 -68,t,metric kilogram,kilogram,Kilogramme
+,,,metric kilograms,kilogramy,Kilogrammes
 ,,,,kilogramów,
-REF_UNIT_POUND,-130 -104 -151 -74 -68,t,Pound-mass,funt,Livre
-,,,Pound-masses,funty,Livres
+REF_UNIT_POUND,-130 -104 -151 -74 -68,t,pound-mass,funt,Livre
+,,,pound-masses,funty,Livres
 ,,,,funtów,
-REF_UNIT_STONE,16 -130 -104 -151 -74 -68,t,Stone,kamień,Stone
-,,,Stones,kamienie,Stone
+REF_UNIT_STONE,16 -130 -104 -151 -74 -68,t,stone,kamień,Stone
+,,,stones,kamienie,Stone
 ,,,,kamieni,
-REF_UNIT_SLUG,-104 -151 -30 -139 -189 -68,t,Slug,slug,Slug
-,,,Slugs,slug,Slugs
+REF_UNIT_SLUG,-104 -151 -30 -139 -189 -68,t,slug,slug,Slug
+,,,slugs,slug,Slugs
 ,,,,slug,
-REF_UNIT_TON,2240 -130 -104 -151 -74 -68,t,Long Ton,tona angielska,Long ton
-,,,Long Tons,tony angielskie,Long tons
+REF_UNIT_TON,2240 -130 -104 -151 -74 -68,t,long ton,tona angielska,Long ton
+,,,long tons,tony angielskie,Long tons
 ,,,,ton angielskich,
-REF_UNIT_SUPERMASS,-76,t,Octoid Planet,masa Ośmioplanety,Planète Octoïde
-,,,Octoid Planets,masy Ośmioplanety,Planètes Octoïdes
+REF_UNIT_SUPERMASS,-76,t,octoid planet,masa Ośmioplanety,Planète Octoïde
+,,,octoid planets,masy Ośmioplanety,Planètes Octoïdes
 ,,,,mas Ośmioplanety,
-REF_UNIT_EARTH,-139 -74,t,Terran Mass,masa Ziemi,Masse terrestre
-,,,Terran Masses,masy Ziemi,Masses terrestres
+REF_UNIT_EARTH,-139 -74,t,terran mass,masa Ziemi,Masse terrestre
+,,,terran masses,masy Ziemi,Masses terrestres
 ,,,,mas Ziemi,
-REF_UNIT_OCTSUN,-141 -74,t,Octoid Star,masa Ośmiogwiazdy,Étoile Octoïde
-,,,Octoid Stars,masy Ośmiogwiazdy,Étoiles Octoïdes
+REF_UNIT_OCTSUN,-141 -74,t,octoid star,masa Ośmiogwiazdy,Étoile Octoïde
+,,,octoid stars,masy Ośmiogwiazdy,Étoiles Octoïdes
 ,,,,mas Ośmiogwiazdy,
-REF_UNIT_SOL,-130 -90 -74,t,Solar Mass,masa Słońca,Masse solaire
-,,,Solar Masses,masy Słońca,Masses solaires
+REF_UNIT_SOL,-130 -90 -74,t,solar mass,masa Słońca,Masse solaire
+,,,solar masses,masy Słońca,Masses solaires
 ,,,,mas Słońca,
 REFERENCE_BASES,1 0 -4 -12,,Numerical Bases,Systemy liczbowe,Bases numériques
 SETTINGS_DO_PARSEBAR,-26 -14 -86 -42 -163 -145 -85 -43 -38 -121 -15 -4,,Show pre-parse bar?,Pokaż wstążkę wprowadzania,Barre de pré-analyse
@@ -292,8 +292,8 @@ SETTINGS_REQUIRE_PIPE_ESCAPE,-26 -14 -42 -11 -100 | -11 -15 -4,,Require “|” 
 SETTINGS_LOW_CONTRAST,-26 -14 -110 -54 -100 -117 -229 -15 -4,,Use low contrast?,Niski kontrast,Contraste faible
 SETTINGS_REQUEST_ATTENTION,-43 -218,,App icon requests attention?,Ikonka wymaga uwagi, Clignotement de l'icône
 SETTINGS_REQUEST_ATTENTION_NONE,-111,,Never,nigdy,Jamais
-SETTINGS_REQUEST_ATTENTION_PING,-130 -128,,Pings Only,po wzmiance,Notifications seulement
-SETTINGS_REQUEST_ATTENTION_ALWAYS,-110,,All Messages,po każdej wiadomości,Tous les messages
+SETTINGS_REQUEST_ATTENTION_PING,-130 -128,,Pings only,po wzmiance,Notifications seulement
+SETTINGS_REQUEST_ATTENTION_ALWAYS,-110,,All messages,po każdej wiadomości,Tous les messages
 IMAGE_PREVIOUS,-118,,<,‹,
 IMAGE_NEXT,-120,,>,›,
 IMAGE_CURRENT,{0} -2 {1},,{0}/{1},{0} z {1},
