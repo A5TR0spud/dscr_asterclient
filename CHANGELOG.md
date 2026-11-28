@@ -1,6 +1,6 @@
 # Versions
 
-## --WIP--
+## 0.11.0: 🇫🇷
 
 ### Additions
 
