@@ -14,7 +14,6 @@ config/name="DSCR Asterclient"
 config/version="0.11.1"
 config/tags=PackedStringArray("2d", "effort", "ui")
 run/main_scene="uid://bft3wuvruhqvw"
-run/enable_alt_space_menu=true
 config/auto_accept_quit=false
 config/features=PackedStringArray("4.7", "Forward Plus")
 run/max_fps=60
@@ -68,7 +67,6 @@ folder_colors={
 
 [gui]
 
-common/drag_threshold=0
 theme/custom="uid://c0reghmcwiqpy"
 
 [input]
