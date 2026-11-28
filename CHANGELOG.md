@@ -1,5 +1,11 @@
 # Versions
 
+## 0.11.1
+
+### Fixes
+
+* Fixed |-326
+
 ## 0.11.0: 🇫🇷
 
 ### Additions

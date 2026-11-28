@@ -144,17 +144,16 @@ func render_data(data: SignalRendering.VisualData):
 				# Z Scale/Shear
 				Vector3(0, 0, p.delta.y),
 				# Origin Position
-				Vector3(p.pos.x, p.pos.z, -p.pos.y)
+				SignalRendering.coord_m0_to_godot(p.pos)
 			))
 		else:
 			line_mesh.surface_begin(Mesh.PRIMITIVE_LINES)
 			line_mesh.surface_set_color(c)
-			line_mesh.surface_add_vertex(Vector3(p.x, p.z, -p.y))
+			line_mesh.surface_add_vertex(SignalRendering.coord_m0_to_godot(p.pos))
 			line_mesh.surface_set_color(c)
-			line_mesh.surface_add_vertex(Vector3(p.rx, p.rz, -p.ry))
+			line_mesh.surface_add_vertex(SignalRendering.coord_m0_to_godot(p.delta))
 			line_mesh.surface_end()
 	_viewport_res.call_deferred()
-	return true
 
 
 var _held_mouse_pos: Vector2

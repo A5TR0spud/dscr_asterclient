@@ -60,7 +60,7 @@ class VisualData:
 		elif parser.try_consume(SigDB.BOX) and SigDB.support_dscr(SigDB.BOX):
 			wip.type = SigDB.BOX
 		elif parser.try_consume(SigDB.RENDER_LINE) and SigDB.support_dscr(SigDB.RENDER_LINE):
-			wip.type = SigDB.RENDER
+			wip.type = SigDB.RENDER_LINE
 		else:
 			parser.try_consume(SigDB.RENDER_SPHERE)
 			wip.type = SigDB.RENDER_SPHERE
