@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://0q4nkiso04lb" path="res://Assets/Icons/LanguageIcons/polish.svg" id="4_vklgi"]
 [ext_resource type="Script" uid="uid://7gga31jeosxl" path="res://Localization/LocaleNode.gd" id="5_u0u3c"]
 [ext_resource type="Texture2D" uid="uid://du2f30xwpak8e" path="res://Assets/Icons/LanguageIcons/french.svg" id="6_nwb0m"]
+[ext_resource type="Texture2D" uid="uid://cidrfd2kf0phw" path="res://Assets/Icons/LanguageIcons/russian.svg" id="7_1lq1o"]
 
 [node name="LocaleMenu" type="PanelContainer" unique_id=1619317538]
 top_level = true
@@ -60,6 +61,7 @@ layout_mode = 2
 [node name="GridContainer" type="GridContainer" parent="CenterContainer/VBoxContainer/PanelContainer/VBoxContainer" unique_id=1682669321]
 layout_mode = 2
 size_flags_horizontal = 4
+columns = 2
 
 [node name="en" type="Button" parent="CenterContainer/VBoxContainer/PanelContainer/VBoxContainer/GridContainer" unique_id=1911974623]
 layout_mode = 2
@@ -82,6 +84,13 @@ theme_override_font_sizes/font_size = 24
 text = "Français"
 icon = ExtResource("6_nwb0m")
 
+[node name="ru" type="Button" parent="CenterContainer/VBoxContainer/PanelContainer/VBoxContainer/GridContainer" unique_id=1720051473]
+layout_mode = 2
+theme_override_constants/icon_max_width = 24
+theme_override_font_sizes/font_size = 24
+text = "Pусский"
+icon = ExtResource("7_1lq1o")
+
 [node name="Close" type="Button" parent="CenterContainer/VBoxContainer" unique_id=2095941556]
 layout_mode = 2
 size_flags_horizontal = 4
@@ -99,4 +108,5 @@ metadata/_custom_type_script = "uid://7gga31jeosxl"
 [connection signal="pressed" from="CenterContainer/VBoxContainer/PanelContainer/VBoxContainer/GridContainer/en" to="." method="_on_en_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/PanelContainer/VBoxContainer/GridContainer/pl" to="." method="_on_pl_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/PanelContainer/VBoxContainer/GridContainer/fr" to="." method="_on_fr_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/PanelContainer/VBoxContainer/GridContainer/ru" to="." method="_on_ru_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/Close" to="." method="_on_close_pressed"]

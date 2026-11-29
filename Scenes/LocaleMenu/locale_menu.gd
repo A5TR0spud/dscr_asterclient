@@ -2,7 +2,7 @@ extends PanelContainer
 class_name LocaleMenu
 
 static var instance: LocaleMenu
-const VALID_LANGUAGES: PackedStringArray = ["en", "pl", "fr"]
+const VALID_LANGUAGES: PackedStringArray = ["en", "pl", "fr", "ru"]
 @onready var m0: Button = $CenterContainer/VBoxContainer/PanelContainer/VBoxContainer/m0
 
 func _enter_tree():
@@ -36,3 +36,6 @@ func _on_pl_pressed():
 	
 func _on_fr_pressed():
 	_select("fr")
+
+func _on_ru_pressed():
+	_select("ru")

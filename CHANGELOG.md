@@ -2,6 +2,10 @@
 
 ## --WIP--
 
+### Additions
+
+* Added Pусский/Russian translations by Konstans (@konstans_ on Discord)! Hell yeah!
+
 ### Fixes
 
 * Notifications play again when tabbed out of chat (such as in the Library)
