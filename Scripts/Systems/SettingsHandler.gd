@@ -39,7 +39,7 @@ static var require_pipe_escape: bool = true
 static var low_contrast_mode: bool = true
 
 static func validate_and_set_language(code: String = language):
-	if code not in LocaleMenu.VALID_LANGUAGES:
+	if not LocaleMenu.is_lang_valid(code):
 		LocaleMenu.open()
 		return
 	language = code

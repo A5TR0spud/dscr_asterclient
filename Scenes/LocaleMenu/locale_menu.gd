@@ -2,13 +2,22 @@ extends PanelContainer
 class_name LocaleMenu
 
 static var instance: LocaleMenu
-const VALID_LANGUAGES: PackedStringArray = ["en", "pl", "fr", "ru"]
+static var _valid_languages: PackedStringArray = []
 @onready var m0: Button = $CenterContainer/VBoxContainer/PanelContainer/VBoxContainer/m0
+@onready var language_list: Control = $CenterContainer/VBoxContainer/PanelContainer/VBoxContainer/Langs
 
 func _enter_tree():
 	instance = self
 
+static func is_lang_valid(key: String) -> bool:
+	if key.is_empty():
+		return false
+	return key in _valid_languages
+
 func _ready():
+	for b: Button in language_list.get_children():
+		_valid_languages.append(b.name)
+		b.pressed.connect(_select.bind(b.name))
 	Main.instance.reload_settings.connect(refresh)
 
 func refresh():
@@ -27,15 +36,3 @@ func _on_m_0_toggled(toggled_on: bool):
 	SettingsHandler.use_m0_ui = toggled_on
 	SettingsHandler.save()
 	Main.on_localization_reload()
-
-func _on_en_pressed():
-	_select("en")
-
-func _on_pl_pressed():
-	_select("pl")
-	
-func _on_fr_pressed():
-	_select("fr")
-
-func _on_ru_pressed():
-	_select("ru")

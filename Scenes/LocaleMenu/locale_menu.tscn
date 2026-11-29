@@ -58,33 +58,33 @@ icon = ExtResource("1_g7jid")
 [node name="HSeparator" type="HSeparator" parent="CenterContainer/VBoxContainer/PanelContainer/VBoxContainer" unique_id=1055619994]
 layout_mode = 2
 
-[node name="GridContainer" type="GridContainer" parent="CenterContainer/VBoxContainer/PanelContainer/VBoxContainer" unique_id=1682669321]
+[node name="Langs" type="GridContainer" parent="CenterContainer/VBoxContainer/PanelContainer/VBoxContainer" unique_id=1682669321]
 layout_mode = 2
 size_flags_horizontal = 4
 columns = 2
 
-[node name="en" type="Button" parent="CenterContainer/VBoxContainer/PanelContainer/VBoxContainer/GridContainer" unique_id=1911974623]
+[node name="en" type="Button" parent="CenterContainer/VBoxContainer/PanelContainer/VBoxContainer/Langs" unique_id=1911974623]
 layout_mode = 2
 theme_override_constants/icon_max_width = 24
 theme_override_font_sizes/font_size = 24
 text = "English"
 icon = ExtResource("3_vklgi")
 
-[node name="pl" type="Button" parent="CenterContainer/VBoxContainer/PanelContainer/VBoxContainer/GridContainer" unique_id=1972945672]
+[node name="pl" type="Button" parent="CenterContainer/VBoxContainer/PanelContainer/VBoxContainer/Langs" unique_id=1972945672]
 layout_mode = 2
 theme_override_constants/icon_max_width = 24
 theme_override_font_sizes/font_size = 24
 text = "Polski"
 icon = ExtResource("4_vklgi")
 
-[node name="fr" type="Button" parent="CenterContainer/VBoxContainer/PanelContainer/VBoxContainer/GridContainer" unique_id=1868210333]
+[node name="fr" type="Button" parent="CenterContainer/VBoxContainer/PanelContainer/VBoxContainer/Langs" unique_id=1868210333]
 layout_mode = 2
 theme_override_constants/icon_max_width = 24
 theme_override_font_sizes/font_size = 24
 text = "Français"
 icon = ExtResource("6_nwb0m")
 
-[node name="ru" type="Button" parent="CenterContainer/VBoxContainer/PanelContainer/VBoxContainer/GridContainer" unique_id=1720051473]
+[node name="ru" type="Button" parent="CenterContainer/VBoxContainer/PanelContainer/VBoxContainer/Langs" unique_id=1720051473]
 layout_mode = 2
 theme_override_constants/icon_max_width = 24
 theme_override_font_sizes/font_size = 24
@@ -105,8 +105,4 @@ translations = Dictionary[StringName, String]({
 metadata/_custom_type_script = "uid://7gga31jeosxl"
 
 [connection signal="toggled" from="CenterContainer/VBoxContainer/PanelContainer/VBoxContainer/m0" to="." method="_on_m_0_toggled"]
-[connection signal="pressed" from="CenterContainer/VBoxContainer/PanelContainer/VBoxContainer/GridContainer/en" to="." method="_on_en_pressed"]
-[connection signal="pressed" from="CenterContainer/VBoxContainer/PanelContainer/VBoxContainer/GridContainer/pl" to="." method="_on_pl_pressed"]
-[connection signal="pressed" from="CenterContainer/VBoxContainer/PanelContainer/VBoxContainer/GridContainer/fr" to="." method="_on_fr_pressed"]
-[connection signal="pressed" from="CenterContainer/VBoxContainer/PanelContainer/VBoxContainer/GridContainer/ru" to="." method="_on_ru_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/Close" to="." method="_on_close_pressed"]
