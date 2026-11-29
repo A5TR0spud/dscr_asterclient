@@ -6,30 +6,30 @@
 	</style>
 	<g id="Layer 1">
 		<path id="Shape 8" fill-rule="evenodd" class="s0" d="m240 0v240h-240v-240z"/>
-		<path id="Shape 1" fill-rule="evenodd" class="s1" d="m120 0v120h-120v-120z"/>
-		<path id="Shape 5" fill-rule="evenodd" class="s2" d="m235 0h5v20l-70 70h-10v-15z"/>
+		<path id="Shape 1" fill-rule="evenodd" class="s1" d="m130 0v120h-130v-120z"/>
+		<path id="Shape 5" fill-rule="evenodd" class="s2" d="m240 0v20l-70 70h-20z"/>
 		<path id="Shape 6" fill-rule="evenodd" class="s1" d="m195 90l45-45v45z"/>
-		<path id="Shape 6 copy" fill-rule="evenodd" class="s1" d="m160 60v-60h60z"/>
-		<path id="Shape 5 copy" fill-rule="evenodd" class="s2" d="m160 150h15l65 65v25l-80-80z"/>
-		<path id="Shape 6 copy 2" fill-rule="evenodd" class="s1" d="m190 150l50 50v-50z"/>
-		<path id="Shape 6 copy 3" fill-rule="evenodd" class="s1" d="m160 185l55 55h-55z"/>
-		<path id="Shape 2" fill-rule="evenodd" class="s2" d="m120 140v20h-120v-20z"/>
-		<path id="Shape 2 copy" fill-rule="evenodd" class="s2" d="m120 180v20h-120v-20z"/>
-		<path id="Shape 2 copy 2" fill-rule="evenodd" class="s2" d="m120 220v20h-120v-20z"/>
-		<path id="Shape 3" fill-rule="evenodd" class="s2" d="m150 0v240h-30v-240z"/>
-		<path id="Shape 4" fill-rule="evenodd" class="s2" d="m240 100v40h-100v-40z"/>
-		<path id="Shape 7" fill-rule="evenodd" class="s0" d="m20 30c-5.53 0-10-4.47-10-10 0-5.53 4.47-10 10-10 5.53 0 10 4.47 10 10 0 5.53-4.47 10-10 10z"/>
-		<path id="Shape 7 copy" fill-rule="evenodd" class="s0" d="m20 70c-5.53 0-10-4.47-10-10 0-5.53 4.47-10 10-10 5.53 0 10 4.47 10 10 0 5.53-4.47 10-10 10z"/>
-		<path id="Shape 7 copy 2" fill-rule="evenodd" class="s0" d="m20 110c-5.53 0-10-4.47-10-10 0-5.53 4.47-10 10-10 5.53 0 10 4.47 10 10 0 5.53-4.47 10-10 10z"/>
-		<path id="Shape 7 copy 3" fill-rule="evenodd" class="s0" d="m60 30c-5.53 0-10-4.47-10-10 0-5.53 4.47-10 10-10 5.53 0 10 4.47 10 10 0 5.53-4.47 10-10 10z"/>
-		<path id="Shape 7 copy 4" fill-rule="evenodd" class="s0" d="m60 70c-5.53 0-10-4.47-10-10 0-5.53 4.47-10 10-10 5.53 0 10 4.47 10 10 0 5.53-4.47 10-10 10z"/>
-		<path id="Shape 7 copy 5" fill-rule="evenodd" class="s0" d="m60 110c-5.53 0-10-4.47-10-10 0-5.53 4.47-10 10-10 5.53 0 10 4.47 10 10 0 5.53-4.47 10-10 10z"/>
-		<path id="Shape 7 copy 6" fill-rule="evenodd" class="s0" d="m100 30c-5.53 0-10-4.47-10-10 0-5.53 4.47-10 10-10 5.53 0 10 4.47 10 10 0 5.53-4.47 10-10 10z"/>
-		<path id="Shape 7 copy 7" fill-rule="evenodd" class="s0" d="m100 70c-5.53 0-10-4.47-10-10 0-5.53 4.47-10 10-10 5.53 0 10 4.47 10 10 0 5.53-4.47 10-10 10z"/>
-		<path id="Shape 7 copy 8" fill-rule="evenodd" class="s0" d="m100 110c-5.53 0-10-4.47-10-10 0-5.53 4.47-10 10-10 5.53 0 10 4.47 10 10 0 5.53-4.47 10-10 10z"/>
-		<path id="Shape 7 copy 9" fill-rule="evenodd" class="s0" d="m80 90c-5.53 0-10-4.47-10-10 0-5.53 4.47-10 10-10 5.53 0 10 4.47 10 10 0 5.53-4.47 10-10 10z"/>
-		<path id="Shape 7 copy 10" fill-rule="evenodd" class="s0" d="m80 50c-5.53 0-10-4.47-10-10 0-5.53 4.47-10 10-10 5.53 0 10 4.47 10 10 0 5.53-4.47 10-10 10z"/>
-		<path id="Shape 7 copy 11" fill-rule="evenodd" class="s0" d="m40 90c-5.53 0-10-4.47-10-10 0-5.53 4.47-10 10-10 5.53 0 10 4.47 10 10 0 5.53-4.47 10-10 10z"/>
-		<path id="Shape 7 copy 12" fill-rule="evenodd" class="s0" d="m40 50c-5.53 0-10-4.47-10-10 0-5.53 4.47-10 10-10 5.53 0 10 4.47 10 10 0 5.53-4.47 10-10 10z"/>
+		<path id="Shape 6 copy" fill-rule="evenodd" class="s1" d="m150 80v-80h80z"/>
+		<path id="Shape 5 copy" fill-rule="evenodd" class="s2" d="m185 150l55 55v20l-75-75z"/>
+		<path id="Shape 6 copy 2" fill-rule="evenodd" class="s1" d="m195 150l45 45v-45z"/>
+		<path id="Shape 6 copy 3" fill-rule="evenodd" class="s1" d="m150 160l80 80h-80z"/>
+		<path id="Shape 2" fill-rule="evenodd" class="s2" d="m130 140v20h-130v-20z"/>
+		<path id="Shape 2 copy" fill-rule="evenodd" class="s2" d="m130 180v20h-130v-20z"/>
+		<path id="Shape 2 copy 2" fill-rule="evenodd" class="s2" d="m130 220v20h-130v-20z"/>
+		<path id="Shape 3" fill-rule="evenodd" class="s2" d="m140 0v240h-20v-240z"/>
+		<path id="Shape 4" fill-rule="evenodd" class="s2" d="m240 100v40h-110v-40z"/>
+		<path id="Shape 7" fill-rule="evenodd" class="s0" d="m20 30l-10-10 10-10 10 10z"/>
+		<path id="Shape 7 copy" fill-rule="evenodd" class="s0" d="m60 30l-10-10 10-10 10 10z"/>
+		<path id="Shape 7 copy 2" fill-rule="evenodd" class="s0" d="m100 30l-10-10 10-10 10 10z"/>
+		<path id="Shape 7 copy 3" fill-rule="evenodd" class="s0" d="m20 70l-10-10 10-10 10 10z"/>
+		<path id="Shape 7 copy 4" fill-rule="evenodd" class="s0" d="m60 70l-10-10 10-10 10 10z"/>
+		<path id="Shape 7 copy 5" fill-rule="evenodd" class="s0" d="m100 70l-10-10 10-10 10 10z"/>
+		<path id="Shape 7 copy 6" fill-rule="evenodd" class="s0" d="m20 110l-10-10 10-10 10 10z"/>
+		<path id="Shape 7 copy 7" fill-rule="evenodd" class="s0" d="m60 110l-10-10 10-10 10 10z"/>
+		<path id="Shape 7 copy 8" fill-rule="evenodd" class="s0" d="m100 110l-10-10 10-10 10 10z"/>
+		<path id="Shape 7 copy 9" fill-rule="evenodd" class="s0" d="m40 50l-10-10 10-10 10 10z"/>
+		<path id="Shape 7 copy 10" fill-rule="evenodd" class="s0" d="m80 50l-10-10 10-10 10 10z"/>
+		<path id="Shape 7 copy 11" fill-rule="evenodd" class="s0" d="m40 90l-10-10 10-10 10 10z"/>
+		<path id="Shape 7 copy 12" fill-rule="evenodd" class="s0" d="m80 90l-10-10 10-10 10 10z"/>
 	</g>
 </svg>

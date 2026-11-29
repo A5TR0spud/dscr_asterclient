@@ -1,0 +1,23 @@
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+	<style>
+		.s0 { fill: #ad1519 } 
+		.s1 { fill: #fabd00 } 
+		.s2 { fill: #e5d9df } 
+		.s3 { fill: #235795 } 
+	</style>
+	<g id="Layer 1">
+		<path id="Shape 8" fill-rule="evenodd" class="s0" d="m240 240h-240v-240h240z"/>
+		<path id="Shape 3" fill-rule="evenodd" class="s1" d="m240 60v120h-240v-120z"/>
+		<path id="Shape 9" fill-rule="evenodd" class="s0" d="m115 100h-60v55c0 8.28 6.72 15 15 15h30c8.28 0 15-6.72 15-15z"/>
+		<path id="Shape 9 copy" fill-rule="evenodd" class="s2" d="m115 100v35h-30v-35z"/>
+		<path id="Shape 9 copy 5" fill-rule="evenodd" class="s3" d="m145 160v10h-25v-10z"/>
+		<path id="Shape 9 copy 4" fill-rule="evenodd" class="s2" d="m140 110v45h-15v-45z"/>
+		<path id="Shape 9 copy 6" fill-rule="evenodd" class="s3" d="m50 160v10h-25v-10z"/>
+		<path id="Shape 11" fill-rule="evenodd" class="s0" d="m32.5 90h10c4.14 0 7.5 3.36 7.5 7.5l-7.5 7.5h-10l-7.5-7.5c0-4.14 3.36-7.5 7.5-7.5z"/>
+		<path id="Shape 11 copy" fill-rule="evenodd" class="s0" d="m127.5 90h10c4.14 0 7.5 3.36 7.5 7.5l-7.5 7.5h-10l-7.5-7.5c0-4.14 3.36-7.5 7.5-7.5z"/>
+		<path id="Shape 10" fill-rule="evenodd" class="s0" d="m67.5 70h35c6.9 0 12.5 5.6 12.5 12.5l-12.5 12.5c-6.9 0-35 0-35 0l-12.5-12.5c0-6.9 5.6-12.5 12.5-12.5z"/>
+		<path id="Shape 9 copy 7" fill-rule="evenodd" class="s2" d="m45 110v45h-15v-45z"/>
+		<path id="Shape 9 copy 2" fill-rule="evenodd" class="s1" d="m85 135v35h-15v-35z"/>
+		<path id="Shape 9 copy 3" fill-rule="evenodd" class="s2" d="m85 155l15 15h-30z"/>
+	</g>
+</svg>
