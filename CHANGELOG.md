@@ -1,5 +1,11 @@
 # Versions
 
+## --WIP--
+
+### Fixes
+
+* Notifications play again when tabbed out of chat (such as in the Library)
+
 ## 0.11.1
 
 ### Fixes

@@ -180,7 +180,8 @@ static func new_transmission(packet: PackedStringArray) -> void:
 		and (
 			not instance.get_window().has_focus() or
 			(get_active_channel().id != channel_id and get_active_channel().id != SigDB.CHANNEL_SKELETON_KEY) or
-			not channel.scroll_container.bottom_is_visible()
+			not channel.scroll_container.bottom_is_visible() or
+			not instance.is_visible_in_tree()
 		)
 		and channel_is_available(channel_id)
 	):
