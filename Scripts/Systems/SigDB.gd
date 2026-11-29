@@ -3,6 +3,26 @@ class_name SigDB
 static func support_dscr(sig: int) -> bool:
 	return DictionaryHandler.support_dscr and DictionaryHandler.contains_signal(sig)
 
+static func number_to_sig_string(num: float) -> String:
+	var o: String = ""
+	var neg: bool = num < 0
+	num = absf(num)
+	var integer_comp: int = int(num)
+	if neg:
+		o += "|-1 "
+	o += str(integer_comp)
+	var frac_comp: float = num - integer_comp
+	const precision: int = 10000
+	const inv_precision: float = 1.0 / precision
+	if frac_comp < inv_precision:
+		return o
+	var frac_string: String = str(roundi(frac_comp * precision))
+	while frac_string.ends_with("0"):
+		frac_string = frac_string.left(-1)
+	if frac_string:
+		o += " |-10 " + frac_string
+	return o
+
 #region Non-human
 ## DSCR command to stop viewing a channel
 const CHANNEL_LEAVE: int = -65533

@@ -4,44 +4,44 @@ TAB_LIBRARY,-43,,Library,Biblioteka,Bibliothèque,Библиотека
 TAB_DICT,-42,,Dictionary,Słownik,Dictionnaire,Словарь
 TAB_USERS,-130,,Users,Stacje,Utilisateurs,Контакты
 TAB_SETTINGS,-241,,Settings,Ustawienia,Paramètres,Настройки
-BUTTON_DSVE,-91,,DSVE,DSVE,DSVE,DSVE
-BUTTON_DSMIDI,-615,,DSMIDI,DSMIDI,DSMIDI,DSMIDI
-BUTTON_LANG,-369,,Change language,Zmiana języka,Changer la langue,Сменить Язык
-BUTTON_SCROLL,-162,,Return to bottom,Przewiń w dół,Revenir en bas,Вернуться вниз
-PLACEHOLDER_ENTRY,-81,,Enter message here…,Wpisz wiadomość…,Envoyer un message,Печатайте сообщение…
+BUTTON_DSVE,-53 -38,,DSVE,DSVE,DSVE,DSVE
+BUTTON_DSMIDI,-577 -38,,DSMIDI,DSMIDI,DSMIDI,DSMIDI
+BUTTON_LANG,-195 -174,,Change language,Zmiana języka,Changer la langue,Сменить Язык
+BUTTON_SCROLL,-119 -43,,Return to bottom,Przewiń w dół,Revenir en bas,Вернуться вниз
+PLACEHOLDER_ENTRY,-43 -38,,Enter message here…,Wpisz wiadomość…,Envoyer un message,Печатайте сообщение…
 SIGNAL_NAME,-42,,Name,Hasło,Mot,Название
 SIGNAL_NUMBER,-237,,Frequency,Sygnał,Signal,Частота
 TIME_AGO_HSEC,{0} -69 -118 -121,yes,{0} He-6 half-life ago,{0} He-6 sekundę temu,Il y a {0} demi-vie d’He-6,{0} полураспад He-6 назад
 ,,,{0} He-6 half-lifes ago,{0} He-6 sekundy temu,Il y a {0} demi-vies d’He-6,{0} полураспада He-6 назад
 ,,,,{0} He-6 sekund temu,,{0} полураспадов He-6 назад
-DICT_HEADER,-411,,Dictionary,Słownik,Dictionnaire,Словарь
+DICT_HEADER,-237 -174,,Dictionary,Słownik,Dictionnaire,Словарь
 DICT_DEFAULT,-124,,Default formatting,Domyślne formatowanie,Formatage par défaut,Формат по умолчанию
 DICT_NUMBER,-11,,Number formatting,Formatowanie liczb,Nombres,Формат чисел
-DICT_SEARCH_MAKE,-278,,Search or create,Wyszukaj lub stwórz,Chercher ou créer,Найти или создать
+DICT_SEARCH_MAKE,-38 -77 -163,,Search or create,Wyszukaj lub stwórz,Chercher ou créer,Найти или создать
 DICT_OPEN_FILE,-40,,Open file,Otwórz plik,Ouvrir le dossier,Открыть файл
 USERS_HEADER,-130 -23 -4 {0},,Online users: {0},Nadające stacje: {0},Utilisateurs connectés: {0},Контактов на связи: {0}
 USERS_ONLINE,-119,,Online,Nadają teraz,En ligne,На связи
 USERS_NICKED,-123,,Nicknamed,Ksywki,Nommé.es,Записанные
 USERS_NICK_IS,{0} -100,,{0} is,{0} to,{0} est,{0} -
 USERS_UNNICKED,-124,,unnamed,bez nazwy,sans nom,Неопознанный
-SETTINGS_HEADER,-415,,Settings,Ustawienia,Paramètres,Настройки
-SETTINGS_DIRECTORY,-214,,Change save directory,Zmień Miejsce Zapisu,Changer le dossier de sauvegarde,Изменить папку настроек
+SETTINGS_HEADER,-241 -174,,Settings,Ustawienia,Paramètres,Настройки
+SETTINGS_DIRECTORY,-40 -174,,Change save directory,Zmień Miejsce Zapisu,Changer le dossier de sauvegarde,Изменить папку настроек
 SETTINGS_RECONNECT,-241 0 -41,,Reconnect,Połącz ponownie,Se reconnecter,Переподключиться
-SETTINGS_DO_WHITESPACE,-915,,Follow dictionary whitespace?,Formatuj białe znaki,Formatage des espaces blancs,Использовать пробелы из словаря?
-SETTINGS_DEFAULT_IMAGE,-613,,Show images by default?,Wyświetl obrazy domyślnie,Affichage des images par défaut,Показывать картинки по умолчанию?
-SETTINGS_DO_BBCODE,-803,,Enable word styling?,Formatuj słowa,Formatage des mots,Включить стили у слов?
-SETTINGS_CRUNCH,-772,,Lower visual resolution?,Niższa rozdzielczość obrazów,Faible résolution des images,Понизить разрешение картинок?
-SETTINGS_COLOR_REF,-388,,Display |-54 color reference?,Ściągawka kolorów dla |-54,Rappel des couleurs pour |-54,Показывать цветовую подсказку у |-54?
+SETTINGS_DO_WHITESPACE,-26 -14 -42 -190 -85 -100 -223 -216 -15 -4,,Follow dictionary whitespace?,Formatuj białe znaki,Formatage des espaces blancs,Использовать пробелы из словаря?
+SETTINGS_DEFAULT_IMAGE,-26 -14 -104 -149 -53 -163 -85 -15 -4,,Show images by default?,Wyświetl obrazy domyślnie,Affichage des images par défaut,Показывать картинки по умолчанию?
+SETTINGS_DO_BBCODE,-26 -14 -42 -163 -100 -223 -216 -15 -4,,Enable word styling?,Formatuj słowa,Formatage des mots,Включить стили у слов?
+SETTINGS_CRUNCH,-26 -14 -53 -163 -158 -23 -100 -107 -109 -15 -4,,Lower visual resolution?,Niższa rozdzielczość obrazów,Faible résolution des images,Понизить разрешение картинок?
+SETTINGS_COLOR_REF,-42 -14 -54 -15 -163 -100,,Display |-54 color reference?,Ściągawka kolorów dla |-54,Rappel des couleurs pour |-54,Показывать цветовую подсказку у |-54?
 SETTINGS_COLOR_REF_NONE,-111,,No,brak,Non,Нет
-SETTINGS_COLOR_REF_INLINE,-211,,Inlined,koloruj tekst,Colorer le texte,В тексте
-SETTINGS_COLOR_REF_BOTTOM,-213,,Bottom,pod wiadomością,En dessous,Снизу
+SETTINGS_COLOR_REF_INLINE,-169 -42,,Inlined,koloruj tekst,Colorer le texte,В тексте
+SETTINGS_COLOR_REF_BOTTOM,-170 -43,,Bottom,pod wiadomością,En dessous,Снизу
 SETTINGS_COLOR_REF_TOGGLE,-54,,Color,Kolor,Couleur,Цвет
 SETTINGS_BOOL_TRUE,-27,,Yes,tak,Oui,Да
 SETTINGS_BOOL_FALSE,-28,,No,nie,Non,Нет
-SETTINGS_TRUNCATE,-189,,Words before truncation,sygnały przed skróceniem,Mots avant de tronquer,"Максисмум слов до ""…"""
-SETTINGS_SIGNAL_DISPLAY_FOLD,-205,,Signal Display,Format sygnałów,Formatage des signaux,Отображение сигналов
+SETTINGS_TRUNCATE,-42 -122 -25,,Words before truncation,sygnały przed skróceniem,Mots avant de tronquer,"Максисмум слов до ""…"""
+SETTINGS_SIGNAL_DISPLAY_FOLD,-42 -163,,Signal Display,Format sygnałów,Formatage des signaux,Отображение сигналов
 SETTINGS_INTERFACE_FOLD,-159,,Interface,Interfejs,Interface,Интерфейс
-SETTINGS_SOUNDS_FOLD,-369,,Audio,Dźwięk,Son,Звук
+SETTINGS_SOUNDS_FOLD,-167 -39 -163,,Audio,Dźwięk,Son,Звук
 SETTINGS_IMAGE_FOLD,-53,,Renders,Obrazy,Visuels,Модели
 TRUNCATION,-25,,…,…,…,…
 TRUNCATE_TOGGLE,-25,,Truncate,Skróć,Tronquer,Развернуть
@@ -49,40 +49,40 @@ IMAGE_TOGGLE,-53,,Visualize,Wizualizacja,Visualiser,Отобразить
 MUSIC_PLAY,-577,,Play,Odtwórz,Jouer,Старт
 MUSIC_STOP,-29,,Stop,Zatrzymaj,Arrêter,Стоп
 MUSIC_QUEUE,-5,,Queue,Dodaj do kolejki,Jouer après,В очередь
-SETTINGS_FONT_SIZE,-68,,Font size,Rozmiar czcionki,Taille de police,Размер текста
-SETTINGS_CANVAS_STRETCH,-450,,Stretch UI,Rozciągnij interfejs,Étendre l’interface,Растягивать интерфейс
-SETTINGS_UI_SCALE,-138,,UI Scale,Skala interfejsu,Taille de l’interface,Размер интерфейса
+SETTINGS_FONT_SIZE,-42 -22 -4,,Font size,Rozmiar czcionki,Taille de police,Размер текста
+SETTINGS_CANVAS_STRETCH,-26 -14 -110 -22 -174 -85 -15 -4,,Stretch UI,Rozciągnij interfejs,Étendre l’interface,Растягивать интерфейс
+SETTINGS_UI_SCALE,-110 -22 -6,,UI Scale,Skala interfejsu,Taille de l’interface,Размер интерфейса
 SETTINGS_USE_AT_UNDEF,-26 -14 -124 -42 -100 @UNDEF -15 -4,,Should unknown words be displayed with “@UNDEF”?,Pokaż nieznane hasła jako „@UNDEF”,Afficher les inconnus avec « @UNDEF »,"Показывать ли ""@UNDEF"" у неизвестных сигналов?"
-SETTINGS_THEME_COLOR,-264,,Theme color,Schemat kolorów,Couleur du thème,Цветовая палитра
+SETTINGS_THEME_COLOR,-110 -54 -100,,Theme color,Schemat kolorów,Couleur du thème,Цветовая палитра
 SUBMIT,-174,,Submit,Zapisz,Confirmer,Подтвердить
 CANCEL,-29,,Cancel,Cofnij zmiany,Annuler,Отмена
-SETTINGS_VOLUME_SYSTEM,-443,,System volume,Głośność ogólna,Volume système,Громкость системы
-SETTINGS_VOLUME_MUSIC,-905,,Music volume,Głośność muzyki,Volume musique,Громкость музыки
-SETTINGS_VOLUME_PING,-597,,Ping volume,Głośność wzmianek,Volume notifications,Громкость уведомлений
+SETTINGS_VOLUME_SYSTEM,-115 -167 -39 -22 -100,,System volume,Głośność ogólna,Volume système,Громкость системы
+SETTINGS_VOLUME_MUSIC,-577 -167 -39 -22 -100,,Music volume,Głośność muzyki,Volume musique,Громкость музыки
+SETTINGS_VOLUME_PING,-130 -128 -11 -167 -39 -22 -100,,Ping volume,Głośność wzmianek,Volume notifications,Громкость уведомлений
 SETTINGS_VOLUME_ZERO,-111,,Muted,Wycisz,Muet,Без звука
 SETTINGS_VOLUME_DEFAULT,-114,,Default,Domyślna,Par défaut,По умолчанию
 SETTINGS_VOLUME_LOUD,-108,,Loud,Wysoka,Fort,Громко
-SETTINGS_CAMERA_HEADER,-92,,Camera Controls,Kontrola Kamery,Contrôles de la Caméra,Управление камерой
-SETTINGS_INVERT_PITCH,-387,,Invert pitch?,Odwróć nachylenie,Tangage inversé,Инвертировать подъем?
-SETTINGS_INVERT_YAW,-389,,Invert yaw?,Odwróć pochylenie,Lacet inversé,Инвертировать вращение?
-SETTINGS_INVERT_ZOOM,-335,,Invert zoom?,Odwróć zbliżenie,Zoom inversé,Инвертировать приблежение?
-SETTINGS_RIGHT_SIDEBAR,-678,,Right-handed sidebar,Prawostronny pasek boczny,Barre latérale à droite,Боковая понель справа
+SETTINGS_CAMERA_HEADER,-53 -39,,Camera Controls,Kontrola Kamery,Contrôles de la Caméra,Управление камерой
+SETTINGS_INVERT_PITCH,-26 -14 -49 -92 -100 -87 -15 -4,,Invert pitch?,Odwróć nachylenie,Tangage inversé,Инвертировать подъем?
+SETTINGS_INVERT_YAW,-26 -14 -51 -92 -100 -87 -15 -4,,Invert yaw?,Odwróć pochylenie,Lacet inversé,Инвертировать вращение?
+SETTINGS_INVERT_ZOOM,-26 -14 -50 -39 -100 -87 -15 -4,,Invert zoom?,Odwróć zbliżenie,Zoom inversé,Инвертировать приблежение?
+SETTINGS_RIGHT_SIDEBAR,-26 -14 -237 -19 -49 -32 -214 -19 -49 -15 -4,,Right-handed sidebar,Prawostronny pasek boczny,Barre latérale à droite,Боковая понель справа
 SETTINGS_CONFETTI,-702,,Confetti!,Konfetti!,Confetti !,Хлопушка!
-SETTINGS_NUMBER_SEP,-395,,Insert |-2 between spaced numbers?,Wstaw |-2 między liczbami,Insérer |-2 entre les nombres espacés,Заменить пробел между цифрами на |-2 ?
-SETTINGS_BACKUP_CALLSIGN,-467,,Backup callsign,Zapasowy znak wywoławczy,Indicatif d’appel de recours,Запасной позывной
+SETTINGS_NUMBER_SEP,-26 -14 -11 -190 -11 -100 -11 -2 -11 -15 -4,,Insert |-2 between spaced numbers?,Wstaw |-2 między liczbami,Insérer |-2 entre les nombres espacés,Заменить пробел между цифрами на |-2 ?
+SETTINGS_BACKUP_CALLSIGN,-37 -128 -11 -100 -155 -36,,Backup callsign,Zapasowy znak wywoławczy,Indicatif d’appel de recours,Запасной позывной
 SETTINGS_BACKUP_RANDOM,-11,,Random,Losowy,Aléatoire,Случайный
-SETTINGS_BACKUP_INCREMENT,5-Jan,,Increment,Następny wolny,Incrémenter,Прибавить 1
-CALLSIGN,-170,,Callsign,Znak wywoławczy,Indicatif d’appel,Позывной
-COPY_SIGNAL_NUMBERS,-82,,Copy frequencies,Kopiuj sygnały,Copier les signaux,Скопировать частоты
-COPY_SIGNAL_NAMES,-277,,Copy words,Kopiuj słowa,Copier les mots,Скопировать слова
-SUBMIT_LONG,-259,,Submit,Zapisz,Confirmer,Подтвердить
-LIBRARY_NEW,-166,,Submit,Zapisz,Ajouter,Подтвердить
-LIBRARY_REPLACE,-302,,Replace,Zastąp,Remplacer,Заменить
+SETTINGS_BACKUP_INCREMENT,1 -5,,Increment,Następny wolny,Incrémenter,Прибавить 1
+CALLSIGN,-128 -42,,Callsign,Znak wywoławczy,Indicatif d’appel,Позывной
+COPY_SIGNAL_NUMBERS,-42 -40,,Copy frequencies,Kopiuj sygnały,Copier les signaux,Скопировать частоты
+COPY_SIGNAL_NAMES,-237 -40,,Copy words,Kopiuj słowa,Copier les mots,Скопировать слова
+SUBMIT_LONG,-174 -85,,Submit,Zapisz,Confirmer,Подтвердить
+LIBRARY_NEW,-43 -38 -85,,Submit,Zapisz,Ajouter,Подтвердить
+LIBRARY_REPLACE,-43 -174 -85,,Replace,Zastąp,Remplacer,Заменить
 LIBRARY_RENAME,-41 {0} -40,,Rename from “{0}”,Przemianuj „{0}”,Renommer depuis « {0} »,"Переименовать ""{0}"""
-CANCEL_LONG,-288,,Cancel,Cofnij zmiany,Annuler,Отменить
-DELETE_ASK,-300,,Delete?,Usuń,Supprimer,Удалить?
-DELETE_CONFIRM_TRX,-216,,Are you sure?,Napewno?,Êtes-vous sûr ?,Точно удалить?
-DELETE_CONFIRM_SIG,-215,,Are you sure?,Napewno?,Êtes-vous sûr ?,Точно удалить?
+CANCEL_LONG,-174 -29 -85,,Cancel,Cofnij zmiany,Annuler,Отменить
+DELETE_ASK,-88 -127 -85,,Delete?,Usuń,Supprimer,Удалить?
+DELETE_CONFIRM_TRX,-43 -88 -85,,Are you sure?,Napewno?,Êtes-vous sûr ?,Точно удалить?
+DELETE_CONFIRM_SIG,-42 -88 -85,,Are you sure?,Napewno?,Êtes-vous sûr ?,Точно удалить?
 DELETE_ASK_SHORT,-88,,Delete?,Usuń?,Supprimer ?,Удалить?
 DELETE_CONFIRM,-85,,Delete.,Usuń.,Supprimer.,Удалить.
 SYSTEM,-241,,System,System,Système,Система
@@ -106,48 +106,48 @@ SYSTEM_INPUT_LENGTH_INVALID_VAR,-241 -86 -43 -14 -42 -23 -4 -29 {0} -15 -196 -14
 SYSTEM_DUPLICATE_NAME,-42 -14 -1 {sig0} -15 -30 -42 -14 -1 {sig1} -15 -100 -229 -2 {name},,Signals -{sig0} and -{sig1} cannot both be named “ {name} ”,Nie można nadać tej samej nazwy „{name}” sygnałom -{sig0} oraz -{sig1},Les signaux -{sig0} et -{sig1} ne peuvent pas partager le nom «{name}»,Сигналы -{sig0} и -{sig1} не могут одновременно называться “ {name} ”
 SYSTEM_DUPLICATE_NUMBER,{0} -100 -30 2 -42 -100 -229 -145 -29 -85,,Signal -{0} is already taken,Sygnał -{0} jest już zdefiniowany,Le signal -{0} existe déjà,Сигнал -{0} уже занят
 DELETE_TRANSMISSION,-88,,Dismiss,Pomiń,Ignorer,Убрать
-DICT_EDIT_HEADER,-331,,Edit Dictionary,Edytuj słownik,Modifier le dictionnaire,Редактировать словарь
-DICT_EDIT_NAME_LABEL_LEFT,-57,,Frequency -,Sygnał -,Le signal -,Частота - 
-DICT_EDIT_NAME_LABEL_MIDDLE,-19,,is,to,est,-
+DICT_EDIT_HEADER,-42 -38 -77 -174,,Edit Dictionary,Edytuj słownik,Modifier le dictionnaire,Редактировать словарь
+DICT_EDIT_NAME_LABEL_LEFT,-42 -14 -1,,Frequency -,Sygnał -,Le signal -,Частота - 
+DICT_EDIT_NAME_LABEL_MIDDLE,-15 -4,,is,to,est,-
 DICT_EDIT_BA_LABEL,-122 {0} -122,,then {0} then,potem {0} a potem,puis {0} puis,"потом {0}, потом"
-DICT_EDIT_BA_LABEL_GENERIC,-286,,then word then,potem hasło a potem,puis mot puis,"потом слово, потом"
-DICT_EDIT_BA_LABEL_NUMBER,-255,,then number then,potem liczba a potem,puis nombre puis,"потом число, потом"
-DICT_EDIT_NAME_PLACEHOLDER,-384,,Enter name…,Wpisz hasło…,Saisissez un nom…,Введите название…
-DICT_EDIT_DESC_PLACEHOLDER,-803,,Enter notes…,Wprowadź notatki…,Saisissez vos notes…,Введите заметки…
-DICT_EDIT_MOVE,-166,,Move,Redefiniuj,Réaffecter,Переназначить
+DICT_EDIT_BA_LABEL_GENERIC,-122 -42 -122,,then word then,potem hasło a potem,puis mot puis,"потом слово, потом"
+DICT_EDIT_BA_LABEL_NUMBER,-122 -11 -122,,then number then,potem liczba a potem,puis nombre puis,"потом число, потом"
+DICT_EDIT_NAME_PLACEHOLDER,-109 -237 -38,,Enter name…,Wpisz hasło…,Saisissez un nom…,Введите название…
+DICT_EDIT_DESC_PLACEHOLDER,-119 -130 -86 -108 -237 -38 -85,,Enter notes…,Wprowadź notatki…,Saisissez vos notes…,Введите заметки…
+DICT_EDIT_MOVE,-42 -39 -85,,Move,Redefiniuj,Réaffecter,Переназначить
 FORMAT_NONE,-111,,Nothing,nic,Rien,Пусто
 FORMAT_SPACE,1 -190,,Space,spacja,Espace,Пробел
 FORMAT_NEWLINE,1 -108 -190,,Newline,złam linię,Fin de ligne,Перенос строки
 FORMAT_DOUBLE,2 -108 -190,,Double newline,podwójna linia,Saut de ligne,Двойной перенос строки
 FORMAT_ATTRACT,1 -189,,Remove space,usuń spację,Enlever un espace,Убрать пробел
 DICT_EDIT_BREAK,-26 -14 2 -229 -42 -122 1 -108 -190 -15 -4,,Break on double?,Złam po podwojeniu?,Fin de ligne si doublon,Перенос строки при двойном сигнале?
-DICT_EDIT_INDENTATION,-318,,Indentation:,Wcięcie:,Indentation,Отступ:
-DICT_EDIT_NO_INDENT,-152,,none,zachowaj,Aucune,Нет
-DICT_EDIT_INDENT,-123,,indent,zwiększ wcięcie,Indenter,Добавить отступ
-DICT_EDIT_DEDENT,-173,,dedent,zmniejsz wcięcie,Désindenter,Поглотить отступ
-DICT_EDIT_BOLD,-164,,Bold?,Wytłuść?,Gras,Жирный?
+DICT_EDIT_INDENTATION,-42 -86 -190,,Indentation:,Wcięcie:,Indentation,Отступ:
+DICT_EDIT_NO_INDENT,-38 -29 -85,,none,zachowaj,Aucune,Нет
+DICT_EDIT_INDENT,-38 -85,,indent,zwiększ wcięcie,Indenter,Добавить отступ
+DICT_EDIT_DEDENT,-88 -85,,dedent,zmniejsz wcięcie,Désindenter,Поглотить отступ
+DICT_EDIT_BOLD,-42 -22 -100,,Bold?,Wytłuść?,Gras,Жирный?
 DICT_EDIT_NO_BOLD,-114,,No,nie,Non,Нет
 DICT_EDIT_YES_BOLD,-108,,Yes,tak,Oui,Да
-DICT_EDIT_ITALICS,-228,,Italicize?,Pochyl?,Italique,Курсив?
-DICT_EDIT_NO_ITALICS,-288,,No,nie,Non,Нет
-DICT_EDIT_YES_ITALICS,-259,,Yes,tak,Oui,Да
-DICT_EDIT_UNDERLINE,-177,,Underline?,Podkreśl?,Sousligné,Подчеркнуть?
-DICT_EDIT_NO_UNDERLINE,-129,,No,nie,Non,Нет
+DICT_EDIT_ITALICS,-42 -49 -86 -51,,Italicize?,Pochyl?,Italique,Курсив?
+DICT_EDIT_NO_ITALICS,-174 -29 -85,,No,nie,Non,Нет
+DICT_EDIT_YES_ITALICS,-174 -85,,Yes,tak,Oui,Да
+DICT_EDIT_UNDERLINE,-109 -51 -17,,Underline?,Podkreśl?,Sousligné,Подчеркнуть?
+DICT_EDIT_NO_UNDERLINE,-100 -29,,No,nie,Non,Нет
 DICT_EDIT_YES_UNDERLINE,-100,,Yes,tak,Oui,Да
-DICT_EDIT_STRIKETHROUGH,-182,,Strikethrough?,Przekreśl?,Barré,Зачеркнуть?
-DICT_EDIT_NO_STRIKE,-129,,No,nie,Non,Нет
+DICT_EDIT_STRIKETHROUGH,-114 -51 -17,,Strikethrough?,Przekreśl?,Barré,Зачеркнуть?
+DICT_EDIT_NO_STRIKE,-100 -29,,No,nie,Non,Нет
 DICT_EDIT_YES_STRIKE,-100,,Yes,tak,Oui,Да
 DICT_EDIT_COLOR_IS,-100,,is,jako,est,-
-DICT_EDIT_COLOR_SIGNAL,-96,,word color,kolor hasła,la couleur du mot,цвет слова
-DICT_EDIT_COLOR_BG,-76,,background color,kolor tła,la couleur du fond,цвет фона
-CLOSE_MENU_LONG,-277,,Close,Zamknij,Fermer,Закрыть
+DICT_EDIT_COLOR_SIGNAL,-42 -54,,word color,kolor hasła,la couleur du mot,цвет слова
+DICT_EDIT_COLOR_BG,-22 -54,,background color,kolor tła,la couleur du fond,цвет фона
+CLOSE_MENU_LONG,-163 -29 -85,,Close,Zamknij,Fermer,Закрыть
 LIBRARY_SIGNAL_COUNT,-42 -23 -4 {0},,Signal count: {0},Liczba sygnałów: {0},Nombre de signaux: {0},Количество сигналов: {0}
 CALLSIGN_ADD,-5,,+,+,+,+
 CALLSIGN_SUB,-7,,-,-,-,-
-LIBRARY_NAME_PLACEHOLDER,-280,,Name transmission…,Nazwij transmisję…,Nommez la transmission…,Назовите сообщение...
-IMAGE_ZOOM,-89,,Zoom,Zbliż,Zoom,Приблизить
-IMAGE_YAW,-143,,Yaw,Nachylenie,Lacet,Вращать
-IMAGE_PITCH,-141,,Pitch,Pochylenie,Tangage,Поднимать
+LIBRARY_NAME_PLACEHOLDER,-43 -237,,Name transmission…,Nazwij transmisję…,Nommez la transmission…,Назовите сообщение...
+IMAGE_ZOOM,-50 -39,,Zoom,Zbliż,Zoom,Приблизить
+IMAGE_YAW,-51 -92,,Yaw,Nachylenie,Lacet,Вращать
+IMAGE_PITCH,-49 -92,,Pitch,Pochylenie,Tangage,Поднимать
 WSS_CONNECT,-40,,Connect,Połącz,Se connecter,Подключиться
 WSS_HEADER,-241 0,,Websocket Addresses,Adresy serwerów,Adresse WebSocket,Адреса WebSocket
 WSS_ADD,-38,,Add new address,Dodaj adres,Nouvelle adresse,Добавить адрес
@@ -165,27 +165,27 @@ DICT_COUNT,-42 -23 -4 {0},yes,{0} defined signal,Zdefiniowano {0} hasło,{0} sig
 ,,,,Zdefiniowano {0} haseł,,{0} названных сигналов
 LIBRARY_SEARCH,-163,,Search…,Wyszukaj…,Chercher…,Искать…
 CHAT_CHANNEL,{0},,{0},{0},{0},{0}
-CHAT_CHANNEL_NONE,-65646,,None {0},Główne {0},{0} général,Без {0}
+CHAT_CHANNEL_NONE,-111 -65535,,None {0},Główne {0},{0} général,Без {0}
 CHAT_CHANNEL_UNREAD,-124 {0},,(?) {0},(?) {0},(?) {0},(?) {0}
-SEND_TO_LIBRARY,-168,,Send to library,Dodaj do biblioteki,Envoyer dans la bibliothèque,Добавить в библиотеку
+SEND_TO_LIBRARY,-16 -14 -43 -15 -41 -39,,Send to library,Dodaj do biblioteki,Envoyer dans la bibliothèque,Добавить в библиотеку
 NEW_LIBRARY_NAME,{name} -2 {trx} -14 {contents} -25 -15,,{name}_tr_{trx}: “{contents}…”,{name}_tr_{trx}: “{contents}…”,{name}_tr_{trx}: “{contents}…”,{name}_tr_{trx}: “{contents}…”
 NUMBER_NEGATIVE,-1,,-,-,-,-
 NUMBER_DECIMAL,-10,,.,.,",",","
 TAB_REFERENCES,-208,,Reference,Ściągawka,Rappels,Справочник
 REFERENCE_COLOR,-44 0 -54,,Octoid Spectrum,spektrum kolorów,Spectre des couleurs,Спектр цветов
-REFERENCE_PD,-74,,Periodic Table of Elements,Układ okresowy pierwiastków,Tableau périodique des éléments,Таблица Химических Элементов
+REFERENCE_PD,-55 -19,,Periodic Table of Elements,Układ okresowy pierwiastków,Tableau périodique des éléments,Таблица Химических Элементов
 SETTINGS_ELEMENTS_IN_M0,-26 -14 -130 -55 -29 -2 -2 -44 0 -55 -15 -4,,Note: this text is inaccessible in non-m0,,Note: ce texte est inaccessible hors Météorois,Примечание: этот текст недоступен
 REFERENCE_PD_ATOMIC_NUMBER,{0} -60,yes,{0} proton,liczba atomowa {0},{0} proton,{0} протон
 ,,,{0} protons,liczba atomowa {0},{0} protons,{0} протона
 ,,,,liczba atomowa {0},,{0} протонов
-REFERENCE_PD_STP_SOLID,-307,,Solid (STP),ciało stałe,Solide (CNTP),Твердый
-REFERENCE_PD_STP_LIQUID,-308,,Liquid (STP),ciecz,Liquide (CNTP),Жидкий
-REFERENCE_PD_STP_GAS,-309,,Gas (STP),gaz,Gaz (CNTP),Газообразный
-REFERENCE_PD_METAL,-637,,Metal,metal,Métal,Металл
-REFERENCE_PD_METALLOID,-651,,Metalloid,półmetal,Métalloïde,Полуметалл
-REFERENCE_PD_NONMETAL,-666,,Nonmetal,niemetal,Non-métal,Неметалл
-REFERENCE_PD_UNSTABLE,-322,,No stable isotopes,nietrwały,Pas d’isotope stable,Нет стабильных изотопов
-REFERENCE_PD_NOBLE,-172,,Noble gas,gaz szlachetny,Gaz noble,Благородный газ
+REFERENCE_PD_STP_SOLID,-139 -3 -165,,Solid (STP),ciało stałe,Solide (CNTP),Твердый
+REFERENCE_PD_STP_LIQUID,-139 -3 -166,,Liquid (STP),ciecz,Liquide (CNTP),Жидкий
+REFERENCE_PD_STP_GAS,-139 -3 -167,,Gas (STP),gaz,Gaz (CNTP),Газообразный
+REFERENCE_PD_METAL,-188 -30 -164 -39 -216,,Metal,metal,Métal,Металл
+REFERENCE_PD_METALLOID,-188 -30 -164 -39 -145 -85,,Metalloid,półmetal,Métalloïde,Полуметалл
+REFERENCE_PD_NONMETAL,-188 -30 -164 -39 -216 -29,,Nonmetal,niemetal,Non-métal,Неметалл
+REFERENCE_PD_UNSTABLE,-110 -63 -64 -85,,No stable isotopes,nietrwały,Pas d’isotope stable,Нет стабильных изотопов
+REFERENCE_PD_NOBLE,-58 -29 -85,,Noble gas,gaz szlachetny,Gaz noble,Благородный газ
 REFERENCE_PD_DIATOMIC,-57 -14 2 -229 -56 -15,,Diatomic,dwuatomowy,Diatomique,Двуатомный
 REF_M0,-44 0,,Meteorite Message 0,Meteoryt 0,Météorite 0,Метеорит 0
 REF_UNITS,-68,,Units,Jednostki,Unités,Единицы измерения
@@ -196,22 +196,22 @@ REF_UNIT_AKERMETER,-73,yes,octoid meter,ośmiometr,Octo-mètre,иноплане�
 REF_UNIT_CENTIMETER,-130 -197 -68 100 -8,yes,centimetre,centymetr,Centimètre,сантиметр
 ,,,centimetres,centymetry,Centimètres,сантиметра
 ,,,,centymetrów,,сантиметров
-REF_UNIT_METER,-395,yes,metric metre,metr,Mètre,метр
+REF_UNIT_METER,-130 -197 -68,yes,metric metre,metr,Mètre,метр
 ,,,metric metres,metry,Mètres,метра
 ,,,,metrów,,метров
 REF_UNIT_LIGHT_ASEC,-72,yes,light-octoidsecond,ośmiosekunda świetlna,Octo-seconde-lumière,инопланетная световая секунда
 ,,,light-octoidseconds,ośmiosekundy świetlne,Octo-secondes-lumière,инопланетные световые секунды
 ,,,,ośmiosekund świetlnych,,инопланетных световых секунд
-REF_UNIT_LIGHTSEC,-272,yes,lightsecond,sekunda świetlna,Seconde-lumière,световая секунда
+REF_UNIT_LIGHTSEC,-67 -130 -69 -6,yes,lightsecond,sekunda świetlna,Seconde-lumière,световая секунда
 ,,,lightseconds,sekundy świetlne,Secondes-lumière,световые секунды
 ,,,,sekund świetlnych,,световых секунд
-REF_UNIT_AU,-320,y,astronomical unit,jednostka astronomiczna,Unité astronomique,астрономическая единица
+REF_UNIT_AU,-139 -90 -91,y,astronomical unit,jednostka astronomiczna,Unité astronomique,астрономическая единица
 ,,,astronomical units,jednostki astronomiczne,Unités astronomiques,астрономические единицы
 ,,,,jednostek astronomicznych,,астрономических единиц
-REF_UNIT_LIGHTYEAR,-459,y,lightyear,rok świetlny,Année-lumière,световой год
+REF_UNIT_LIGHTYEAR,-67 -139 -90 -92 -65 -6,y,lightyear,rok świetlny,Année-lumière,световой год
 ,,,lightyears,lata świetlne,Années-lumière,световых года
 ,,,,lat świetlnych,,световых лет
-REF_UNIT_FOOT,-288,y,foot,stopa,Pied,фут
+REF_UNIT_FOOT,-130 -158,y,foot,stopa,Pied,фут
 ,,,feet,stopy,Pieds,фута
 ,,,,stóp,,футов
 REF_UNIT_INCH,-130 -158 12 -8,y,inch,cal,Pouce,дюйм
@@ -220,11 +220,11 @@ REF_UNIT_INCH,-130 -158 12 -8,y,inch,cal,Pouce,дюйм
 REF_UNIT_MILE,1000 -219 -158,y,mile,mila,Mille,миля
 ,,,miles,mile,Milles,мили
 ,,,,mil,,миль
-REF_UNIT_DURATIONS,-85,,Durations,Czas,Durées,Отрезки времени
+REF_UNIT_DURATIONS,-65 -20,,Durations,Czas,Durées,Отрезки времени
 REF_UNIT_HESEC,-69,t,He-6 half-life,okres półtrwania He-6,Demi-vie d’He-6,полураспад He-6
 ,,,He-6 half-lifes,okresy półtrwania He-6,Demi-vies d’He-6,полураспада He-6
 ,,,,okresów półtrwania He-6,,полураспадов He-6
-REF_UNIT_SECOND,-199,t,second,sekunda,Seconde,секунда
+REF_UNIT_SECOND,-130 -69,t,second,sekunda,Seconde,секунда
 ,,,seconds,sekundy,Secondes,секунды
 ,,,,sekund,,секунд
 REF_UNIT_MINUTE,60 -130 -69,t,minute,minuta,Minute,минута
@@ -233,7 +233,7 @@ REF_UNIT_MINUTE,60 -130 -69,t,minute,minuta,Minute,минута
 REF_UNIT_HOUR,3600 -130 -69,t,hour,godzina,Heure,час
 ,,,hours,godziny,Heures,часа
 ,,,,godzin,,часов
-REF_UNIT_DAY,-370,t,terran day,doba,Jour solaire terrestre,земной день
+REF_UNIT_DAY,-139 -139 -92,t,terran day,doba,Jour solaire terrestre,земной день
 ,,,terran days,doby,Jours solaires terrestres,земных дня
 ,,,,dób,,земных дней
 REF_UNIT_OCTMONTH,-71,t,octoid moon-month,ośmiomiesiąc,Octo-mois lunaire,инопланетный луно-месяц
@@ -242,23 +242,23 @@ REF_UNIT_OCTMONTH,-71,t,octoid moon-month,ośmiomiesiąc,Octo-mois lunaire,ин�
 REF_UNIT_OCTYEAR,-70,t,octoid year,ośmiorok,Octo-année,инопланетный год
 ,,,octoid years,ośmiolata,Octo-années,инопланетных года
 ,,,,ośmiolat,,инопланетных лет
-REF_UNIT_YEAR,-321,t,terran year,rok,Année terrestre,земной год
+REF_UNIT_YEAR,-139 -90 -92,t,terran year,rok,Année terrestre,земной год
 ,,,terran years,lata,Années terrestres,земных года
 ,,,,lat,,земных лет
 REF_UNIT_MASSES,-74,,Masses,Masa,Masses,Массы
 REF_UNIT_AKERGRAM,-75,t,octoid gram,ośmiogram,Octo-gramme,инопланетный грамм
 ,,,octoid grams,ośmiogramy,Octo-grammes,инопланетных грамма
 ,,,,ośmiogramów,,инопланетных грамм
-REF_UNIT_KILOGRAM,-395,t,metric kilogram,kilogram,Kilogramme,килограмм
+REF_UNIT_KILOGRAM,-130 -197 -68,t,metric kilogram,kilogram,Kilogramme,килограмм
 ,,,metric kilograms,kilogramy,Kilogrammes,килограмма
 ,,,,kilogramów,,килограмм
-REF_UNIT_POUND,-527,t,pound-mass,funt,Livre,фунт
+REF_UNIT_POUND,-130 -104 -151 -74 -68,t,pound-mass,funt,Livre,фунт
 ,,,pound-masses,funty,Livres,фунта
 ,,,,funtów,,фунтов
 REF_UNIT_STONE,16 -130 -104 -151 -74 -68,t,stone,kamień,Stone,стоун
 ,,,stones,kamienie,Stone,стоуна
 ,,,,kamieni,,стоунов
-REF_UNIT_SLUG,-681,t,slug,slug,Slug,слизень
+REF_UNIT_SLUG,-104 -151 -30 -139 -189 -68,t,slug,slug,Slug,слизень
 ,,,slugs,slug,Slugs,слизня
 ,,,,slug,,слизней
 REF_UNIT_TON,2240 -130 -104 -151 -74 -68,t,long ton,tona angielska,Long ton,английская тонна
@@ -267,19 +267,19 @@ REF_UNIT_TON,2240 -130 -104 -151 -74 -68,t,long ton,tona angielska,Long ton,ан
 REF_UNIT_SUPERMASS,-76,t,octoid planet,masa Ośmioplanety,Planète Octoïde,масса планеты пришельцев
 ,,,octoid planets,masy Ośmioplanety,Planètes Octoïdes,массы планеты пришельцев
 ,,,,mas Ośmioplanety,,масс планеты пришельцев
-REF_UNIT_EARTH,-213,t,terran mass,masa Ziemi,Masse terrestre,масса Земли
+REF_UNIT_EARTH,-139 -74,t,terran mass,masa Ziemi,Masse terrestre,масса Земли
 ,,,terran masses,masy Ziemi,Masses terrestres,массы Земли
 ,,,,mas Ziemi,,масс Земли
-REF_UNIT_OCTSUN,-215,t,octoid star,masa Ośmiogwiazdy,Étoile Octoïde,масса звезды пришельцев
+REF_UNIT_OCTSUN,-141 -74,t,octoid star,masa Ośmiogwiazdy,Étoile Octoïde,масса звезды пришельцев
 ,,,octoid stars,masy Ośmiogwiazdy,Étoiles Octoïdes,массы звезды пришельцев
 ,,,,mas Ośmiogwiazdy,,масс звезды пришельцев
-REF_UNIT_SOL,-294,t,solar mass,masa Słońca,Masse solaire,масса Солнца
+REF_UNIT_SOL,-130 -90 -74,t,solar mass,masa Słońca,Masse solaire,масса Солнца
 ,,,solar masses,masy Słońca,Masses solaires,массы Солнца
 ,,,,mas Słońca,,масс Солнца
 REFERENCE_BASES,1 0 -4 -12,,Numerical Bases,Systemy liczbowe,Bases numériques,Системы счисления
-SETTINGS_DO_PARSEBAR,-782,,Show pre-parse bar?,Pokaż wstążkę wprowadzania,Barre de pré-analyse,Показывать предпросмотр ввода?
-REF_PD_SPLIT,-188,,Split,blok f oddzielony,Divisé,Классическая
-REF_PD_VERTICAL,-159,,Unbroken,blok f razem,Étendu,Расширенная
+SETTINGS_DO_PARSEBAR,-26 -14 -86 -42 -163 -145 -85 -43 -38 -121 -15 -4,,Show pre-parse bar?,Pokaż wstążkę wprowadzania,Barre de pré-analyse,Показывать предпросмотр ввода?
+REF_PD_SPLIT,-159 -29,,Split,blok f oddzielony,Divisé,Классическая
+REF_PD_VERTICAL,-108 -51,,Unbroken,blok f razem,Étendu,Расширенная
 REF_PARTICLE_PLOTS,-52,,Rendered Particles,modele cząstek,Particules modelisées,Отображать частицы
 REF_PARTICLE_PLOTS_COLOR_TITLE,-54,,Color,kolor,Couleur,Цвет
 REF_PARTICLE_PLOTS_DIAMETER_TITLE,-22,,Diameter,średnica,Diamètre,Диаметр
@@ -288,13 +288,15 @@ REF_PARTICLE_PLOTS_NEUTRON,-61,,Neutrons,neutron,Neutrons,Электроны
 REF_PARTICLE_PLOTS_ELECTRON,-62,,Electrons,elektron,Electrons,Нейтроны
 REF_PARTICLE_PLOTS_HYDROGEN,-56 1,,Hydrogen atoms,atom wodoru,Atomes d’hydrogrène,Атомы водорода
 REF_PARTICLE_PLOTS_CARBON,-56 6,,Carbon atoms,atom węgla,Atomes de carbone,Атомы углерода
-REF_PARTICLE_PLOTS_OTHER_ATOM,-67,,Other atoms,inne atomy,Autres atomes,Другие атомы
+REF_PARTICLE_PLOTS_OTHER_ATOM,-56 -11,,Other atoms,inne atomy,Autres atomes,Другие атомы
 SETTINGS_REQUIRE_PIPE_ESCAPE,-26 -14 -42 -11 -100 | -11 -15 -4,,Require “|” to type raw signals?,Wymagaj „|” dla surowych sygnałów,Exiger « | » pour les signaux bruts,Требовать “|” при вводе неизвестных сигналов?
-SETTINGS_LOW_CONTRAST,-669,,Use low contrast?,Niski kontrast,Contraste faible,Использовать пониженную контрастность?
-SETTINGS_REQUEST_ATTENTION,-261,,App icon requests attention?,Ikonka wymaga uwagi, Clignotement de l'icône,Иконка моргает при уведомлении?
+SETTINGS_LOW_CONTRAST,-26 -14 -110 -54 -100 -117 -229 -15 -4,,Use low contrast?,Niski kontrast,Contraste faible,Использовать пониженную контрастность?
+SETTINGS_REQUEST_ATTENTION,-43 -218,,App icon requests attention?,Ikonka wymaga uwagi, Clignotement de l'icône,Иконка моргает при уведомлении?
 SETTINGS_REQUEST_ATTENTION_NONE,-111,,Never,nigdy,Jamais,Никогда
-SETTINGS_REQUEST_ATTENTION_PING,-258,,Pings only,po wzmiance,Notifications seulement,Только когда вас упомянули
+SETTINGS_REQUEST_ATTENTION_PING,-130 -128,,Pings only,po wzmiance,Notifications seulement,Только когда вас упомянули
 SETTINGS_REQUEST_ATTENTION_ALWAYS,-110,,All messages,po każdej wiadomości,Tous les messages,При любом сообщении
 IMAGE_PREVIOUS,-118,,<,‹,,<
 IMAGE_NEXT,-120,,>,›,,>
 IMAGE_CURRENT,{0} -2 {1},,{0}/{1},{0} z {1},,{0} из {1}
+IMAGE_RECENTER,-16 -14 0 -3 0 -3 0 -15 -41 -39,,Recenter,,,
+IMAGE_RESOLUTION,-53 -163 -158 -23 -174,,Change resolution,,,

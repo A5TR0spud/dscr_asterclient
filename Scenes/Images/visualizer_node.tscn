@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://ba8m358qq4yt3" path="res://Assets/Icons/recenter.svg" id="5_8vf8x"]
 [ext_resource type="Texture2D" uid="uid://djnpe41edcgnt" path="res://Assets/Icons/resolution.png" id="5_uo7r5"]
 [ext_resource type="Shader" uid="uid://c8lh2ma3q2n5x" path="res://Scenes/Images/unshaded_unculled_vertex_colored.gdshader" id="6_1eel7"]
+[ext_resource type="Texture2D" uid="uid://cni15an0u8f3x" path="res://Assets/Icons/copy.svg" id="10_3bk5g"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_kq2tu"]
 viewport_path = NodePath("Intermediate/Corpus/RenderAndYaw/VisualizerRect/SubViewport")
@@ -159,7 +160,24 @@ custom_minimum_size = Vector2(30, 0)
 layout_mode = 2
 icon = ExtResource("5_8vf8x")
 expand_mode = 5
+tooltip_key = "IMAGE_RECENTER"
 start_disabled = true
+
+[node name="ResolutionButton" parent="Intermediate/Corpus/VBoxContainer" unique_id=575959960 instance=ExtResource("5_1c76j")]
+texture_filter = 1
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+icon = ExtResource("5_uo7r5")
+expand_mode = 5
+tooltip_key = "IMAGE_RESOLUTION"
+toggle_mode = true
+
+[node name="CopyButton" parent="Intermediate/Corpus/VBoxContainer" unique_id=171257682 instance=ExtResource("5_1c76j")]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+icon = ExtResource("10_3bk5g")
+expand_mode = 5
+tooltip_key = "COPY_SIGNAL_NUMBERS"
 
 [node name="ResizeButton" type="Button" parent="Intermediate/Corpus/VBoxContainer" unique_id=1985047988]
 custom_minimum_size = Vector2(20, 20)
@@ -168,14 +186,6 @@ size_flags_vertical = 3
 mouse_filter = 1
 mouse_default_cursor_shape = 10
 
-[node name="ResolutionButton" parent="Intermediate/Corpus/VBoxContainer" unique_id=575959960 instance=ExtResource("5_1c76j")]
-texture_filter = 1
-custom_minimum_size = Vector2(30, 0)
-layout_mode = 2
-icon = ExtResource("5_uo7r5")
-expand_mode = 5
-toggle_mode = true
-
 [connection signal="pressed" from="Intermediate/Header/PrevButton" to="." method="_on_prev_button_pressed"]
 [connection signal="pressed" from="Intermediate/Header/NextButton" to="." method="_on_next_button_pressed"]
 [connection signal="value_changed" from="Intermediate/Corpus/ZoomSlider" to="." method="_on_zoom_slider_value_changed"]
@@ -183,5 +193,6 @@ toggle_mode = true
 [connection signal="value_changed" from="Intermediate/Corpus/RenderAndYaw/YawSlider" to="." method="_on_yaw_slider_value_changed"]
 [connection signal="value_changed" from="Intermediate/Corpus/PitchSlider" to="." method="_on_pitch_slider_value_changed"]
 [connection signal="pressed" from="Intermediate/Corpus/VBoxContainer/CenterButton" to="." method="_on_center_button_pressed"]
-[connection signal="gui_input" from="Intermediate/Corpus/VBoxContainer/ResizeButton" to="." method="_on_resize_button_gui_input"]
 [connection signal="toggled" from="Intermediate/Corpus/VBoxContainer/ResolutionButton" to="." method="_on_resolution_button_toggled"]
+[connection signal="pressed" from="Intermediate/Corpus/VBoxContainer/CopyButton" to="." method="_on_copy_button_pressed"]
+[connection signal="gui_input" from="Intermediate/Corpus/VBoxContainer/ResizeButton" to="." method="_on_resize_button_gui_input"]

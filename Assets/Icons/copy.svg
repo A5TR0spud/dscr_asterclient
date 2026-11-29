@@ -1,0 +1,17 @@
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+	<defs>
+		<clipPath clipPathUnits="userSpaceOnUse" id="cp1">
+			<path d="m85 160c-41.48 0-75-33.52-75-75 0-41.47 33.52-75 75-75 41.48 0 75 33.53 75 75 0 41.48-33.52 75-75 75z"/>
+		</clipPath>
+	</defs>
+	<style>
+		.s0 { fill: #ffffff } 
+		.s1 { fill: none;stroke: #ffffff;paint-order:stroke fill markers;stroke-miterlimit:10;stroke-width: 130 } 
+	</style>
+	<g id="Layer 1">
+		<path id="Shape 2 copy 7" fill-rule="evenodd" class="s0" d="m155 230c-41.48 0-75-33.53-75-75 0-41.47 33.52-75 75-75 41.47 0 75 33.53 75 75 0 41.47-33.53 75-75 75z"/>
+		<g id="&lt;Clip Group&gt;" clip-path="url(#cp1)">
+			<path id="Shape 2 copy 10" fill-rule="evenodd" class="s1" d="m145.25 294.5c-82.81 0-149.75-66.94-149.75-149.75 0-82.81 66.94-149.75 149.75-149.75 82.81 0 149.75 66.94 149.75 149.75 0 82.81-66.94 149.75-149.75 149.75z"/>
+		</g>
+	</g>
+</svg>

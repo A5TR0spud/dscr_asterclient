@@ -46,54 +46,50 @@ static func coord_m0_to_godot(godot: Vector3) -> Vector3:
 static func coord_godot_to_m0(godot: Vector3) -> Vector3:
 	return Vector3(godot.x, -godot.z, godot.y)
 
+class VisualObject:
+	extends Resource
+	@export var pos: Vector3
+	@export var delta: Vector3
+	@export var color: int
+	@export var type: int
+	
+	func to_signal_string() -> String:
+		var o: String = str("|", type)
+		o += str(" ", SigDB.number_to_sig_string(pos.x))
+		o += str(" |", SigDB.SEP)
+		o += str(" ", SigDB.number_to_sig_string(pos.y))
+		o += str(" |", SigDB.SEP)
+		o += str(" ", SigDB.number_to_sig_string(pos.z))
+		o += str(" |", SigDB.SEP)
+		
+		o += str(" ", SigDB.number_to_sig_string(delta.x))
+		o += str(" |", SigDB.SEP)
+		if type == SigDB.BOX or type == SigDB.RENDER_LINE:
+			o += str(" ", SigDB.number_to_sig_string(delta.y))
+			o += str(" |", SigDB.SEP)
+			o += str(" ", SigDB.number_to_sig_string(delta.z))
+			o += str(" |", SigDB.SEP)
+		
+		o += str(" ", color)
+		return o
+
 class VisualData:
 	extends Resource
 	@export var objects: Array[VisualObject]
 	
-	func export_to_signals() -> String:
-		return "sorry, i forgot"
-	
-	func _parse_visual_object(parser: TransmissionParser) -> void:
-		var wip: VisualObject = VisualObject.new()
-		if parser.try_consume(SigDB.CUBE) and SigDB.support_dscr(SigDB.CUBE):
-			wip.type = SigDB.CUBE
-		elif parser.try_consume(SigDB.BOX) and SigDB.support_dscr(SigDB.BOX):
-			wip.type = SigDB.BOX
-		elif parser.try_consume(SigDB.RENDER_LINE) and SigDB.support_dscr(SigDB.RENDER_LINE):
-			wip.type = SigDB.RENDER_LINE
-		else:
-			parser.try_consume(SigDB.RENDER_SPHERE)
-			wip.type = SigDB.RENDER_SPHERE
-
-		wip.pos.x = parser.read_number()
-		parser.expect(SigDB.SEP)
-		wip.pos.y = parser.read_number()
-		parser.expect(SigDB.SEP)
-		wip.pos.z = parser.read_number()
-		parser.expect(SigDB.SEP)
-		var v0: float = parser.read_number()
-		parser.expect(SigDB.SEP)
-		var v1: float = parser.read_number()
-		if wip.type == SigDB.BOX:
-			wip.delta.x = v0
-			wip.delta.y = v1
-			parser.expect(SigDB.SEP)
-			var v2: float = parser.read_number()
-			wip.delta.z = v2
-			parser.expect(SigDB.SEP)
-			wip.color = int(parser.read_number())
-		elif wip.type == SigDB.RENDER_LINE:
-			wip.delta.x = v0
-			wip.delta.y = v1
-			parser.expect(SigDB.SEP)
-			wip.delta.z = parser.read_number()
-			parser.expect(SigDB.SEP)
-			wip.color = int(parser.read_number())
-		else:
-			wip.delta = Vector3(v0, v0, v0)
-			wip.color = int(v1)
-		parser.try_consume(SigDB.SEP)
-		objects.append(wip)
+	func to_signal_string() -> String:
+		var o: String = str(
+			"|", SigDB.RENDER,
+			" |", SigDB.GROUP_START
+			)
+		var first: bool = true
+		for obj: VisualObject in objects:
+			if not first:
+				o += str(" |", SigDB.SEP)
+			o += " " + obj.to_signal_string()
+			first = false
+		o += str(" |", SigDB.GROUP_END)
+		return o
 
 static func check_message(message0: Array) -> Array[VisualData]:
 	var out: Array[VisualData] = []
@@ -109,7 +105,7 @@ static func check_message(message0: Array) -> Array[VisualData]:
 		if not parser.skip_to(SigDB.RENDER): return out
 		parser.expect(SigDB.RENDER)
 		var pos := parser.save_state()
-		parser.read_group_items(wip._parse_visual_object)
+		wip.objects.assign(parser.read_group_items(_parse_visual_object))
 
 		if parser.has_error():
 			print(parser.get_error_message())
@@ -123,9 +119,44 @@ static func check_message(message0: Array) -> Array[VisualData]:
 
 	return out
 
-class VisualObject:
-	extends Resource
-	@export var pos: Vector3
-	@export var delta: Vector3
-	@export var color: int
-	@export var type: int
+static func _parse_visual_object(parser: TransmissionParser) -> VisualObject:
+	var wip: VisualObject = VisualObject.new()
+	if parser.try_consume(SigDB.CUBE) and SigDB.support_dscr(SigDB.CUBE):
+		wip.type = SigDB.CUBE
+	elif parser.try_consume(SigDB.BOX) and SigDB.support_dscr(SigDB.BOX):
+		wip.type = SigDB.BOX
+	elif parser.try_consume(SigDB.RENDER_LINE) and SigDB.support_dscr(SigDB.RENDER_LINE):
+		wip.type = SigDB.RENDER_LINE
+	else:
+		parser.try_consume(SigDB.RENDER_SPHERE)
+		wip.type = SigDB.RENDER_SPHERE
+
+	wip.pos.x = parser.read_number()
+	parser.expect(SigDB.SEP)
+	wip.pos.y = parser.read_number()
+	parser.expect(SigDB.SEP)
+	wip.pos.z = parser.read_number()
+	parser.expect(SigDB.SEP)
+	var v0: float = parser.read_number()
+	parser.expect(SigDB.SEP)
+	var v1: float = parser.read_number()
+	if wip.type == SigDB.BOX:
+		wip.delta.x = v0
+		wip.delta.y = v1
+		parser.expect(SigDB.SEP)
+		var v2: float = parser.read_number()
+		wip.delta.z = v2
+		parser.expect(SigDB.SEP)
+		wip.color = int(parser.read_number())
+	elif wip.type == SigDB.RENDER_LINE:
+		wip.delta.x = v0
+		wip.delta.y = v1
+		parser.expect(SigDB.SEP)
+		wip.delta.z = parser.read_number()
+		parser.expect(SigDB.SEP)
+		wip.color = int(parser.read_number())
+	else:
+		wip.delta = Vector3(v0, v0, v0)
+		wip.color = int(v1)
+	parser.try_consume(SigDB.SEP)
+	return wip

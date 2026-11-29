@@ -74,6 +74,7 @@ func _on_pitch_slider_value_changed(value: float):
 @onready var line_mesh: ImmediateMesh = $Intermediate/Corpus/RenderAndYaw/VisualizerRect/SubViewport/Lines.mesh
 
 var saved_data: Array[SignalRendering.VisualData] = []
+var current_data: SignalRendering.VisualData = null
 var data_index: int = 0
 
 func prepare_from_multiple(data: Array[SignalRendering.VisualData]):
@@ -103,6 +104,7 @@ func _on_prev_button_pressed():
 	render_data(saved_data[data_index])
 
 func render_data(data: SignalRendering.VisualData):
+	current_data = data
 	multimesh_spheres.instance_count = 0
 	line_mesh.clear_surfaces()
 
@@ -254,3 +256,6 @@ func _calc_center_button_enabled():
 		pitch_slider.value == 0 and
 		cam_pivot.position == Vector3.ZERO
 	)
+
+func _on_copy_button_pressed():
+	DisplayServer.clipboard_set(current_data.to_signal_string() if current_data else "")

@@ -5,6 +5,7 @@
 ### Additions
 
 * Added Pусский/Russian translations by Konstans (@konstans_ on Discord)! Hell yeah!
+* Added copy button to renders/images/visuals (|-53)
 
 ### Fixes
 
