@@ -97,14 +97,14 @@ func _reload(reload_search: bool = true):
 		if c is not LibraryEntry:
 			continue
 		c = c as LibraryEntry
-		if c.trans_name not in LibraryHandler.get_all_transmissions():
+		if c.get_t_name() not in LibraryHandler.get_all_transmissions():
 			c.queue_free()
 		else:
-			known.append(c.trans_name)
+			known.append(c.get_t_name())
 	for s in LibraryHandler.get_all_transmissions():
 		if s not in known:
 			var c: LibraryEntry = lib_entry.instantiate()
-			c.trans_name = s
+			c.set_t_name(s)
 			catalog.add_child(c)
 	if search.text.is_empty():
 		_do_sort()
@@ -164,7 +164,7 @@ func _do_sort(order: Array = []):
 		var s: String = order[i]
 		for j: int in range(i, catalog.get_child_count()):
 			var c: LibraryEntry = catalog.get_child(j)
-			if c.trans_name == s:
+			if c.get_t_name() == s:
 				catalog.move_child(c, i)
 				c.show()
 				break
@@ -181,7 +181,7 @@ func _do_search(new_text: String):
 		_do_sort()
 		return
 	var best_candidates: Array[String] = AutocompleteManager.get_dl_candidates(
-		new_text, catalog.get_children().map(func (a: LibraryEntry): return a.trans_name), 10
+		new_text, catalog.get_children().map(func (a: LibraryEntry): return a.get_t_name()), 10
 	)
 	_do_sort(best_candidates)
 

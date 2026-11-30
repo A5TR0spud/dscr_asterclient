@@ -17,12 +17,9 @@ script = ExtResource("1_ntelf")
 [node name="RefreshDebounce" type="Timer" parent="." unique_id=1198453371]
 wait_time = 0.8
 
-[node name="Body" type="HSplitContainer" parent="." unique_id=281498039]
+[node name="Body" type="HBoxContainer" parent="." unique_id=1468802568]
 layout_mode = 2
 size_flags_vertical = 3
-split_offsets = PackedInt32Array(-15)
-dragger_visibility = 1
-split_offset = -15
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Body" unique_id=1582653615]
 layout_mode = 2
@@ -153,7 +150,10 @@ button_pressed = true
 
 [node name="Sidebar" type="VBoxContainer" parent="Body" unique_id=2026873200]
 layout_mode = 2
-size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="Body/Sidebar" unique_id=1111132736]
+layout_mode = 2
+text = "root/folder/"
 
 [node name="SearchBar" type="LineEdit" parent="Body/Sidebar" unique_id=261753321]
 custom_minimum_size = Vector2(160, 0)
@@ -176,7 +176,7 @@ size_flags_vertical = 3
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 2
 
-[node name="Catalogue" type="HFlowContainer" parent="Body/Sidebar/ScrollContainer" unique_id=1869558709]
+[node name="Catalogue" type="GridContainer" parent="Body/Sidebar/ScrollContainer" unique_id=1202212954]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3

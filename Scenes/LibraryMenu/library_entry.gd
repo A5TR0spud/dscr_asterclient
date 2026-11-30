@@ -1,14 +1,33 @@
-extends Label
+extends Control
 class_name LibraryEntry
 
-var trans_name: String = ""
+@export var folder_icon: Texture2D
+@export var transmission_icon: Texture2D
+
+@onready var name_label: Label = $StackBox/ScrollContainer/Label
+@onready var button: Button = $MarginContainer/Button
+@onready var tex: TextureRect = $StackBox/MarginContainer/TextureRect
+
+var _trans_name: String = ""
+var _is_folder: bool = false
+
+func set_is_folder(is_folder: bool = _is_folder):
+	_is_folder = is_folder
+	if is_node_ready():
+		tex.texture = folder_icon if is_folder else transmission_icon
+
+func set_t_name(new_name: String = _trans_name):
+	_trans_name = new_name
+	if is_node_ready():
+		name_label.text = new_name
+		button.tooltip_text = new_name
+
+func get_t_name() -> String:
+	return _trans_name
 
 func _ready():
-	text = trans_name
+	set_t_name()
+	set_is_folder()
 
-func _gui_input(event: InputEvent):
-	if event is InputEventMouse:
-		event = event as InputEventMouse
-		if event.button_mask != MouseButton.MOUSE_BUTTON_LEFT or not event.is_pressed():
-			return
-		Library.open_transmission(trans_name)
+func _on_button_pressed():
+	Library.open_transmission(_trans_name)

@@ -1,16 +1,68 @@
-[gd_scene format=3 uid="uid://cdwvxll5uy32e"]
+[gd_scene format=3 uid="uid://rgbrjg0upois"]
 
-[ext_resource type="StyleBox" uid="uid://dcmofilgg82h2" path="res://Styling/panel_style.tres" id="1_nk15b"]
-[ext_resource type="Script" uid="uid://c8btulsry70gn" path="res://Scenes/LibraryMenu/library_entry.gd" id="2_hc70a"]
+[ext_resource type="Script" uid="uid://ccs8gr37utpk0" path="res://Scenes/LibraryMenu/library_entry.gd" id="2_hc70a"]
+[ext_resource type="Texture2D" uid="uid://cnpnn7wqnvgqs" path="res://Assets/Icons/library_folder.png" id="2_li3s1"]
+[ext_resource type="Texture2D" uid="uid://cj7hhseilte2a" path="res://Assets/Icons/transmission.png" id="3_82pad"]
+[ext_resource type="Script" uid="uid://dyrk2tduw4pqv" path="res://Scripts/NodeTypes/PingPongScroll.gd" id="4_0nx42"]
 
-[node name="LibraryEntry" type="Label" unique_id=130380178]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 1
-mouse_default_cursor_shape = 2
-theme_override_styles/normal = ExtResource("1_nk15b")
-text = "transmission name"
+[node name="LibraryEntry" type="MarginContainer" unique_id=988806761]
+custom_minimum_size = Vector2(300, 0)
+custom_maximum_size = Vector2(300, -1)
+propagate_maximum_size = false
+offset_right = 300.0
+offset_bottom = 32.0
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
 script = ExtResource("2_hc70a")
+folder_icon = ExtResource("2_li3s1")
+transmission_icon = ExtResource("3_82pad")
+
+[node name="StackBox" type="HBoxContainer" parent="." unique_id=427640431]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="StackBox" unique_id=347018619]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+
+[node name="TextureRect" type="TextureRect" parent="StackBox/MarginContainer" unique_id=1299894884]
+custom_minimum_size = Vector2(24, 24)
+custom_maximum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("2_li3s1")
+stretch_mode = 5
+
+[node name="ScrollContainer" type="ScrollContainer" parent="StackBox" unique_id=86280856]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+scroll_horizontal = 23
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 0
+scroll_horizontal_by_default = true
+script = ExtResource("4_0nx42")
+speed = 12.0
+metadata/_custom_type_script = "uid://dyrk2tduw4pqv"
+
+[node name="Label" type="Label" parent="StackBox/ScrollContainer" unique_id=1567751323]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "EMJ: steamhappy :) EMJ: steamhappy :)"
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1282726989]
+layout_mode = 2
+theme_override_constants/margin_left = -4
+theme_override_constants/margin_top = -4
+theme_override_constants/margin_right = -4
+theme_override_constants/margin_bottom = -4
+
+[node name="Button" type="Button" parent="MarginContainer" unique_id=1904441601]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+
+[connection signal="pressed" from="MarginContainer/Button" to="." method="_on_button_pressed"]
