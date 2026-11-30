@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b1t0ne2nxs6pi"]
 
 [ext_resource type="Script" uid="uid://baymf4kshn718" path="res://Scenes/ReferenceTab/element_cell.gd" id="1_ilioc"]
+[ext_resource type="Script" uid="uid://dyrk2tduw4pqv" path="res://Scripts/NodeTypes/PingPongScroll.gd" id="2_tgtpm"]
 
 [node name="ElementCell" type="PanelContainer" unique_id=1338587854]
 offset_right = 107.0
@@ -8,10 +9,6 @@ offset_bottom = 115.0
 size_flags_horizontal = 3
 mouse_filter = 1
 script = ExtResource("1_ilioc")
-
-[node name="EdgeTimer" type="Timer" parent="." unique_id=1310362307]
-wait_time = 1.61384
-one_shot = true
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=753709687]
 layout_mode = 2
@@ -39,13 +36,14 @@ size_flags_vertical = 6
 text = "H"
 horizontal_alignment = 1
 
-[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=72012594]
-custom_minimum_size = Vector2(0, 14)
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=411088325]
 layout_mode = 2
 mouse_filter = 2
 horizontal_scroll_mode = 3
 vertical_scroll_mode = 0
 scroll_horizontal_by_default = true
+script = ExtResource("2_tgtpm")
+metadata/_custom_type_script = "uid://dyrk2tduw4pqv"
 
 [node name="Name" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer" unique_id=1875315365]
 layout_mode = 2

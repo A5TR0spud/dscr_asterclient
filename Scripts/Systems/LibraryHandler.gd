@@ -10,7 +10,7 @@ static func set_transmission(trx_name: String, msg: PackedInt64Array):
 	SaveSystem.save_library()
 
 static func get_transmission(trx_name: String) -> PackedInt64Array:
-	return PackedInt64Array((SaveSystem.library.get(trx_name, []) as Array).map(func(a): return int(a)))
+	return PackedInt64Array(SaveSystem.library.get(trx_name, []))
 
 static func forget_transmission(trx_name: String, reload: bool = true):
 	SaveSystem.library.erase(trx_name)

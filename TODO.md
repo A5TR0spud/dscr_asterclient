@@ -1,6 +1,9 @@
 ## TODO
 
 * folders for library
+* ctrl s for library
+* make unread chat tabs yellow and pinged chat tabs... more yellow...?
+* steal jingle from 3544 for new messages
 * per-channel mute
 * signal counter in parse bar
 * unit circle reference

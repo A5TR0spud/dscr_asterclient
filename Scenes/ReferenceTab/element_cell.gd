@@ -6,8 +6,6 @@ class_name ElementCell
 @onready var proton_label: Label = $MarginContainer/VBoxContainer/Head/ProtonCt
 @onready var symbol_label: Label = $MarginContainer/VBoxContainer/Symbol
 @onready var name_label: Label = $MarginContainer/VBoxContainer/ScrollContainer/Name
-@onready var name_scroll: HScrollBar = $MarginContainer/VBoxContainer/ScrollContainer.get_h_scroll_bar()
-@onready var edger: Timer = $EdgeTimer
 
 var _pd_table: PeriodicTable
 
@@ -52,15 +50,6 @@ func _process(delta):
 		modulate.a = min(modulate.a + delta * 3.0, 1)
 	else:
 		modulate.a = max(modulate.a - delta * 3.0, 0.5)
-	
-	if not edger.is_stopped():
-		return
-	if not going_right:
-		delta *= -1
-	name_scroll.value += delta * 6.0
-	if name_scroll.value >= name_scroll.max_value - name_scroll.page or name_scroll.value <= 0:
-		going_right = not going_right
-		edger.start(2 * Main.HE6_HALF_LIFE)
 
 enum Metallicity {
 	METAL = 0,

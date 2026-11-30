@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://crrlpone5bb0y"
-path="res://.godot/imported/transmission_simple.png-d240814786a0cc7776fe4eaae9ab2a94.ctex"
+uid="uid://cnpnn7wqnvgqs"
+path="res://.godot/imported/library_folder.png-b258d35934a4d77ce73648d133a943d6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Icons/AsOfYetUnused/transmission_simple.png"
-dest_files=["res://.godot/imported/transmission_simple.png-d240814786a0cc7776fe4eaae9ab2a94.ctex"]
+source_file="res://Assets/Icons/library_folder.png"
+dest_files=["res://.godot/imported/library_folder.png-b258d35934a4d77ce73648d133a943d6.ctex"]
 
 [params]
 

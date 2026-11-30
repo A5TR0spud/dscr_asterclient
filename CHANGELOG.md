@@ -6,6 +6,7 @@
 
 * Added Pусский/Russian translations by Konstans (@konstans_ on Discord)! Hell yeah!
 * Added copy button to renders/images/visuals (|-53)
+* Can now use `ctrl`/`cmd`+`enter` for newline (in addition to existing `shift`+`enter`)
 
 ### Fixes
 

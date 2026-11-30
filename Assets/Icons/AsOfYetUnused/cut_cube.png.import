@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cti0yirl0u427"
-path="res://.godot/imported/image_eye.svg-4ee7f22d5a43b142353c151026a5c8be.ctex"
+uid="uid://cd5efl64ms8x7"
+path="res://.godot/imported/cut_cube.png-7615fd2472d2576341896d6eefaa829e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Icons/AsOfYetUnused/image_eye.svg"
-dest_files=["res://.godot/imported/image_eye.svg-4ee7f22d5a43b142353c151026a5c8be.ctex"]
+source_file="res://Assets/Icons/AsOfYetUnused/cut_cube.png"
+dest_files=["res://.godot/imported/cut_cube.png-7615fd2472d2576341896d6eefaa829e.ctex"]
 
 [params]
 
@@ -23,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
@@ -38,6 +38,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false

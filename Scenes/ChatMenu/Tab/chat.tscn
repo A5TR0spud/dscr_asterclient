@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://c81wheph0v6l6" path="res://Scenes/ChatMenu/custom_underline_bold.gd" id="4_pvrrr"]
 [ext_resource type="Texture2D" uid="uid://bvupahebriyvc" path="res://Assets/Icons/quick_trans_insert.png" id="5_4t4sc"]
 [ext_resource type="StyleBox" uid="uid://b1t3fn13p4807" path="res://Styling/Seps/h_split.tres" id="6_4t4sc"]
+[ext_resource type="Script" uid="uid://7gga31jeosxl" path="res://Localization/LocaleNode.gd" id="8_6spr0"]
 
 [node name="Chat" type="VBoxContainer" unique_id=2068892274]
 anchors_preset = 15
@@ -86,7 +87,7 @@ layout_mode = 2
 
 [node name="QuickTransmission" parent="BottomBar/SideOptionsWrapper/SideOptions" unique_id=171257682 instance=ExtResource("4_a6gc7")]
 texture_filter = 1
-custom_minimum_size = Vector2(0, 33)
+custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 icon = ExtResource("5_4t4sc")
 tooltip_key = "TAB_LIBRARY"
@@ -116,6 +117,13 @@ layout_mode = 2
 layout_mode = 2
 focus_next = NodePath("../QTList")
 max_length = 30
+
+[node name="LocaleNode" type="Node" parent="BottomBar/SideOptionsWrapper/SideOptions/QuickTransmission/Control/PanelContainer/VBoxContainer/QTSearch" unique_id=1179349417]
+script = ExtResource("8_6spr0")
+translations = Dictionary[StringName, String]({
+&"placeholder_text": "LIBRARY_SEARCH"
+})
+metadata/_custom_type_script = "uid://7gga31jeosxl"
 
 [node name="QTList" type="ItemList" parent="BottomBar/SideOptionsWrapper/SideOptions/QuickTransmission/Control/PanelContainer/VBoxContainer" unique_id=1426516848]
 custom_maximum_size = Vector2(-1, 400)
