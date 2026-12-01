@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://bmdqnyqrqbb4g"]
+
+[ext_resource type="Script" uid="uid://7gga31jeosxl" path="res://Localization/LocaleNode.gd" id="1_11fwj"]
+[ext_resource type="Script" uid="uid://csq7tmpioqp74" path="res://Scenes/LibraryMenu/library_browser.gd" id="1_jsl66"]
+[ext_resource type="Script" uid="uid://b17wh5igsahay" path="res://Scripts/NodeTypes/AutoScroll.gd" id="2_jsl66"]
+
+[node name="LibraryBrowser" type="VBoxContainer" unique_id=1448157794]
+script = ExtResource("1_jsl66")
+
+[node name="PathRow" type="HBoxContainer" parent="." unique_id=363293615]
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="PathRow" unique_id=1141150571]
+layout_mode = 2
+text = "<"
+
+[node name="LocaleNode" type="Node" parent="PathRow/BackButton" unique_id=837366649]
+script = ExtResource("1_11fwj")
+translations = Dictionary[StringName, String]({
+&"text": "LIBRARY_FOLDER_PREVIOUS"
+})
+metadata/_custom_type_script = "uid://7gga31jeosxl"
+
+[node name="AutoScrollContainer" type="ScrollContainer" parent="PathRow" unique_id=109730000]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 0
+script = ExtResource("2_jsl66")
+tolerance = 0
+vertical = false
+metadata/_custom_type_script = "uid://b17wh5igsahay"
+
+[node name="MarginContainer" type="MarginContainer" parent="PathRow/AutoScrollContainer" unique_id=15206770]
+layout_mode = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="Path" type="Label" parent="PathRow/AutoScrollContainer/MarginContainer" unique_id=628735653]
+layout_mode = 2
+text = "root/folder/"
+
+[node name="SearchBar" type="LineEdit" parent="." unique_id=271712491]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+placeholder_text = "search"
+max_length = 30
+context_menu_enabled = false
+emoji_menu_enabled = false
+
+[node name="LocaleNode" type="Node" parent="SearchBar" unique_id=518320534]
+script = ExtResource("1_11fwj")
+translations = Dictionary[StringName, String]({
+&"placeholder_text": "LIBRARY_SEARCH"
+})
+metadata/_custom_type_script = "uid://7gga31jeosxl"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1447847027]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 2
+
+[node name="Catalogue" type="VBoxContainer" parent="ScrollContainer" unique_id=1550188613]
+custom_minimum_size = Vector2(300, 0)
+custom_maximum_size = Vector2(300, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Folders" type="VBoxContainer" parent="ScrollContainer/Catalogue" unique_id=657446075]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Transmissions" type="VBoxContainer" parent="ScrollContainer/Catalogue" unique_id=306752361]
+layout_mode = 2
+size_flags_vertical = 3
+
+[connection signal="pressed" from="PathRow/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="text_changed" from="SearchBar" to="." method="_on_search_bar_text_changed"]

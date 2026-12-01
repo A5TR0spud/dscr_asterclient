@@ -3,10 +3,11 @@ class_name AutoScrollContainer
 
 var _old_bottom: float = 0
 @export var tolerance: int = 12
-@onready var _scrollbar: VScrollBar = get_v_scroll_bar()
+@export var vertical: bool = true
+var _scrollbar: ScrollBar
 
 func _was_scrolled_to_bottom() -> bool:
-	var bottom_scroll: float = _old_bottom - scroll_vertical
+	var bottom_scroll: float = _old_bottom - _scrollbar.value
 	return bottom_scroll <= tolerance
 
 func get_scroll_from_bottom() -> float:
@@ -23,6 +24,8 @@ func bottom_is_visible() -> bool:
 	return _was_scrolled_to_bottom()
 
 func _ready():
+	@warning_ignore("incompatible_ternary")
+	_scrollbar = get_v_scroll_bar() if vertical else get_h_scroll_bar()
 	_scrollbar.changed.connect(_on_changed)
 	_old_bottom = 0
 

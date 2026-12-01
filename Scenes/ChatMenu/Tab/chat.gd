@@ -39,7 +39,7 @@ func _ready():
 	_refresh_parse_bar()
 
 func refresh_little_menu() -> void:
-	quick_transmission_button.visible = not LibraryHandler.get_all_transmissions().is_empty()
+	quick_transmission_button.visible = not LibraryHandler.get_all_transmissions([]).is_empty()
 	edit_side_options.visible = quick_transmission_button.visible
 
 func _input(event: InputEvent) -> void:
@@ -487,7 +487,7 @@ func _select_qt_item(idx: int):
 	var l0: int = trans_edit.get_caret_line()
 	trans_edit.insert_text_at_caret(
 		DictionaryHandler.signals_to_words(
-			LibraryHandler.get_transmission(
+			LibraryHandler.get_transmission( [],
 				quick_transmission_list.get_item_text(idx)
 			),
 			true
@@ -501,7 +501,7 @@ func _select_qt_item(idx: int):
 
 func _do_qt_search(new_text: String = ""):
 	quick_transmission_list.clear()
-	var order: Array = LibraryHandler.get_all_transmissions()
+	var order: Array = LibraryHandler.get_all_transmissions([])
 	if new_text.is_empty():
 		order.sort()
 	else:

@@ -6,11 +6,10 @@
 [ext_resource type="Script" uid="uid://dyrk2tduw4pqv" path="res://Scripts/NodeTypes/PingPongScroll.gd" id="4_0nx42"]
 
 [node name="LibraryEntry" type="MarginContainer" unique_id=988806761]
-custom_minimum_size = Vector2(300, 0)
-custom_maximum_size = Vector2(300, -1)
 propagate_maximum_size = false
 offset_right = 300.0
 offset_bottom = 32.0
+size_flags_horizontal = 3
 theme_override_constants/margin_left = 4
 theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 4
@@ -40,7 +39,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 mouse_filter = 2
-scroll_horizontal = 23
+scroll_horizontal = 65
 horizontal_scroll_mode = 3
 vertical_scroll_mode = 0
 scroll_horizontal_by_default = true

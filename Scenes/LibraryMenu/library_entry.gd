@@ -11,6 +11,8 @@ class_name LibraryEntry
 var _trans_name: String = ""
 var _is_folder: bool = false
 
+signal pressed(trans_name: String, is_folder: bool)
+
 func set_is_folder(is_folder: bool = _is_folder):
 	_is_folder = is_folder
 	if is_node_ready():
@@ -30,4 +32,4 @@ func _ready():
 	set_is_folder()
 
 func _on_button_pressed():
-	Library.open_transmission(_trans_name)
+	pressed.emit(_trans_name, _is_folder)

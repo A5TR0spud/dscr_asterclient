@@ -158,6 +158,7 @@ static func load_nicknames() -> void:
 	Main.on_nicknames_reload()
 
 static func save_library() -> void:
+	LibraryHandler.export()
 	var json_string := JSON.stringify(library, "\t")
 	var file_access := FileAccess.open(opened_save_folder.path_join(_LIBRARY_PATH), FileAccess.WRITE)
 	if not file_access:
@@ -179,6 +180,7 @@ static func load_library() -> void:
 		print("JSON Parse Error: ", error)
 		return
 	library = json.data
+	LibraryHandler.import()
 	Main.on_library_reload()
 
 static func save_settings() -> void:
