@@ -131,7 +131,7 @@ DICT_EDIT_YES_BOLD,-108,,Yes,tak,Oui,Да
 DICT_EDIT_ITALICS,-42 -49 -86 -51,,Italicize?,Pochyl?,Italique,Курсив?
 DICT_EDIT_NO_ITALICS,-174 -29 -85,,No,nie,Non,Нет
 DICT_EDIT_YES_ITALICS,-174 -85,,Yes,tak,Oui,Да
-DICT_EDIT_UNDERLINE,-109 -51 -17,,Underline?,Podkreśl?,Sousligné,Подчеркнуть?
+DICT_EDIT_UNDERLINE,-109 -51 -17,,Underline?,Podkreśl?,Souligné,Подчеркнуть?
 DICT_EDIT_NO_UNDERLINE,-100 -29,,No,nie,Non,Нет
 DICT_EDIT_YES_UNDERLINE,-100,,Yes,tak,Oui,Да
 DICT_EDIT_STRIKETHROUGH,-114 -51 -17,,Strikethrough?,Przekreśl?,Barré,Зачеркнуть?
@@ -298,6 +298,6 @@ SETTINGS_REQUEST_ATTENTION_ALWAYS,-110,,All messages,po każdej wiadomości,Tous
 IMAGE_PREVIOUS,-118,,<,‹,,<
 IMAGE_NEXT,-120,,>,›,,>
 IMAGE_CURRENT,{0} -2 {1},,{0}/{1},{0} z {1},,{0} из {1}
-IMAGE_RECENTER,-16 -14 0 -3 0 -3 0 -15 -41 -39,,Recenter,,Recentrer,
-IMAGE_RESOLUTION,-53 -163 -158 -23 -174,,Change resolution,,Modifier la résolution,
+IMAGE_RECENTER,-16 -14 0 -3 0 -3 0 -15 -41 -39,,Recenter,,Recentrer,Вернуться в центр
+IMAGE_RESOLUTION,-53 -163 -158 -23 -174,,Change resolution,,Changer la résolution,Изменить разрешение
 LIBRARY_FOLDER_SEP,{0} -14 {1},,{0}\{1},,,
