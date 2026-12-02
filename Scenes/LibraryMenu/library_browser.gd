@@ -13,6 +13,14 @@ var lib_entry = preload("res://Scenes/LibraryMenu/library_entry.tscn")
 
 var _path: PackedStringArray = []
 
+func clear_search():
+	search.clear()
+	_path.clear()
+	_reload()
+
+func select_search_bar():
+	search.grab_focus()
+
 func get_browsed_directory() -> PackedStringArray:
 	return _path
 

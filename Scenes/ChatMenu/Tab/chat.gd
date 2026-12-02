@@ -14,8 +14,7 @@ static var chat_channel_scene = preload("uid://c7bn3w1ijabx4")
 @onready var edit_side_options: Control = $BottomBar/SideOptionsWrapper/SideOptions
 @onready var quick_transmission_button: IconButton = $BottomBar/SideOptionsWrapper/SideOptions/QuickTransmission
 @onready var quick_transmission_panel: PanelContainer = $BottomBar/SideOptionsWrapper/SideOptions/QuickTransmission/Control/PanelContainer
-@onready var quick_transmission_search: LineEdit = $BottomBar/SideOptionsWrapper/SideOptions/QuickTransmission/Control/PanelContainer/VBoxContainer/QTSearch
-@onready var quick_transmission_list: ItemList = $BottomBar/SideOptionsWrapper/SideOptions/QuickTransmission/Control/PanelContainer/VBoxContainer/QTList
+@onready var quick_transmission_browser: LibraryBrowser = $BottomBar/SideOptionsWrapper/SideOptions/QuickTransmission/Control/PanelContainer/LibraryBrowser
 @onready var parse_bar_word: RichTextLabel = $ParseBarBox/ParseBarScroller/HBoxContainer/PWordLabel
 #TODO: look into ways to remove this that still clip the parse bar's text instead of letting it run wild in width
 @onready var parse_bar_scroll: ScrollContainer = $ParseBarBox/ParseBarScroller
@@ -461,12 +460,10 @@ func hide_qt_panel():
 	quick_transmission_panel.hide()
 
 func popup_qt_panel():
-	quick_transmission_list.get_v_scroll_bar().value = 0
 	quick_transmission_panel.show()
 	quick_transmission_panel.reset_size.call_deferred()
-	quick_transmission_search.clear()
-	_do_qt_search()
-	quick_transmission_search.grab_focus()
+	quick_transmission_browser.clear_search()
+	quick_transmission_browser.select_search_bar()
 
 func _on_quick_transmission_pressed():
 	if quick_transmission_panel.visible:
@@ -474,22 +471,12 @@ func _on_quick_transmission_pressed():
 	else:
 		popup_qt_panel()
 
-func _on_qt_search_text_changed(new_text: String):
-	_do_qt_search(new_text)
-
-func _on_qt_list_item_clicked(index: int, _at_position: Vector2, mouse_button_index: int):
-	if mouse_button_index != MOUSE_BUTTON_LEFT:
-		return
-	_select_qt_item(index)
-
-func _select_qt_item(idx: int):
+func _on_library_browser_transmission_opened(path_array, tr_name):
 	var c0: int = trans_edit.get_caret_column()
 	var l0: int = trans_edit.get_caret_line()
 	trans_edit.insert_text_at_caret(
 		DictionaryHandler.signals_to_words(
-			LibraryHandler.get_transmission( [],
-				quick_transmission_list.get_item_text(idx)
-			),
+			LibraryHandler.get_transmission(path_array, tr_name),
 			true
 		)
 	)
@@ -498,42 +485,7 @@ func _select_qt_item(idx: int):
 	trans_edit.grab_focus()
 	trans_edit.select(l0, c0, l1, c1)
 	hide_qt_panel()
-
-func _do_qt_search(new_text: String = ""):
-	quick_transmission_list.clear()
-	var order: Array = LibraryHandler.get_all_transmissions([])
-	if new_text.is_empty():
-		order.sort()
-	else:
-		order = AutocompleteManager.get_dl_candidates(
-			new_text, order, 10
-		)
-	for s: String in order:
-		quick_transmission_list.add_item(s)
-
-func _on_qt_search_gui_input(event: InputEvent):
-	var selected = quick_transmission_list.get_selected_items()
-	var idx = selected[0] if not selected.is_empty() else 0
-	if event.is_action_pressed("ui_down", true):
-		idx = min(idx + 1, quick_transmission_list.item_count - 1)
-		quick_transmission_list.select(idx)
-		quick_transmission_list.ensure_current_is_visible()
-		accept_event()
-		return
-	if event.is_action_pressed("ui_up", true):
-		idx = max(idx - 1, 0)
-		quick_transmission_list.select(idx)
-		quick_transmission_list.ensure_current_is_visible()
-		accept_event()
-		return
-	if event.is_action_pressed("autocomplete_accept") or event.is_action_pressed("ui_text_submit"):
-		_select_qt_item(idx)
-		accept_event()
-		return
-	if event.is_action_pressed("ui_close_dialog"):
-		hide_qt_panel()
-		accept_event()
-		return
+	quick_transmission_browser.clear_search()
 
 #endregion
 

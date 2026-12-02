@@ -71,10 +71,12 @@ size_flags_vertical = 3
 [node name="Folders" type="VBoxContainer" parent="ScrollContainer/Catalogue" unique_id=657446075]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_constants/separation = 2
 
 [node name="Transmissions" type="VBoxContainer" parent="ScrollContainer/Catalogue" unique_id=306752361]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_constants/separation = 2
 
 [connection signal="pressed" from="PathRow/BackButton" to="." method="_on_back_button_pressed"]
 [connection signal="text_changed" from="SearchBar" to="." method="_on_search_bar_text_changed"]
