@@ -241,7 +241,7 @@ func send_message(written: String) -> Array:
 			Chat.new_log(Chat.State.INPUT_COMMAND_LENGTH_INVALID, [SigDB.CHANNEL_LEAVE, 2])
 			return [false, MessageCompilationResult.COMMAND_FAILED]
 		var res := MessageCompilationResult.REDUNDANT
-		if Chat.channel_is_available(sig[1]):
+		if Chat.channel_is_selectable(sig[1]):
 			res = MessageCompilationResult.HIDE_SENT
 		Chat.disable_channel(sig[1])
 		return [true, res]

@@ -183,7 +183,7 @@ static func new_transmission(packet: PackedStringArray) -> void:
 			not channel.scroll_container.bottom_is_visible() or
 			not instance.is_visible_in_tree()
 		)
-		and channel_is_available(channel_id)
+		and channel_is_selectable(channel_id)
 	):
 		SoundManager.play_sound(SoundManager.Sounds.NOTIFICATION)
 		var flash_taskbar: bool = SettingsHandler.request_attention_mode == 2
@@ -247,7 +247,12 @@ enum State {
 	DUPLICATE_NUMBER,
 }
 
-static func channel_is_available(id = null) -> bool:
+static func channel_exists(id = null) -> bool:
+	if id == null:
+		return true
+	return instance.channel_container.has_node(str(id))
+
+static func channel_is_selectable(id = null) -> bool:
 	if id == null:
 		return true
 	var has: bool = instance.channel_container.has_node(str(id))
@@ -292,11 +297,15 @@ static func get_current_channel_node() -> ChatChannel:
 
 static func enable_channel(id: int, save: bool = true):
 	var tabber: TabContainer = instance.channel_container
+	var had_tab: bool = channel_exists(id)
 	var tab_id = get_channel_node(id).get_index()
 	tabber.set_tab_hidden(tab_id, false)
 	if save and id not in SettingsHandler.opened_channels:
 		SettingsHandler.opened_channels.append(id)
-		SettingsHandler.save()
+		if had_tab:
+			save_tab_order()
+		else:
+			SettingsHandler.save()
 	if id == SigDB.CHANNEL_SKELETON_KEY:
 		for tab_to_bone in range(tabber.get_tab_count()):
 			var bone_id: Variant = (tabber.get_child(tab_to_bone) as ChatChannel).id
@@ -310,7 +319,7 @@ static func disable_channel(id: int):
 	tabber.set_tab_hidden(tab_id, true)
 	if id in SettingsHandler.opened_channels:
 		SettingsHandler.opened_channels.erase(id)
-		instance._save_tab_order()
+		save_tab_order()
 	#if id == SKELETON_KEY:
 	#	for tab_to_bone in range(tabber.get_tab_count()):
 	#		var tab_to_check: Control = tabber.get_tab_control(tab_to_bone)
@@ -432,6 +441,9 @@ func _on_message_edit_submit_text(message: String):
 		Main.MessageCompilationResult.REDUNDANT:
 			SoundManager.play_sound(SoundManager.Sounds.REDUNDANT)
 
+static func save_tab_order():
+	instance._save_tab_order()
+
 func _save_tab_order():
 	var new_order: PackedInt64Array = []
 	var idx: int = 0
@@ -448,7 +460,7 @@ func _save_tab_order():
 	SettingsHandler.save()
 
 func _on_tab_container_active_tab_rearranged(_idx_to):
-	_save_tab_order()
+	save_tab_order()
 
 func _on_save_cooldown_timeout():
 	save_history()

@@ -11,6 +11,7 @@
 ### Fixes
 
 * Notifications play again when tabbed out of chat (such as in the Library)
+* Fixed hiding and showing a tab without rearranging it in one session causing it to lose its position when next booting up
 
 ## 0.11.1
 
