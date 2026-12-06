@@ -300,5 +300,11 @@ IMAGE_NEXT,-120,,>,›,,>
 IMAGE_CURRENT,{0} -2 {1},,{0}/{1},{0} z {1},,{0} из {1}
 IMAGE_RECENTER,-16 -14 0 -3 0 -3 0 -15 -41 -39,,Recenter,,Recentrer,
 IMAGE_RESOLUTION,-53 -163 -158 -23 -174,,Change resolution,,Modifier la résolution,
-LIBRARY_FOLDER_SEP,{0} -14 {1},,{0}\{1},,,
+LIBRARY_FOLDER_SEP,{0} {1} -14,,{0}\{1},,,
 LIBRARY_FOLDER_PREVIOUS,-118,,<,‹,,<
+LIBRARY_MAKE_FOLDER,-19 -38,,Create folder,,,
+LIBRARY_MAKE_TRANSMISSION,-43 -38,,Create transmission,,,
+LIB_FOLDER_DISSOLVE_ASK,-169 -40,,Empty folder?,,,
+LIB_FOLDER_DISSOLVE_CONFIRM,-170 -41,,Empty folder.,,,
+LIB_TRANS_EXTRACT_ASK,-119 -40,,Move out?,,,
+LIB_TRANS_EXTRACT_CONFIRM,-118 -41,,Move out.,,,

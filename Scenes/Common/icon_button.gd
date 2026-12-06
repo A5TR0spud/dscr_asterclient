@@ -1,5 +1,5 @@
 @tool
-extends MarginContainer
+extends Control
 class_name IconButton
 
 @export var icon: Texture2D:
@@ -49,7 +49,6 @@ func _on_change():
 		return
 	tex_rect.texture = icon
 	tex_rect.expand_mode = expand_mode
-	queue_sort()
 	button.toggle_mode = toggle_mode
 	button.button_pressed = button_pressed
 

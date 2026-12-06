@@ -23,6 +23,8 @@ func _ready():
 signal submit_text(message: String)
 
 func _request_code_completion(force: bool) -> void:
+	if _suppressed:
+		return
 	var word_under_caret: String = get_signal_under_caret()
 	word_under_caret = AutocompleteManager.encode_special_chars(word_under_caret)
 	
@@ -82,6 +84,8 @@ func get_signal_under_caret() -> String:
 	return line_text.substr(bounds[0], bounds[1] - bounds[0])
 
 func _show_custom_popup(options: Array):
+	if _suppressed:
+		return
 	autocomplete_list.clear()
 	for option in options:
 		autocomplete_list.add_item(AutocompleteManager.decode_special_chars(option))
@@ -112,6 +116,15 @@ func _set_popup_size():
 	autocomplete_list.custom_maximum_size.y = autocomplete_list.get_item_rect(0).size.y * 8 - 1
 	autocomplete_list.reset_size()
 	auto_list_panel.reset_size()
+
+var _suppressed: bool = false
+
+func suppress_autocomplete(suppress: bool):
+	if suppress:
+		_suppressed = true
+		auto_list_panel.hide()
+	else:
+		(func():_suppressed = false).call_deferred()
 
 func _on_text_changed():
 	_request_code_completion(false)
@@ -181,9 +194,10 @@ func _gui_input(event: InputEvent) -> void:
 		accept_event()
 		return
 	if event.is_action_pressed("ui_paste"):
+		suppress_autocomplete(true)
 		insert_text_at_caret(DisplayServer.clipboard_get().to_upper())
 		accept_event()
-		auto_list_panel.hide.call_deferred()
+		suppress_autocomplete(false)
 		return
 	if event.is_action("ui_undo") or event.is_action("ui_redo") or event.is_action("ui_text_select_all"):
 		return

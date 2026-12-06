@@ -7,6 +7,7 @@ class_name Library
 @onready var t_preview: TransEntry = $Body/HBoxContainer/Editor/VSplitContainer/TransHolder/TransmissionEntry
 @onready var debounce: Timer = $RefreshDebounce
 
+@onready var path_label: Label = $Body/HBoxContainer/Editor/PathLabel
 @onready var browser: LibraryBrowser = $Body/LibraryBrowser
 
 @onready var submit_lang: LocaleNode = $Body/HBoxContainer/Editor/Buttons/Submit/LocaleNode
@@ -21,7 +22,7 @@ var pre_name: String = ""
 var current_input: String = ""
 var current_transmission: PackedInt64Array = []
 var unsaved_changes: bool = false
-var path: PackedStringArray = []
+var pre_path: PackedStringArray = []
 
 static var instance: Library
 
@@ -34,7 +35,8 @@ static func make_transmission(title: String, message: Array):
 	instance.pre_name = title
 	instance.name_edit.text = title
 	instance.current_transmission = message
-	instance.path = instance.browser.get_browsed_directory()
+	instance.pre_path = instance.browser.get_browsed_directory()
+	instance.path_label.text = LibraryBrowser.path_to_string(instance.pre_path)
 	instance._reload()
 	instance.current_input = instance.words_edit.text
 	instance.force_select.emit()
@@ -45,7 +47,8 @@ func _on_library_browser_transmission_opened(path_array, tr_name):
 	pre_name = tr_name
 	name_edit.text = tr_name
 	current_transmission = LibraryHandler.get_transmission(path_array, tr_name)
-	path = path_array
+	pre_path = path_array
+	instance.path_label.text = LibraryBrowser.path_to_string(instance.pre_path)
 	_reload()
 	current_input = instance.words_edit.text
 
@@ -78,9 +81,12 @@ func _ready():
 	Main.instance.reload_library.connect(_reload)
 	Main.instance.reload_nicknames.connect(_refresh_preview)
 	Main.instance.on_callsign_changed.connect(func (_a): _refresh_preview())
-	Main.instance.localization_reload.connect(_refresh_rename_button)
-	Main.instance.localization_reload.connect(_set_sig_text)
+	Main.instance.localization_reload.connect(_on_locale_reload)
 
+func _on_locale_reload():
+	_refresh_rename_button()
+	_set_sig_text()
+	path_label.text = LibraryBrowser.path_to_string(pre_path)
 
 func _refresh_preview():
 	t_preview.refresh()
@@ -103,7 +109,7 @@ func _get_name() -> String:
 
 func save():
 	_evaluate_transmission()
-	LibraryHandler.set_transmission(browser.get_browsed_directory(), _get_name(), current_transmission)
+	LibraryHandler.set_transmission(pre_path, _get_name(), current_transmission)
 	_reload()
 	unsaved_changes = false
 	instance.pre_name = _get_name()
@@ -114,14 +120,16 @@ func _on_submit_pressed():
 
 func _on_cancel_pressed():
 	name_edit.text = pre_name
-	current_transmission = LibraryHandler.get_transmission(path, pre_name)
+	current_transmission = LibraryHandler.get_transmission(pre_path, pre_name)
 	_reload()
 	unsaved_changes = false
 
 func _on_delete_confirmed():
-	LibraryHandler.forget_transmission(path, _get_name())
+	LibraryHandler.forget_transmission(pre_path, _get_name())
 	name_edit.text = ""
 	words_edit.text = ""
+	pre_path.clear()
+	instance.path_label.text = LibraryBrowser.path_to_string(pre_path)
 	current_transmission = []
 	unsaved_changes = false
 	_reload()
@@ -140,7 +148,7 @@ func _on_trans_name_edit_text_changed(new_text: String):
 	refresh_submit_text(new_text)
 
 func refresh_submit_text(t: String = name_edit.text):
-	if t in LibraryHandler.get_all_transmissions(path):
+	if t in LibraryHandler.get_all_transmissions(pre_path):
 		submit_lang.translations.text = "LIBRARY_REPLACE"
 	else:
 		submit_lang.translations.text = "LIBRARY_NEW"
@@ -148,12 +156,12 @@ func refresh_submit_text(t: String = name_edit.text):
 	_refresh_rename_button()
 
 func _on_rename_button_pressed():
-	LibraryHandler.forget_transmission(path, pre_name, false)
+	LibraryHandler.forget_transmission(pre_path, pre_name, false)
 	save()
 
 func _refresh_rename_button():
 	rename_button.text = Localizer.translate("LIBRARY_RENAME", pre_name)
-	rename_button.visible = pre_name in LibraryHandler.get_all_transmissions(path) and _get_name() not in LibraryHandler.get_all_transmissions(path)
+	rename_button.visible = pre_name in LibraryHandler.get_all_transmissions(pre_path) and _get_name() not in LibraryHandler.get_all_transmissions(pre_path)
 
 func _on_v_split_container_item_rect_changed():
 	if not is_node_ready():

@@ -31,6 +31,9 @@ size_flags_stretch_ratio = 3.0
 layout_mode = 2
 size_flags_horizontal = 3
 
+[node name="PathLabel" type="Label" parent="Body/HBoxContainer/Editor" unique_id=942277808]
+layout_mode = 2
+
 [node name="Header" type="HBoxContainer" parent="Body/HBoxContainer/Editor" unique_id=177302105]
 layout_mode = 2
 theme_override_constants/separation = 12

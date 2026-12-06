@@ -30,8 +30,11 @@ const FOLDER: String = "folder"
 const TRANSMISSION: String = "trx"
 
 static func set_transmission(path: PackedStringArray, trx_name: String, msg: PackedInt64Array):
-	var cur: Dictionary = get_or_add_dir(path).get_or_add(TRANSMISSION)
+	var had: bool = get_or_add_dir(path).get_or_add(TRANSMISSION, {}).has(trx_name)
+	var cur: Dictionary = get_or_add_dir(path).get_or_add(TRANSMISSION, {})
 	cur.set(trx_name, msg)
+	if not had:
+		cur.sort()
 	Main.on_library_reload()
 	SaveSystem.save_library()
 
@@ -46,19 +49,64 @@ static func forget_transmission(path: PackedStringArray, trx_name: String, reloa
 		Main.on_library_reload()
 		SaveSystem.save_library()
 
-## Deletes a folder and moves its contents into the parent folder. Duplicate names will be deleted completely instead
-static func dissolve_folder(path: PackedStringArray):
-	if path.is_empty():
+static func forget_folder(path: PackedStringArray, fld_name: String, reload: bool = true):
+	var cur: Dictionary = get_or_add_folder(path)
+	cur.erase(fld_name)
+	if reload:
+		Main.on_library_reload()
+		SaveSystem.save_library()
+		
+static func move_folder(path_from: PackedStringArray, path_to: PackedStringArray, fld_name: String):
+	var fold_from: Dictionary = get_or_add_folder(path_from)
+	var fold_to: Dictionary = get_or_add_folder(path_to)
+	if fold_to.has(fld_name):
 		return
-	var trans: Dictionary = get_or_add_dir(path).get(TRANSMISSION, {})
-	var last: String = path.get(path.size() - 1)
-	path.remove_at(path.size() - 1)
+	fold_to.set(fld_name, fold_from.get(fld_name))
+	fold_from.erase(fld_name)
+	Main.on_library_reload()
+	SaveSystem.save_library()
+
+static func remove_subfolder_from_folder(path: PackedStringArray, fld_name: String):
+	var parent_path = path.duplicate()
+	parent_path.remove_at(parent_path.size() - 1)
+	move_folder(path, parent_path, fld_name)
+
+static func move_transmission(path_from: PackedStringArray, path_to: PackedStringArray, trx_name: String):
+	var trans_from: Dictionary = get_or_add_dir(path_from).get(TRANSMISSION, {})
+	var trans_to: Dictionary = get_or_add_dir(path_to).get(TRANSMISSION, {})
+	if trans_to.has(trx_name):
+		return
+	trans_to.set(trx_name, trans_from.get(trx_name))
+	trans_from.erase(trx_name)
+	Main.on_library_reload()
+	SaveSystem.save_library()
+
+static func remove_transmission_from_folder(path: PackedStringArray, trx_name: String):
+	var parent_path = path.duplicate()
+	parent_path.remove_at(parent_path.size() - 1)
+	move_transmission(path, parent_path, trx_name)
+
+## Empties a folder into its parent. Duplicate names will be ignored.
+static func empty_folder(path: PackedStringArray, fld_name: String):
+	var full_path: PackedStringArray = path.duplicate()
+	full_path.append(fld_name)
+	var trans: Dictionary = get_or_add_dir(full_path).get(TRANSMISSION, {})
 	var parent_trans: Dictionary = get_or_add_dir(path).get(TRANSMISSION, {})
-	for key in trans.keys():
+	var keys: Array = trans.keys().duplicate()
+	for key in keys:
 		if parent_trans.has(key):
 			continue
 		parent_trans.set(key, trans.get(key))
-	get_or_add_folder(path).erase(last)
+		trans.erase(key)
+		
+	var folds: Dictionary = get_or_add_folder(full_path)
+	var parent_folds: Dictionary = get_or_add_folder(path)
+	keys = folds.keys().duplicate()
+	for key in keys:
+		if parent_folds.has(key):
+			continue
+		parent_folds.set(key, folds.get(key))
+		folds.erase(key)
 	Main.on_library_reload()
 	SaveSystem.save_library()
 
@@ -83,10 +131,14 @@ static func get_or_add_dir(path: PackedStringArray) -> Dictionary:
 	return cur
 
 static func get_all_folders(path: PackedStringArray) -> Array[String]:
-	return get_or_add_folder(path).keys() as Array[String]
+	var o: Array[String] = []
+	o.assign(get_or_add_folder(path).keys() )
+	return o
 
 static func get_all_transmissions(path: PackedStringArray) -> Array[String]:
-	return get_or_add_dir(path).get_or_add(TRANSMISSION, {}).keys() as Array[String]
+	var o: Array[String] = []
+	o.assign(get_or_add_dir(path).get_or_add(TRANSMISSION, {}).keys())
+	return o
 
 static func import():
 	var loaded_version: int = SaveSystem.library.get(VERSION, 0)
@@ -99,6 +151,11 @@ static func _upgrade_0_to_1():
 	new.set(ROOT, {TRANSMISSION: SaveSystem.library.duplicate_deep()})
 	SaveSystem.library = new
 	SaveSystem.save_library()
+
+##TODO
+#static func _downgrade_1_to_0():
+#	var new: Dictionary = {}
+	
 
 static func export():
 	if not SaveSystem.library.has(VERSION):

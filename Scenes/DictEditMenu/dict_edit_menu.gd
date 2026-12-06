@@ -182,7 +182,6 @@ func reload() -> void:
 		after_label.select(tmp0)
 	break_button.set_pressed_no_signal(desc[DictionaryHandler.break_key])
 	break_button.refresh()
-	delete_button.set_confirm_state(false)
 	delete_button.disabled = not DictionaryHandler.word_keys.has(current_signal)
 	
 	var indent_format: int = int(desc.get(DictionaryHandler.indent_key, 0))
@@ -281,7 +280,6 @@ static func open(sig: int = 0, tempname: String = "") -> void:
 	instance.show()
 
 static func close():
-	instance.delete_button.set_confirm_state(false)
 	instance.hide()
 
 static func select_signal_name():

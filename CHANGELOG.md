@@ -11,6 +11,7 @@
 ### Fixes
 
 * Notifications play again when tabbed out of chat (such as in the Library)
+* Fixed inserting a transmission showing the autocomplete menu
 
 ## 0.11.1
 

@@ -12,6 +12,7 @@ var _trans_name: String = ""
 var _is_folder: bool = false
 
 signal pressed(trans_name: String, is_folder: bool)
+signal right_clicked(obj: LibraryEntry)
 
 func set_is_folder(is_folder: bool = _is_folder):
 	_is_folder = is_folder
@@ -33,3 +34,8 @@ func _ready():
 
 func _on_button_pressed():
 	pressed.emit(_trans_name, _is_folder)
+
+func _gui_input(event: InputEvent):
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
+			right_clicked.emit(self)

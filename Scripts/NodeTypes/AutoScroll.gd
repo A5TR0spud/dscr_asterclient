@@ -16,6 +16,9 @@ func get_scroll_from_bottom() -> float:
 func is_scrolled_to_bottom() -> bool:
 	return get_scroll_from_bottom() <= tolerance
 
+func is_at_very_bottom() -> bool:
+	return ceili(_scrollbar.value) >= floori(_scrollbar.max_value)
+
 func bottom_is_visible() -> bool:
 	if is_scrolled_to_bottom():
 		return true
@@ -36,6 +39,6 @@ func scroll_to_bottom(do_signal: bool = true):
 		_scrollbar.set_value_no_signal(ceili(_scrollbar.max_value))
 
 func _on_changed():
-	if _was_scrolled_to_bottom() and not is_scrolled_to_bottom():
+	if _was_scrolled_to_bottom() and not is_at_very_bottom():
 		scroll_to_bottom()
 	_old_bottom = _scrollbar.max_value - _scrollbar.page

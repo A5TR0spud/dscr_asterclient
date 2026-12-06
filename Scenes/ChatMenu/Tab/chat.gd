@@ -474,12 +474,14 @@ func _on_quick_transmission_pressed():
 func _on_library_browser_transmission_opened(path_array, tr_name):
 	var c0: int = trans_edit.get_caret_column()
 	var l0: int = trans_edit.get_caret_line()
+	trans_edit.suppress_autocomplete(true)
 	trans_edit.insert_text_at_caret(
 		DictionaryHandler.signals_to_words(
 			LibraryHandler.get_transmission(path_array, tr_name),
 			true
 		)
 	)
+	trans_edit.suppress_autocomplete(false)
 	var c1: int = trans_edit.get_caret_column()
 	var l1: int = trans_edit.get_caret_line()
 	trans_edit.grab_focus()

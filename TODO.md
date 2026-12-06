@@ -1,5 +1,6 @@
 ## TODO
 
+* orthographic button for renders
 * folders for library
 * ctrl s for library
 * make unread chat tabs yellow and pinged chat tabs... more yellow...?
