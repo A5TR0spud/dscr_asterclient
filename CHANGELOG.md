@@ -32,6 +32,7 @@ Downgrading will not delete any data from the new library unless you overwrite `
 	* Deleting cannot be undone!
 	* Emptying, moving into parent, and deleting require a confirmation
 	* Pressing move into folder and then the back button will move it into its parent
+* Unread tabs now get a blue underline. Pinged tabs now get a red underline.
 
 ### Fixes
 
@@ -39,6 +40,7 @@ Downgrading will not delete any data from the new library unless you overwrite `
 * Fixed hiding and showing a tab without rearranging it in one session causing it to lose its position when next booting up
 * Fixed inserting a transmission showing the autocomplete menu
 * Potentially fixed issue causing callsigns in online tab to be out of order
+* Fixed CHAT_CHANNEL_PINGED appearing as channel/tab name when pinged
 
 ## 0.11.1
 

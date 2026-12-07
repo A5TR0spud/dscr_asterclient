@@ -36,6 +36,20 @@ func _ready():
 	Radio.reload_library.connect(refresh_little_menu)
 	Radio.reload_settings.connect(reload_parse_par)
 	_refresh_parse_bar()
+	tabbar.draw.connect(_draw_notifs)
+
+func _draw_notifs():
+	for t: int in range(channel_container.get_child_count()):
+		if channel_container.is_tab_hidden(t):
+			continue
+		var rect: Rect2 = tabbar.get_tab_rect(t)
+		var _channel: ChatChannel = channel_container.get_child(t)
+		var from: Vector2 = Vector2(rect.position.x, rect.position.y + rect.size.y + 1)
+		var to: Vector2 = Vector2(rect.position.x + rect.size.x, rect.position.y + rect.size.y + 1)
+		if _channel._unread_ping:
+			tabbar.draw_line(from, to, Color.html("ff6679"), 2)
+		elif _channel._unread_notification:
+			tabbar.draw_line(from, to, Color.html("66a1ff"), 2)
 
 func refresh_little_menu() -> void:
 	quick_transmission_button.visible = LibraryHandler.has_anything()
