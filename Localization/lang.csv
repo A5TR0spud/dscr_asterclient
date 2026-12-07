@@ -17,7 +17,7 @@ TIME_AGO_HSEC,{0} -69 -118 -121,yes,{0} He-6 half-life ago,{0} He-6 sekundę tem
 DICT_HEADER,-237 -174,,Dictionary,Słownik,Dictionnaire,Словарь
 DICT_DEFAULT,-124,,Default formatting,Domyślne formatowanie,Formatage par défaut,Формат по умолчанию
 DICT_NUMBER,-11,,Number formatting,Formatowanie liczb,Nombres,Формат чисел
-DICT_SEARCH_MAKE,-38 -77 -163,,Search or create,Wyszukaj lub stwórz,Chercher ou créer,Найти или создать
+DICT_SEARCH_MAKE,-38 -77 -163,,Search or create,Szukaj lub stwórz,Chercher ou créer,Найти или создать
 DICT_OPEN_FILE,-40,,Open file,Otwórz plik,Ouvrir le dossier,Открыть файл
 USERS_HEADER,-130 -23 -4 {0},,Online users: {0},Nadające stacje: {0},Utilisateurs connectés: {0},Контактов на связи: {0}
 USERS_ONLINE,-119,,Online,Nadają teraz,En ligne,На связи
@@ -83,7 +83,7 @@ CANCEL_LONG,-174 -29 -85,,Cancel,Cofnij zmiany,Annuler,Отменить
 DELETE_ASK,-88 -127 -85,,Delete?,Usuń,Supprimer,Удалить?
 DELETE_CONFIRM_TRX,-43 -88 -85,,Are you sure?,Napewno?,Êtes-vous sûr ?,Точно удалить?
 DELETE_CONFIRM_SIG,-42 -88 -85,,Are you sure?,Napewno?,Êtes-vous sûr ?,Точно удалить?
-DELETE_ASK_SHORT,-88,,Delete?,Usuń?,Supprimer ?,Удалить?
+DELETE_ASK_SHORT,-88,,Delete?,Usunąć?,Supprimer ?,Удалить?
 DELETE_CONFIRM,-85,,Delete.,Usuń.,Supprimer.,Удалить.
 SYSTEM,-241,,System,System,Système,Система
 SYSTEM_CONNECTING,-119 -241 -86 -14 -241 0 -196 -15 -127 -85,,Attempting to connect…,Łączenie…,Connexion en cours…,Попытка подключения…
@@ -120,21 +120,21 @@ FORMAT_SPACE,1 -190,,Space,spacja,Espace,Пробел
 FORMAT_NEWLINE,1 -108 -190,,Newline,złam linię,Fin de ligne,Перенос строки
 FORMAT_DOUBLE,2 -108 -190,,Double newline,podwójna linia,Saut de ligne,Двойной перенос строки
 FORMAT_ATTRACT,1 -189,,Remove space,usuń spację,Enlever un espace,Убрать пробел
-DICT_EDIT_BREAK,-26 -14 2 -229 -42 -122 1 -108 -190 -15 -4,,Break on double?,Złam po podwojeniu?,Fin de ligne si doublon,Перенос строки при двойном сигнале?
+DICT_EDIT_BREAK,-26 -14 2 -229 -42 -122 1 -108 -190 -15 -4,,Break on double?,Powtórzenie łamie linię,Fin de ligne si doublon,Перенос строки при двойном сигнале?
 DICT_EDIT_INDENTATION,-42 -86 -190,,Indentation:,Wcięcie:,Indentation,Отступ:
 DICT_EDIT_NO_INDENT,-38 -29 -85,,none,zachowaj,Aucune,Нет
 DICT_EDIT_INDENT,-38 -85,,indent,zwiększ wcięcie,Indenter,Добавить отступ
 DICT_EDIT_DEDENT,-88 -85,,dedent,zmniejsz wcięcie,Désindenter,Поглотить отступ
-DICT_EDIT_BOLD,-42 -22 -100,,Bold?,Wytłuść?,Gras,Жирный?
+DICT_EDIT_BOLD,-42 -22 -100,,Bold?,Wytłuszczenie,Gras,Жирный?
 DICT_EDIT_NO_BOLD,-114,,No,nie,Non,Нет
 DICT_EDIT_YES_BOLD,-108,,Yes,tak,Oui,Да
-DICT_EDIT_ITALICS,-42 -49 -86 -51,,Italicize?,Pochyl?,Italique,Курсив?
+DICT_EDIT_ITALICS,-42 -49 -86 -51,,Italicize?,Kursywa,Italique,Курсив?
 DICT_EDIT_NO_ITALICS,-174 -29 -85,,No,nie,Non,Нет
 DICT_EDIT_YES_ITALICS,-174 -85,,Yes,tak,Oui,Да
-DICT_EDIT_UNDERLINE,-109 -51 -17,,Underline?,Podkreśl?,Souligné,Подчеркнуть?
+DICT_EDIT_UNDERLINE,-109 -51 -17,,Underline?,Podkreślenie,Souligné,Подчеркнуть?
 DICT_EDIT_NO_UNDERLINE,-100 -29,,No,nie,Non,Нет
 DICT_EDIT_YES_UNDERLINE,-100,,Yes,tak,Oui,Да
-DICT_EDIT_STRIKETHROUGH,-114 -51 -17,,Strikethrough?,Przekreśl?,Barré,Зачеркнуть?
+DICT_EDIT_STRIKETHROUGH,-114 -51 -17,,Strikethrough?,Przekreślenie,Barré,Зачеркнуть?
 DICT_EDIT_NO_STRIKE,-100 -29,,No,nie,Non,Нет
 DICT_EDIT_YES_STRIKE,-100,,Yes,tak,Oui,Да
 DICT_EDIT_COLOR_IS,-100,,is,jako,est,-
@@ -299,17 +299,17 @@ SETTINGS_REQUEST_ATTENTION_ALWAYS,-110,,All messages,po każdej wiadomości,Tous
 IMAGE_PREVIOUS,-118,,<,‹,,<
 IMAGE_NEXT,-120,,>,›,,>
 IMAGE_CURRENT,{0} -2 {1},,{0}/{1},{0} z {1},,{0} из {1}
-IMAGE_RECENTER,-16 -14 0 -3 0 -3 0 -15 -41 -39,,Recenter,,Recentrer,Вернуться в центр
-IMAGE_RESOLUTION,-53 -163 -158 -23 -174,,Change resolution,,Changer la résolution,Изменить проекция
-IMAGE_PROJECTION,-53 -49 -86 -22 -174 -85 -77 -29 -85,,Change projection,,Changer la projection,Изменить проекцию
-LIBRARY_FOLDER_SEP,{0} {1} -14,,{0}\{1},,,
+IMAGE_RECENTER,-16 -14 0 -3 0 -3 0 -15 -41 -39,,Recenter,Wyśrodkuj,Recentrer,Вернуться в центр
+IMAGE_RESOLUTION,-53 -163 -158 -23 -174,,Change resolution,Rozdzielczość,Changer la résolution,Изменить проекция
+IMAGE_PROJECTION,-53 -49 -86 -22 -174 -85 -77 -29 -85,,Change projection,Perspektywa,Changer la projection,Изменить проекцию
+LIBRARY_FOLDER_SEP,{0} {1} -14,,{0}\{1},{0}/{1},,
 LIBRARY_FOLDER_PREVIOUS,-118,,<,‹,,<
-LIBRARY_MAKE_FOLDER,-19 -38,,Create folder,,Créer un dossier,Создать папку
-LIBRARY_MAKE_TRANSMISSION,-43 -38,,Create transmission,,Créer une transmission,Создать сообщение
-LIB_FOLDER_DISSOLVE_ASK,-169 -40,,Empty folder?,,Vider le dossier ?,Пустая папка?
-LIB_FOLDER_DISSOLVE_CONFIRM,-170 -41,,Empty folder.,,Vider le dossier.,Пустая папка
-LIB_TRANS_EXTRACT_ASK,-119 -40,,Move out?,,Extraire ?,Извлечь?
-LIB_TRANS_EXTRACT_CONFIRM,-118 -41,,Move out.,,Extraire.,Извлечь
-LIB_MOVE_INTO,-19 -41,,Move into folder,,Ranger dans un dossier,Переместить в папку
-LIB_SEARCH_MAKE,-38 -77 -163,,Search or create,Wyszukaj lub stwórz,Chercher ou créer,Найти или создать
-LIB_ITEM_RENAME,-174,,Rename,,Renommer,Переименовать
+LIBRARY_MAKE_FOLDER,-19 -38,,Create folder,Nowy folder,Créer un dossier,Создать папку
+LIBRARY_MAKE_TRANSMISSION,-43 -38,,Create transmission,Nowa transmisja,Créer une transmission,Создать сообщение
+LIB_FOLDER_DISSOLVE_ASK,-169 -40,,Empty folder?,Wysypać zawartość?,Vider le dossier ?,Пустая папка?
+LIB_FOLDER_DISSOLVE_CONFIRM,-170 -41,,Empty folder.,Wysyp zawartość.,Vider le dossier.,Пустая папка
+LIB_TRANS_EXTRACT_ASK,-119 -40,,Move out?,Wyciągnąć z folderu?,Extraire ?,Извлечь?
+LIB_TRANS_EXTRACT_CONFIRM,-118 -41,,Move out.,Wyciągnij z folderu.,Extraire.,Извлечь
+LIB_MOVE_INTO,-19 -41,,Move into folder,Przenieś do…,Ranger dans un dossier,Переместить в папку
+LIB_SEARCH_MAKE,-38 -77 -163,,Search or create,Szukaj lub stwórz,Chercher ou créer,Найти или создать
+LIB_ITEM_RENAME,-174,,Rename,Zmień nazwę,Renommer,Переименовать
