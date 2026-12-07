@@ -38,7 +38,7 @@ func _ready():
 	_refresh_parse_bar()
 
 func refresh_little_menu() -> void:
-	quick_transmission_button.visible = not LibraryHandler.get_all_transmissions([]).is_empty()
+	quick_transmission_button.visible = LibraryHandler.has_anything()
 	edit_side_options.visible = quick_transmission_button.visible
 
 func _input(event: InputEvent) -> void:

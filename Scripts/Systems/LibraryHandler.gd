@@ -67,6 +67,9 @@ static func move_folder(path_from: PackedStringArray, path_to: PackedStringArray
 	Radio.reload_library.emit()
 	SaveSystem.save_library()
 
+static func has_anything() -> bool:
+	return get_or_add_folders([]).size() > 0 or get_or_add_transmissions([]).size() > 0
+
 static func rename_transmission(path: PackedStringArray, name_from: String, name_to: String, reload: bool = true) -> bool:
 	var trans: Dictionary = get_or_add_transmissions(path)
 	if trans.has(name_to):

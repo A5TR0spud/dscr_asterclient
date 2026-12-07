@@ -312,6 +312,8 @@ func _rename_selected_to(new_name: String):
 		_queue_hide_popup_reload = true
 		popup_rename.release_focus()
 		_popup_selected.set_t_name(new_name)
+	else:
+		popup_rename.text = _popup_selected.get_t_name()
 
 func _on_rename_line_edit_text_submitted(new_text: String):
 	_rename_selected_to(new_text)
