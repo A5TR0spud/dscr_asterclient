@@ -35,9 +35,9 @@ func _ready():
 	_refresh()
 	collapsed = true
 	calc_time()
-	Main.instance.reload_dict.connect(_refresh)
-	Main.instance.localization_reload.connect(_on_locale_reload)
-	Main.instance.reload_settings.connect(_evaluate_corpus)
+	Radio.reload_dict.connect(_refresh)
+	Radio.reload_localization.connect(_on_locale_reload)
+	Radio.reload_settings.connect(_evaluate_corpus)
 	self.mouse_entered.connect(hover_change.emit.bind(true))
 	self.mouse_exited.connect(hover_change.emit.bind(false))
 

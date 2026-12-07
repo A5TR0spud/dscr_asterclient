@@ -5,8 +5,8 @@ extends VBoxContainer
 @onready var periodic_table_container: Container = $MarginContainer
 
 func _ready():
-	Main.instance.reload_settings.connect(refresh)
-	Main.instance.localization_reload.connect(refresh)
+	Radio.reload_settings.connect(refresh)
+	Radio.reload_localization.connect(refresh)
 	refresh()
 
 func refresh():
@@ -19,7 +19,7 @@ func refresh():
 func _on_use_m_0_element_names_set(new_value):
 	SettingsHandler.use_m0_elements = new_value
 	SettingsHandler.save()
-	Main.on_localization_reload()
+	Radio.reload_localization.emit()
 
 func _on_pd_tabber_tab_changed(tab):
 	SettingsHandler.periodic_table_visualization = tab

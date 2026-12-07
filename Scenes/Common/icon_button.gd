@@ -40,9 +40,8 @@ func _ready():
 	button.pressed.connect(pressed.emit)
 	button.toggled.connect(toggled.emit)
 	if not tooltip_key.is_empty():
-		Main.instance.localization_reload.connect(_refresh)
+		Radio.reload_localization.connect(_refresh)
 		_refresh()
-		#Main.instance.reload_dict.connect(_refresh)
 
 func _on_change():
 	if not is_node_ready():

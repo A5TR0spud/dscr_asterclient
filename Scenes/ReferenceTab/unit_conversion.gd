@@ -63,7 +63,7 @@ var time_in_seconds: float = 0
 var mass_in_kilograms: float = 0
 
 func _ready():
-	Main.instance.reload_dictionary_support.connect(refresh_dict_support)
+	Radio.reload_dict_support.connect(refresh_dict_support)
 
 func refresh_dict_support():
 	var v: bool = DictionaryHandler.support_m0

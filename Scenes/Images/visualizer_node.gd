@@ -14,9 +14,9 @@ class_name VisualizeNode
 @onready var index_display: Label = $Intermediate/Header/Label
 
 func _ready():
-	Main.instance.reload_image_inversion.connect(_refresh_inversions)
+	Radio.reload_image_inversion.connect(_refresh_inversions)
 	if res_button.visible:
-		Main.instance.reload_settings.connect(_viewport_res)
+		Radio.reload_settings.connect(_viewport_res)
 		_viewport_res()
 
 func _set_zoom(value: float) -> void:

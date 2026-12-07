@@ -13,7 +13,7 @@ func _ready():
 	_pd_table = get_parent() if get_parent() is PeriodicTable else null
 	if _pd_table:
 		_pd_table.focus.connect(_on_pd_focus)
-	Main.instance.localization_reload.connect(refresh)
+	Radio.reload_localization.connect(refresh)
 
 func refresh():
 	proton_label.text = str(element)

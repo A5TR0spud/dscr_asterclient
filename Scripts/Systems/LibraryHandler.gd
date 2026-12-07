@@ -35,7 +35,7 @@ static func set_transmission(path: PackedStringArray, trx_name: String, msg: Pac
 	cur.set(trx_name, msg)
 	if not had:
 		cur.sort()
-	Main.on_library_reload()
+	Radio.reload_library.emit()
 	SaveSystem.save_library()
 
 static func get_transmission(path: PackedStringArray, trx_name: String) -> PackedInt64Array:
@@ -46,14 +46,14 @@ static func forget_transmission(path: PackedStringArray, trx_name: String, reloa
 	var cur: Dictionary = get_or_add_transmissions(path)
 	cur.erase(trx_name)
 	if reload:
-		Main.on_library_reload()
+		Radio.reload_library.emit()
 		SaveSystem.save_library()
 
 static func forget_folder(path: PackedStringArray, fld_name: String, reload: bool = true):
 	var cur: Dictionary = get_or_add_folders(path)
 	cur.erase(fld_name)
 	if reload:
-		Main.on_library_reload()
+		Radio.reload_library.emit()
 		SaveSystem.save_library()
 
 static func move_folder(path_from: PackedStringArray, path_to: PackedStringArray, fld_name: String):
@@ -64,7 +64,7 @@ static func move_folder(path_from: PackedStringArray, path_to: PackedStringArray
 	fold_to.set(fld_name, fold_from.get(fld_name))
 	fold_from.erase(fld_name)
 	fold_to.sort()
-	Main.on_library_reload()
+	Radio.reload_library.emit()
 	SaveSystem.save_library()
 
 static func move_transmission(path_from: PackedStringArray, path_to: PackedStringArray, trx_name: String):
@@ -75,7 +75,7 @@ static func move_transmission(path_from: PackedStringArray, path_to: PackedStrin
 	trans_to.set(trx_name, trans_from.get(trx_name))
 	trans_from.erase(trx_name)
 	trans_to.sort()
-	Main.on_library_reload()
+	Radio.reload_library.emit()
 	SaveSystem.save_library()
 
 static func remove_subfolder_from_folder(path: PackedStringArray, fld_name: String):
@@ -111,7 +111,7 @@ static func empty_folder(path: PackedStringArray, fld_name: String):
 		folds.erase(key)
 	parent_folds.sort()
 	parent_trans.sort()
-	Main.on_library_reload()
+	Radio.reload_library.emit()
 	SaveSystem.save_library()
 
 ## Deletes a folder and all its contents
@@ -121,7 +121,7 @@ static func remove_folder(path: PackedStringArray):
 	var last: String = path.get(path.size() - 1)
 	path.remove_at(path.size() - 1)
 	get_or_add_folders(path).erase(last)
-	Main.on_library_reload()
+	Radio.reload_library.emit()
 	SaveSystem.save_library()
 
 static func get_or_add_folders(path: PackedStringArray) -> Dictionary:

@@ -24,6 +24,10 @@ boot_splash/stretch_mode=0
 boot_splash/image="uid://j24vprtvfml2"
 config/icon="uid://d1lnrhn7myhgj"
 
+[autoload]
+
+Radio="*uid://cxu4hy2jx6fmw"
+
 [display]
 
 window/size/viewport_width=1920

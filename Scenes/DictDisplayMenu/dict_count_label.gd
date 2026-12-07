@@ -1,8 +1,8 @@
 extends Label
 
 func _ready():
-	Main.instance.reload_dict.connect(refresh)
-	Main.instance.localization_reload.connect(refresh)
+	Radio.reload_dict.connect(refresh)
+	Radio.reload_localization.connect(refresh)
 
 func refresh():
 	var keys_size = DictionaryHandler.word_keys.size()

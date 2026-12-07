@@ -19,7 +19,7 @@ var _col: Color = Color.WHITE:
 		queue_redraw()
 
 func _ready():
-	Main.instance.reload_settings.connect(refresh)
+	Radio.reload_settings.connect(refresh)
 
 func refresh():
 	icon_size = roundi(16.0 * SettingsHandler.font_size / 18.0)

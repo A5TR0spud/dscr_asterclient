@@ -11,9 +11,8 @@ func _ready():
 	identicon_node.num = callsign
 	num_node.self_modulate = Main.get_callsign_color(callsign)
 	name_node.self_modulate = Main.get_callsign_color(callsign)
-	Main.instance.reload_nicknames.connect(refresh_name)
-	#Main.instance.reload_dict.connect(refresh_label)
-	Main.instance.localization_reload.connect(refresh_label)
+	Radio.reload_nicknames.connect(refresh_name)
+	Radio.reload_localization.connect(refresh_label)
 	refresh_label()
 	refresh_name()
 

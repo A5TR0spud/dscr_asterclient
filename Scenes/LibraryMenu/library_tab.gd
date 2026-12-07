@@ -81,11 +81,11 @@ func _set_sig_text():
 	t_preview.override_transmission_label(Localizer.translate("LIBRARY_SIGNAL_COUNT", current_transmission.size()))
 
 func _ready():
-	Main.instance.reload_dict.connect(_reload)
-	Main.instance.reload_library.connect(_reload)
-	Main.instance.reload_nicknames.connect(_refresh_preview)
+	Radio.reload_dict.connect(_reload)
+	Radio.reload_library.connect(_reload)
+	Radio.reload_nicknames.connect(_refresh_preview)
 	Main.instance.on_callsign_changed.connect(func (_a): _refresh_preview())
-	Main.instance.localization_reload.connect(_on_locale_reload)
+	Radio.reload_localization.connect(_on_locale_reload)
 
 func _on_locale_reload():
 	_refresh_rename_button()

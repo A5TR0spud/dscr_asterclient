@@ -10,7 +10,7 @@ var strict_name: String = ""
 
 func _ready():
 	refresh()
-	Main.instance.reload_dict.connect(regen_text)
+	Radio.reload_dict.connect(regen_text)
 
 func regen_text():
 	strict_name = DictionaryHandler.get_or_default_signal_name(sig)

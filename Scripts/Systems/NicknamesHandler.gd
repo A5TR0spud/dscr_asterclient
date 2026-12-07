@@ -15,7 +15,7 @@ static func set_nick(callsign, name: String) -> bool:
 	else:
 		SaveSystem.nicknames.set(callsign, name)
 	SaveSystem.save_nicknames()
-	Main.on_nicknames_reload()
+	Radio.reload_nicknames.emit()
 	return true
 
 static func get_nick(callsign) -> String:

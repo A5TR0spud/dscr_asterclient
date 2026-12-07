@@ -27,14 +27,14 @@ func _enter_tree():
 
 func _ready():
 	hide_qt_panel()
-	Main.instance.reload_settings.connect(open_loaded_channels)
+	Radio.reload_settings.connect(open_loaded_channels)
 	open_loaded_channels()
 	main_channel.try_show_history()
 	#refresh_can_close()
 	refresh_little_menu()
 	tabbar.tab_close_pressed.connect(close_tab_from_button)
-	Main.instance.reload_library.connect(refresh_little_menu)
-	Main.instance.reload_settings.connect(reload_parse_par)
+	Radio.reload_library.connect(refresh_little_menu)
+	Radio.reload_settings.connect(reload_parse_par)
 	_refresh_parse_bar()
 
 func refresh_little_menu() -> void:

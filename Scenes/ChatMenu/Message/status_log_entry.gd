@@ -11,8 +11,8 @@ var translation_plural_n_or_null: Variant = null
 var arguments: Variant = []
 
 func ready():
-	Main.instance.reload_dict.connect(refresh)
-	Main.instance.localization_reload.connect(refresh.bind(true))
+	Radio.reload_dict.connect(refresh)
+	Radio.reload_localization.connect(refresh.bind(true))
 	refresh()
 
 func _physics_process(_delta):

@@ -4,7 +4,7 @@ extends PanelContainer
 @onready var struct: Control = $Corpus/VBoxContainer
 
 func _ready():
-	Main.instance.reload_dictionary_support.connect(refresh_dict_support)
+	Radio.reload_dict_support.connect(refresh_dict_support)
 	for c: Node in struct.get_children():
 		if c is FoldableContainer:
 			c.folded = true

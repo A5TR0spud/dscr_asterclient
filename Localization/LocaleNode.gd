@@ -7,12 +7,11 @@ class_name LocaleNode
 @export var isPluralizable: bool
 
 func _ready():
-	Main.instance.localization_reload.connect(refresh)
+	Radio.reload_localization.connect(refresh)
 	refresh()
 
 signal locale_reloaded
 
-	
 func refresh():
 	locale_reloaded.emit()
 	var parent: Node = get_parent()

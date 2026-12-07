@@ -7,7 +7,7 @@ var num_search: String = ""
 var nam_search: String = ""
 
 func _ready():
-	Main.instance.reload_dict.connect(refresh)
+	Radio.reload_dict.connect(refresh)
 
 func refresh(force_visible: bool = false):
 	for idx: int in range(max(self.get_child_count(), DictionaryHandler.word_keys.size())):

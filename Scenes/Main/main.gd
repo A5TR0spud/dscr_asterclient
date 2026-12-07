@@ -35,44 +35,34 @@ var connected_users: Array[int] = []
 
 static var instance : Main
 
-signal reload_dict
-static func on_dict_reload() -> void:
+static func _on_dict_reload() -> void:
 	SaveSystem.eval_bad_dict()
-	instance.reload_dict.emit()
-	if SettingsHandler.use_m0_ui:
-		on_localization_reload()
-signal reload_settings
-static func on_settings_reload() -> void:
+
+static func _on_settings_reload() -> void:
 	ThemeManager.set_font_size()
-	instance.reload_settings.emit()
 	instance.main_container.move_child(instance.sidebar, 1 if SettingsHandler.right_handed_sidebar else 0)
 	ThemeManager.set_theme_color()
-signal reload_nicknames
-static func on_nicknames_reload() -> void:
-	instance.reload_nicknames.emit()
-signal reload_image_inversion
-static func on_image_inversion_reload() -> void:
-	instance.reload_image_inversion.emit()
-signal reload_library
-static func on_library_reload() -> void:
-	instance.reload_library.emit()
-signal localization_reload
-static func on_localization_reload() -> void:
-	instance.localization_reload.emit()
-signal post_load
-signal reload_dictionary_support
-static func on_dictionary_support_updated() -> void:
-	instance.reload_dictionary_support.emit()
+
+static func _on_dict_support_updated() -> void:
 	instance.dsve_button.visible = DictionaryHandler.support_m0
 	instance.dsmidi_button.visible = SigDB.support_dscr(SigDB.SONG)
-	if SettingsHandler.use_m0_ui:
-		on_localization_reload()
-
-signal connected_user_change
 
 func _enter_tree() -> void:
-	#TranslationServer.set_locale("m0")
 	instance = self
+
+func _ready():
+	Radio.reload_dict.connect(_on_dict_reload)
+	Radio.reload_settings.connect(_on_settings_reload)
+	Radio.reload_dict_support.connect(_on_dict_support_updated)
+	SaveSystem.load_all()
+	trying_to_quit = false
+	websocket_url = SettingsHandler.websocket_address
+	start_connect()
+	boot_sound.play()
+	boot_sound.finished.connect(boot_sound.queue_free)
+	get_window().files_dropped.connect(_on_files_dropped)
+	Radio.post_load.emit()
+	get_window().dpi_changed.connect(_on_dpi_changed)
 
 var trying_to_quit: bool = false
 
@@ -99,17 +89,6 @@ func kill_process():
 			#pad a little to avoid audio clipping issues
 			await get_tree().create_timer(0.05).timeout
 	get_tree().quit()
-
-func _ready():
-	SaveSystem.load_all()
-	trying_to_quit = false
-	websocket_url = SettingsHandler.websocket_address
-	start_connect()
-	boot_sound.play()
-	boot_sound.finished.connect(boot_sound.queue_free)
-	get_window().files_dropped.connect(_on_files_dropped)
-	post_load.emit()
-	get_window().dpi_changed.connect(_on_dpi_changed)
 	
 static func get_callsign_color(value: int) -> Color:
 	var hue: float = fmod(137.5 * value, 360) / 360.0;
@@ -151,21 +130,21 @@ func _input(event):
 	if event.is_action_pressed("toggle_m0"):
 		SettingsHandler.use_m0_ui = not SettingsHandler.use_m0_ui
 		SettingsHandler.save()
-		on_localization_reload()
+		Radio.reload_localization.emit()
 		accept_event()
 		return
 	if event.is_action_pressed("scale_ui_up"):
 		SettingsHandler.stretch_scale = min(SettingsHandler.stretch_scale + 0.25, 4)
 		SettingsHandler.stretch_or_unstretch_canvas()
 		SettingsHandler.apply_ui_scale()
-		on_settings_reload()
+		Radio.reload_settings.emit()
 		accept_event()
 		return
 	if event.is_action_pressed("scale_ui_down"):
 		SettingsHandler.stretch_scale = max(SettingsHandler.stretch_scale - 0.25, 0.5)
 		SettingsHandler.stretch_or_unstretch_canvas()
 		SettingsHandler.apply_ui_scale()
-		on_settings_reload()
+		Radio.reload_settings.emit()
 		accept_event()
 		return
 
@@ -373,7 +352,7 @@ func handle_packet(incoming: String) -> void:
 		connected_users.clear()
 		for i in status.slice(1):
 			connected_users.append(i.to_int())
-		connected_user_change.emit()
+		Radio.connected_user_change.emit()
 		#avoid most internet race conditions
 		get_tree().create_timer(randf_range(0.1, 1)).timeout.connect(_try_claim_callsign)
 		return

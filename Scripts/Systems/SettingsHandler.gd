@@ -44,7 +44,7 @@ static func validate_and_set_language(code: String = language):
 		return
 	language = code
 	TranslationServer.set_locale(language)
-	Main.on_localization_reload()
+	Radio.reload_localization.emit()
 	save()
 
 static func apply_ui_scale(scale: float = stretch_scale):

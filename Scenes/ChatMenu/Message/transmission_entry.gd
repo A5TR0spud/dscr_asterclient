@@ -35,9 +35,9 @@ func ready():
 	is_image_open = SettingsHandler.image_default or image_open_override
 	try_parses()
 	refresh_callsign()
-	Main.instance.connected_user_change.connect(refresh_callsign)
-	Main.instance.reload_nicknames.connect(refresh_callsign)
-	Main.instance.reload_dict.connect(refresh_callsign)
+	Radio.connected_user_change.connect(refresh_callsign)
+	Radio.reload_nicknames.connect(refresh_callsign)
+	Radio.reload_dict.connect(refresh_callsign)
 	if stasis:
 		hover_node.visible = false
 	if is_historical:
@@ -46,9 +46,9 @@ func ready():
 	if key == SigDB.CHANNEL_SKELETON_KEY:
 		key_node.disabled = true
 		key_node.mouse_default_cursor_shape = Control.CURSOR_ARROW
-	Main.instance.reload_dictionary_support.connect(try_parses)
-	Main.instance.reload_dict.connect(try_parses)
-	Main.instance.reload_dictionary_support.connect(func():
+	Radio.reload_dict_support.connect(try_parses)
+	Radio.reload_dict.connect(try_parses)
+	Radio.reload_dict_support.connect(func():
 		if -54 in message:
 			request_rewrite(false)
 	)

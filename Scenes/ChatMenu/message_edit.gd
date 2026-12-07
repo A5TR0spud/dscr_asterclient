@@ -12,7 +12,7 @@ class_name TransmissionEdit
 #const DELIMITER_CHARACTER = "\u001f"
 
 func _ready():
-	Main.instance.reload_settings.connect(_set_popup_size.call_deferred)
+	Radio.reload_settings.connect(_set_popup_size.call_deferred)
 	auto_list_panel.hide()
 	syntax_highlighter = TransmissionHighlighter.new()
 	var v: StyleBoxEmpty = StyleBoxEmpty.new()

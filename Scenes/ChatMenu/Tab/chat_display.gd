@@ -19,10 +19,9 @@ var current_head: ChatEntryNode = null
 var fin: bool = false
 
 func _ready() -> void:
-	#Main.instance.reload_dict.connect(update_name)
-	Main.instance.localization_reload.connect(update_name)
+	Radio.reload_localization.connect(update_name)
 	update_margins()
-	Main.instance.reload_settings.connect(update_margins)
+	Radio.reload_settings.connect(update_margins)
 	scroll_bar.value_changed.connect(_on_scroll)
 	scroll_bar.changed.connect(set_scroll_down_vis)
 	scroll_down_button.hide()

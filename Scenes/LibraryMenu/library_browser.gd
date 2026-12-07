@@ -48,9 +48,9 @@ func _ready():
 	make_folder_button.visible = not read_only
 	make_transmission_button.visible = not read_only
 	hide_popup_options()
-	Main.instance.reload_dict.connect(_reload)
-	Main.instance.reload_library.connect(_reload)
-	Main.instance.localization_reload.connect(_set_path_label)
+	Radio.reload_dict.connect(_reload)
+	Radio.reload_library.connect(_reload)
+	Radio.reload_localization.connect(_set_path_label)
 	_reload()
 	_set_path_label()
 

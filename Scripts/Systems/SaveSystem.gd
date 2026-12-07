@@ -156,7 +156,7 @@ static func load_nicknames() -> void:
 		print("JSON Parse Error: ", error)
 		return
 	nicknames = json.data
-	Main.on_nicknames_reload()
+	Radio.reload_nicknames.emit()
 
 static func save_library() -> void:
 	LibraryHandler.export()
@@ -182,7 +182,7 @@ static func load_library() -> void:
 		return
 	library = json.data
 	LibraryHandler.import()
-	Main.on_library_reload()
+	Radio.reload_library.emit()
 
 static func save_settings() -> void:
 	SettingsHandler.export()
@@ -210,7 +210,7 @@ static func load_settings() -> void:
 		return
 	settings = json.data
 	SettingsHandler.initialize()
-	Main.on_settings_reload()
+	Radio.reload_settings.emit()
 
 # TMFDS DICT.save structure:
 #{
@@ -311,7 +311,7 @@ static func load_folder_dict(name: String = "DICTIONARY-1.save"):
 	save_settings()
 	dict = SKELETON_DICT.duplicate_deep()
 	load_dict(opened_save_folder.path_join(_DICT_FOLDER).path_join(name))
-	Main.on_dict_reload()
+	Radio.reload_dict.emit()
 
 static func load_dict(path: String = "") -> bool:
 	if path.is_empty():
@@ -328,7 +328,7 @@ static func load_dict(path: String = "") -> bool:
 	var file_access := FileAccess.open(path, FileAccess.READ)
 	if not FileAccess.file_exists(path):
 		save_dict()
-		Main.on_dict_reload()
+		Radio.reload_dict.emit()
 		open_save_location()
 		var orig_json_string := FileAccess.get_file_as_string(path)
 		var tries: int = 0
@@ -363,8 +363,8 @@ static func load_dict(path: String = "") -> bool:
 		eval_bad_dict()
 		return false
 
-	Main.on_dict_reload()
-	Main.on_dictionary_support_updated()
+	Radio.reload_dict.emit()
+	Radio.reload_dict_support.emit()
 	return true
 
 static func eval_bad_dict() -> void:

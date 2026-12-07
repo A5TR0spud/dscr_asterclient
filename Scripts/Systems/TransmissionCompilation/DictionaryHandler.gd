@@ -470,4 +470,4 @@ static func forget_signal(sig: int, reload: bool = true) -> void:
 			desc_values.remove_at(idx)
 	
 	if reload:
-		Main.on_dict_reload()
+		Radio.reload_dict.emit()

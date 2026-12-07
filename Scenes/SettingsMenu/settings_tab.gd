@@ -7,9 +7,9 @@ func _ready() -> void:
 		if c is FoldableContainer:
 			c.folded = true
 	$ScrollContainer.scroll_vertical = 0
-	Main.instance.reload_settings.connect(refresh)
-	Main.instance.reload_dictionary_support.connect(_refresh_dict_supports)
-	Main.instance.reload_dict.connect(_refresh_dict_supports)
+	Radio.reload_settings.connect(refresh)
+	Radio.reload_dict_support.connect(_refresh_dict_supports)
+	Radio.reload_dict.connect(_refresh_dict_supports)
 
 @export_subgroup("Signal Display")
 @export var formatting: SettingEntry
@@ -114,7 +114,7 @@ func save(requires_reload: bool, spammy: bool = false) -> void:
 		return
 	SettingsHandler.save()
 	if requires_reload:
-		Main.on_settings_reload()
+		Radio.reload_settings.emit()
 	queued_reload = false
 	queued_save = false
 
@@ -136,7 +136,7 @@ func _on_image_vis_set(new_value):
 
 func _on_do_bb_code_set(new_value):
 	SettingsHandler.do_bbcode = new_value
-	Main.on_dict_reload()
+	Radio.reload_dict.emit()
 	_refresh_color_ref()
 	save(false)
 
@@ -179,22 +179,22 @@ func _on_music_slider_value_changed(value):
 
 func _on_invert_pitch_set(new_value):
 	SettingsHandler.img_invert_pitch = new_value
-	Main.on_image_inversion_reload()
+	Radio.reload_image_inversion.emit()
 	save(false)
 
 func _on_invert_yaw_set(new_value):
 	SettingsHandler.img_invert_yaw = new_value
-	Main.on_image_inversion_reload()
+	Radio.reload_image_inversion.emit()
 	save(false)
 
 func _on_invert_zoom_set(new_value):
 	SettingsHandler.img_invert_zoom = new_value
-	Main.on_image_inversion_reload()
+	Radio.reload_image_inversion.emit()
 	save(false)
 
 func _on_undef_setting_set(new_value):
 	SettingsHandler.use_at_undef = new_value
-	Main.on_dict_reload()
+	Radio.reload_dict.emit()
 	save(false)
 
 func _on_confetti_set(new_value):
@@ -235,7 +235,7 @@ func _on_scale_confirm_probed():
 
 func _on_color_ref_switch_item_selected(index: int):
 	SettingsHandler.color_signal_mode = index
-	Main.on_dictionary_support_updated()
+	Radio.reload_dict_support.emit()
 	save(false)
 	
 func _on_request_attention_switch_item_selected(index: int):
@@ -268,7 +268,6 @@ func _on_low_contrast_set(new_value):
 	SettingsHandler.low_contrast_mode = new_value
 	save(false)
 	ThemeManager.set_theme_color()
-
 
 func _on_volume_silent_pressed():
 	sound_slider.value = sound_slider.min_value

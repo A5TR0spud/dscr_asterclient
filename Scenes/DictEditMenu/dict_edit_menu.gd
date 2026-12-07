@@ -48,7 +48,7 @@ func _ready():
 	v.content_margin_left = 5
 	v.content_margin_right = 5
 	desc_edit.get_v_scroll_bar().add_theme_stylebox_override("scroll", v)
-	Main.instance.reload_dict.connect(refresh)
+	Radio.reload_dict.connect(refresh)
 	hide()
 
 const UNKNOWN_SIGNAL: int = 0
@@ -67,7 +67,7 @@ func save() -> void:
 		DictionaryHandler.default_background = background_edit.button_pressed
 		SoundManager.play_sound(SoundManager.Sounds.CONFIRMED)
 		SaveSystem.save_dict()
-		Main.on_dict_reload()
+		Radio.reload_dict.emit()
 		return
 	if current_signal == NUMBER_FORMAT:
 		DictionaryHandler.number_before_mode = before_label.selected
@@ -80,7 +80,7 @@ func save() -> void:
 		DictionaryHandler.number_background = background_edit.button_pressed
 		SoundManager.play_sound(SoundManager.Sounds.CONFIRMED)
 		SaveSystem.save_dict()
-		Main.on_dict_reload()
+		Radio.reload_dict.emit()
 		return
 	if not signal_number_edit.text:
 		signal_number_edit.text = str(absi(current_signal))
@@ -124,7 +124,7 @@ func save() -> void:
 		desc.set(DictionaryHandler.indent_key, 1 if indent_option.selected == 1 else -1)
 	DictionaryHandler.apply_signal_desc(current_signal, desc)
 	SaveSystem.save_dict()
-	Main.on_dict_reload()
+	Radio.reload_dict.emit()
 
 func reload() -> void:
 	break_sentence.visible = current_signal < 0
@@ -321,7 +321,7 @@ func _on_sat_spinner_value_changed(_value):
 
 func _on_delete_button_confirmed():
 	DictionaryHandler.forget_signal(current_signal)
-	Main.on_dict_reload()
+	Radio.reload_dict.emit()
 	SaveSystem.save_dict()
 	close()
 

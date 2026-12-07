@@ -7,7 +7,7 @@ var dict_name: String = "DICTIONARY-1.save"
 
 func _ready():
 	refresh()
-	Main.instance.reload_dict.connect(refresh)
+	Radio.reload_dict.connect(refresh)
 
 func refresh():
 	edit.text = dict_name
@@ -41,4 +41,4 @@ func _on_support_options_item_selected(index: int):
 	DictionaryHandler.support_m0 = index < 2
 	DictionaryHandler.support_dscr = index == 1
 	SaveSystem.save_dict()
-	Main.on_dictionary_support_updated()
+	Radio.reload_dict_support.emit()

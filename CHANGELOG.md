@@ -22,6 +22,7 @@ Downgrading will not delete any data from the new library unless you overwrite `
 * Library:
 	* Type into search bar and press the left button to create a folder
 	* Type into search bar and press the right button to create a transmission
+	* Click either with an empty search bar to change where the currently loaded transmission will be saved
 	* Right click an item to bring up a menu:
 		* Top level folders: empty folder, move into folder, delete
 		* Top level transmissions: move into folder, delete

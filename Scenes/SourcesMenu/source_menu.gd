@@ -13,7 +13,7 @@ func _enter_tree():
 	instance = self
 
 func _ready():
-	Main.instance.post_load.connect(refresh)
+	Radio.post_load.connect(refresh)
 	_refresh_dicts()
 	get_window().focus_entered.connect(_refresh_dicts)
 
