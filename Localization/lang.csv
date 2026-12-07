@@ -302,12 +302,12 @@ IMAGE_RECENTER,-16 -14 0 -3 0 -3 0 -15 -41 -39,,Recenter,,Recentrer,Вернут
 IMAGE_RESOLUTION,-53 -163 -158 -23 -174,,Change resolution,,Changer la résolution,Изменить разрешение
 LIBRARY_FOLDER_SEP,{0} {1} -14,,{0}\{1},,,
 LIBRARY_FOLDER_PREVIOUS,-118,,<,‹,,<
-LIBRARY_MAKE_FOLDER,-19 -38,,Create folder,,,
-LIBRARY_MAKE_TRANSMISSION,-43 -38,,Create transmission,,,
-LIB_FOLDER_DISSOLVE_ASK,-169 -40,,Empty folder?,,,
-LIB_FOLDER_DISSOLVE_CONFIRM,-170 -41,,Empty folder.,,,
-LIB_TRANS_EXTRACT_ASK,-119 -40,,Move out?,,,
-LIB_TRANS_EXTRACT_CONFIRM,-118 -41,,Move out.,,,
-LIB_MOVE_INTO,-19 -41,,Move into folder,,,
+LIBRARY_MAKE_FOLDER,-19 -38,,Create folder,,Créer un dossier,Создать папку
+LIBRARY_MAKE_TRANSMISSION,-43 -38,,Create transmission,,Créer une transmission,Создать сообщение
+LIB_FOLDER_DISSOLVE_ASK,-169 -40,,Empty folder?,,Vider le dossier ?,Пустая папка?
+LIB_FOLDER_DISSOLVE_CONFIRM,-170 -41,,Empty folder.,,Vider le dossier.,Пустая папка
+LIB_TRANS_EXTRACT_ASK,-119 -40,,Move out?,,Extraire ?,Извлечь?
+LIB_TRANS_EXTRACT_CONFIRM,-118 -41,,Move out.,,Extraire.,Извлечь
+LIB_MOVE_INTO,-19 -41,,Move into folder,,Ranger dans un dossier,Переместить в папку
 LIB_SEARCH_MAKE,-38 -77 -163,,Search or create,Wyszukaj lub stwórz,Chercher ou créer,Найти или создать
-LIB_ITEM_RENAME,,,Rename,,,
+LIB_ITEM_RENAME,,,Rename,,Renommer,Переименовать

@@ -2,7 +2,7 @@
 
 ## --WIP-- Library 2.0
 
-### ¡! |-230 |-145 ¡! WARNING ¡! OSTRZEŻENIE ¡! AVERTISSEMENT ¡! ПРЕДУПРЕЖДЕНИЕ ¡!
+### ¡! |-230 |-145 ¡! WARNING ¡! OSTRZEŻENIE ¡! AVERTISSEMENT ¡! ОСТОРОЖНО ¡!
 
 Loading this version will change the data structure of library data.
 It will save the old file as `old_library_data.json` in the same save directory.
@@ -12,7 +12,7 @@ Downgrading will not delete any data from the new library unless you overwrite `
 ### Additions
 
 * Library now allows creation of folders
-* Added Pусский/Russian translations by Konstans (@konstans_ on Discord)! Hell yeah!
+* Added Pусский/Russian translations by Konstans (@konstans_ on Discord)! Hell yeah! (With some late additions by Mii)
 * Added copy button to renders/images/visuals (|-53)
 * Can now use `ctrl`/`cmd`+`enter` for newline (in addition to existing `shift`+`enter`)
 
