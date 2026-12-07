@@ -1,6 +1,5 @@
 ## TODO
 
-* orthographic button for renders
 * ctrl s for library
 * steal jingle from 3544 for new messages
 * per-channel mute

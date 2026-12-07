@@ -300,7 +300,8 @@ IMAGE_PREVIOUS,-118,,<,‹,,<
 IMAGE_NEXT,-120,,>,›,,>
 IMAGE_CURRENT,{0} -2 {1},,{0}/{1},{0} z {1},,{0} из {1}
 IMAGE_RECENTER,-16 -14 0 -3 0 -3 0 -15 -41 -39,,Recenter,,Recentrer,Вернуться в центр
-IMAGE_RESOLUTION,-53 -163 -158 -23 -174,,Change resolution,,Changer la résolution,Изменить разрешение
+IMAGE_RESOLUTION,-53 -163 -158 -23 -174,,Change resolution,,Changer la résolution,Изменить проекция
+IMAGE_PROJECTION,-53 -49 -86 -22 -174 -85 -77 -29 -85,,Change projection,,Changer la projection,Изменить проекцию
 LIBRARY_FOLDER_SEP,{0} {1} -14,,{0}\{1},,,
 LIBRARY_FOLDER_PREVIOUS,-118,,<,‹,,<
 LIBRARY_MAKE_FOLDER,-19 -38,,Create folder,,Créer un dossier,Создать папку

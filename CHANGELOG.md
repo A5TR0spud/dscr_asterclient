@@ -14,6 +14,7 @@ Downgrading will not delete any data from the new library unless you overwrite `
 * Library now allows creation of folders
 * Added Pусский/Russian translations by Konstans (@konstans_ on Discord)! Hell yeah! (With some late additions by Mii)
 * Added copy button to renders/images/visuals (|-53)
+* Added projection toggle to renders/images/visuals (|-53): perspective vs orthographic
 * Can now use `ctrl`/`cmd`+`enter` for newline (in addition to existing `shift`+`enter`)
 
 ### Changes

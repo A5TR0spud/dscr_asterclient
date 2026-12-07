@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://djnpe41edcgnt" path="res://Assets/Icons/resolution.png" id="5_uo7r5"]
 [ext_resource type="Shader" uid="uid://c8lh2ma3q2n5x" path="res://Scenes/Images/unshaded_unculled_vertex_colored.gdshader" id="6_1eel7"]
 [ext_resource type="Texture2D" uid="uid://cni15an0u8f3x" path="res://Assets/Icons/copy.svg" id="10_3bk5g"]
+[ext_resource type="Texture2D" uid="uid://d0byx3qrpb50f" path="res://Assets/Icons/perspective.svg" id="11_ltomq"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_kq2tu"]
 viewport_path = NodePath("Intermediate/Corpus/RenderAndYaw/VisualizerRect/SubViewport")
@@ -84,6 +85,7 @@ size_flags_horizontal = 3
 [node name="VisualizerRect" type="TextureRect" parent="Intermediate/Corpus/RenderAndYaw" unique_id=1823197112]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
+size_flags_vertical = 3
 mouse_filter = 0
 mouse_force_pass_scroll_events = false
 mouse_default_cursor_shape = 13
@@ -102,8 +104,8 @@ size = Vector2i(200, 128)
 
 [node name="Cam" type="Camera3D" parent="Intermediate/Corpus/RenderAndYaw/VisualizerRect/SubViewport/CameraOrigin" unique_id=2127089122]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 16)
-current = true
 fov = 60.0
+size = 16.0
 far = 64.0
 
 [node name="Backdrop" parent="Intermediate/Corpus/RenderAndYaw/VisualizerRect/SubViewport" unique_id=1970434345 instance=ExtResource("3_indmu")]
@@ -179,8 +181,16 @@ icon = ExtResource("10_3bk5g")
 expand_mode = 5
 tooltip_key = "COPY_SIGNAL_NUMBERS"
 
+[node name="PerspectiveButton" parent="Intermediate/Corpus/VBoxContainer" unique_id=227167291 instance=ExtResource("5_1c76j")]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+icon = ExtResource("11_ltomq")
+expand_mode = 5
+tooltip_key = "IMAGE_PROJECTION"
+toggle_mode = true
+
 [node name="ResizeButton" type="Button" parent="Intermediate/Corpus/VBoxContainer" unique_id=1985047988]
-custom_minimum_size = Vector2(20, 20)
+custom_minimum_size = Vector2(30, 30)
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 1
@@ -195,4 +205,5 @@ mouse_default_cursor_shape = 10
 [connection signal="pressed" from="Intermediate/Corpus/VBoxContainer/CenterButton" to="." method="_on_center_button_pressed"]
 [connection signal="toggled" from="Intermediate/Corpus/VBoxContainer/ResolutionButton" to="." method="_on_resolution_button_toggled"]
 [connection signal="pressed" from="Intermediate/Corpus/VBoxContainer/CopyButton" to="." method="_on_copy_button_pressed"]
+[connection signal="toggled" from="Intermediate/Corpus/VBoxContainer/PerspectiveButton" to="." method="_on_perspective_button_toggled"]
 [connection signal="gui_input" from="Intermediate/Corpus/VBoxContainer/ResizeButton" to="." method="_on_resize_button_gui_input"]

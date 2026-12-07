@@ -18,12 +18,26 @@ func _ready():
 	if res_button.visible:
 		Radio.reload_settings.connect(_viewport_res)
 		_viewport_res()
+	set_orthographic(false)
+
+func _on_perspective_button_toggled(toggled_on):
+	set_orthographic(toggled_on)
+
+var _orthographic: bool = true
+func set_orthographic(value: bool):
+	_orthographic = value
+	cam.projection = Camera3D.PROJECTION_ORTHOGONAL if value else Camera3D.PROJECTION_PERSPECTIVE
+	_set_zoom(zoom_slider.value / zoom_slider.min_value)
 
 func _set_zoom(value: float) -> void:
 	if SettingsHandler.img_invert_zoom:
 		value *= -1
 	value += 1
-	cam.position.z = 2.5 * value * value + 10.5 * value + 3
+	if _orthographic:
+		cam.size = 2.5 * value * value + 10.5 * value + 3
+		cam.position.z = 32
+	else:
+		cam.position.z = 2.5 * value * value + 10.5 * value + 3
 	_calc_center_button_enabled()
 
 func _set_yaw(value: float) -> void:
