@@ -97,10 +97,22 @@ func _reload():
 	queue_search(search.text)
 	_set_path_label()
 
+func resolvePath(path: PackedStringArray):
+	var result = PackedStringArray()
+	for element in path:
+		if element == ".." && !result.is_empty():
+			result.remove_at(result.size()-1)
+		elif element == "/":
+			result.clear()
+		else:
+			result.append(element)
+	return result
+	
 func _on_entry_clicked(f_name: String, is_folder: bool):
 	if _item_is_selected_for_movement:
 		var path_to: PackedStringArray = get_browsed_directory()
 		path_to.append(f_name)
+		path_to = resolvePath(path_to)
 		_start_movement(false)
 		if _popup_selected._is_folder:
 			LibraryHandler.move_folder(_path, path_to, _popup_selected.get_t_name())
@@ -111,6 +123,7 @@ func _on_entry_clicked(f_name: String, is_folder: bool):
 		transmission_opened.emit(get_browsed_directory(), f_name)
 	else:
 		_path.append(f_name)
+		_path = resolvePath(_path)
 		_reload()
 
 var _search_is_queued: bool = false
@@ -175,6 +188,7 @@ func _on_folder_go_or_make_button_pressed():
 		directory_forced.emit(get_browsed_directory())
 		return
 	_path.append(search.text)
+	_path = resolvePath(_path)
 	search.clear()
 	_reload()
 

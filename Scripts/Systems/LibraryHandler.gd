@@ -164,7 +164,10 @@ static func get_or_add_dir(path: PackedStringArray) -> Dictionary:
 
 static func get_all_folders(path: PackedStringArray) -> Array[String]:
 	var o: Array[String] = []
-	o.assign(get_or_add_folders(path).keys() )
+	o.assign(get_or_add_folders(path).keys())
+	if !path.is_empty():
+		o.append("..")
+		o.append("/")
 	return o
 
 static func get_all_transmissions(path: PackedStringArray) -> Array[String]:
