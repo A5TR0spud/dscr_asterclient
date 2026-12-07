@@ -24,10 +24,10 @@ Downgrading will not delete any data from the new library unless you overwrite `
 	* Type into search bar and press the right button to create a transmission
 	* Click either with an empty search bar to change where the currently loaded transmission will be saved
 	* Right click an item to bring up a menu:
-		* Top level folders: empty folder, move into folder, delete
-		* Top level transmissions: move into folder, delete
-		* Nested folders: empty folder, move into folder, move into parent folder, delete
-		* Nested transmissions: move into folder, move into parent folder, delete
+		* Top level folders: rename, empty folder, move into folder, delete
+		* Top level transmissions: rename, move into folder, delete
+		* Nested folders: rename, empty folder, move into folder, move into parent folder, delete
+		* Nested transmissions: rename, move into folder, move into parent folder, delete
 	* Emptying a folder moves all of its contents into the parent folder
 	* Deleting cannot be undone!
 	* Emptying, moving into parent, and deleting require a confirmation

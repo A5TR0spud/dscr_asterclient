@@ -14,6 +14,7 @@ class_name LibraryBrowser
 @onready var popup_empty_folder: Control = $MarginContainer/PanelContainer/VBoxContainer/EmptyButton
 @onready var popup_delete: Control = $MarginContainer/PanelContainer/VBoxContainer/DeleteButton
 @onready var popup_extract: Control = $MarginContainer/PanelContainer/VBoxContainer/ExtractButton
+@onready var popup_rename: LineEdit = $MarginContainer/PanelContainer/VBoxContainer/RenameLineEdit
 
 @export var read_only: bool = false
 
@@ -195,6 +196,7 @@ func show_popup_options(obj: LibraryEntry):
 	rmb_menu.custom_maximum_size.x = trx_catalog.size.x
 	popup_empty_folder.visible = obj._is_folder
 	popup_extract.visible = not _path.is_empty()
+	popup_rename.text = obj.get_t_name()
 	rmb_menu.show()
 	rmb_menu.offset_transform_position.y = obj.global_position.y - rmb_menu.get_parent().global_position.y + obj.size.y
 	for c: LibraryEntry in trx_catalog.get_children():
@@ -216,6 +218,9 @@ func hide_popup_options():
 	for c: LibraryEntry in folder_catalog.get_children():
 		c.modulate.a = 1
 	rmb_menu.hide()
+	if _queue_hide_popup_reload:
+		_queue_hide_popup_reload = false
+		_reload()
 
 var _popup_locked_visible: bool = false
 var _popup_selected: LibraryEntry = null
@@ -290,3 +295,26 @@ func _on_move_into_button_pressed():
 	hide_popup_options()
 	if is_instance_valid(_popup_selected):
 		_start_movement(true)
+
+var _queue_hide_popup_reload: bool = false
+
+func _rename_selected_to(new_name: String):
+	if read_only or new_name.is_empty() or not is_instance_valid(_popup_selected):
+		return
+	var changed: bool = false
+	if _popup_selected._is_folder:
+		if LibraryHandler.rename_folder(_path, _popup_selected.get_t_name(), new_name, false):
+			changed = true
+	else:
+		if LibraryHandler.rename_transmission(_path, _popup_selected.get_t_name(), new_name, false):
+			changed = true
+	if changed:
+		_queue_hide_popup_reload = true
+		popup_rename.release_focus()
+		_popup_selected.set_t_name(new_name)
+
+func _on_rename_line_edit_text_submitted(new_text: String):
+	_rename_selected_to(new_text)
+
+func _on_rename_button_pressed():
+	_rename_selected_to(popup_rename.text)

@@ -177,6 +177,28 @@ offset_transform_visual_only = false
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/PanelContainer" unique_id=1263130774]
 layout_mode = 2
 
+[node name="RenameLineEdit" type="LineEdit" parent="MarginContainer/PanelContainer/VBoxContainer" unique_id=1346154040]
+layout_mode = 2
+max_length = 30
+
+[node name="LocaleNode" type="Node" parent="MarginContainer/PanelContainer/VBoxContainer/RenameLineEdit" unique_id=501779646]
+script = ExtResource("1_11fwj")
+translations = Dictionary[StringName, String]({
+&"placeholder_text": "LIBRARY_NAME_PLACEHOLDER"
+})
+metadata/_custom_type_script = "uid://7gga31jeosxl"
+
+[node name="RenameButton" type="Button" parent="MarginContainer/PanelContainer/VBoxContainer" unique_id=1167930979]
+layout_mode = 2
+text = "rename"
+
+[node name="LocaleNode" type="Node" parent="MarginContainer/PanelContainer/VBoxContainer/RenameButton" unique_id=1932167387]
+script = ExtResource("1_11fwj")
+translations = Dictionary[StringName, String]({
+&"placeholder_text": "LIB_ITEM_RENAME"
+})
+metadata/_custom_type_script = "uid://7gga31jeosxl"
+
 [node name="EmptyButton" type="Button" parent="MarginContainer/PanelContainer/VBoxContainer" unique_id=1099800465 node_paths=PackedStringArray("mutually_exclusive")]
 layout_mode = 2
 text = "empty folder"
@@ -220,6 +242,8 @@ metadata/_custom_type_script = "uid://dbvyvpj6id1sv"
 [connection signal="text_changed" from="SearchRow/SearchBar" to="." method="_on_search_bar_text_changed"]
 [connection signal="pressed" from="SearchRow/FolderGoOrMakeButton" to="." method="_on_folder_go_or_make_button_pressed"]
 [connection signal="pressed" from="SearchRow/TransmissionMakeButton" to="." method="_on_transmission_make_button_pressed"]
+[connection signal="text_submitted" from="MarginContainer/PanelContainer/VBoxContainer/RenameLineEdit" to="." method="_on_rename_line_edit_text_submitted"]
+[connection signal="pressed" from="MarginContainer/PanelContainer/VBoxContainer/RenameButton" to="." method="_on_rename_button_pressed"]
 [connection signal="confirmed" from="MarginContainer/PanelContainer/VBoxContainer/EmptyButton" to="." method="_on_empty_button_confirmed"]
 [connection signal="pressed" from="MarginContainer/PanelContainer/VBoxContainer/MoveIntoButton" to="." method="_on_move_into_button_pressed"]
 [connection signal="confirmed" from="MarginContainer/PanelContainer/VBoxContainer/ExtractButton" to="." method="_on_extract_button_confirmed"]

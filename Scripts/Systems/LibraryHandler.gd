@@ -67,6 +67,28 @@ static func move_folder(path_from: PackedStringArray, path_to: PackedStringArray
 	Radio.reload_library.emit()
 	SaveSystem.save_library()
 
+static func rename_transmission(path: PackedStringArray, name_from: String, name_to: String, reload: bool = true) -> bool:
+	var trans: Dictionary = get_or_add_transmissions(path)
+	if trans.has(name_to):
+		return false
+	trans.set(name_to, trans.get(name_from))
+	trans.erase(name_from)
+	if reload:
+		Radio.reload_library.emit()
+	SaveSystem.save_library()
+	return true
+	
+static func rename_folder(path: PackedStringArray, name_from: String, name_to: String, reload: bool = true) -> bool:
+	var folds: Dictionary = get_or_add_folders(path)
+	if folds.has(name_to):
+		return false
+	folds.set(name_to, folds.get(name_from))
+	folds.erase(name_from)
+	if reload:
+		Radio.reload_library.emit()
+	SaveSystem.save_library()
+	return true
+
 static func move_transmission(path_from: PackedStringArray, path_to: PackedStringArray, trx_name: String):
 	var trans_from: Dictionary = get_or_add_transmissions(path_from)
 	var trans_to: Dictionary = get_or_add_transmissions(path_to)
