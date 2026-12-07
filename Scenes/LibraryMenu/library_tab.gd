@@ -43,6 +43,10 @@ static func make_transmission(title: String, message: Array):
 	instance.name_edit.grab_focus()
 	instance.name_edit.select_all()
 
+func _on_library_browser_directory_forced(path_array):
+	pre_path = path_array
+	instance.path_label.text = LibraryBrowser.path_to_string(instance.pre_path)
+
 func _on_library_browser_transmission_opened(path_array, tr_name):
 	pre_name = tr_name
 	name_edit.text = tr_name
@@ -125,6 +129,8 @@ func _on_cancel_pressed():
 	unsaved_changes = false
 
 func _on_delete_confirmed():
+	if _get_name() not in LibraryHandler.get_all_transmissions(pre_path):
+		return
 	LibraryHandler.forget_transmission(pre_path, _get_name())
 	name_edit.text = ""
 	words_edit.text = ""
@@ -148,11 +154,13 @@ func _on_trans_name_edit_text_changed(new_text: String):
 	refresh_submit_text(new_text)
 
 func refresh_submit_text(t: String = name_edit.text):
-	if t in LibraryHandler.get_all_transmissions(pre_path):
+	var already_exists: bool = t in LibraryHandler.get_all_transmissions(pre_path)
+	if already_exists:
 		submit_lang.translations.text = "LIBRARY_REPLACE"
 	else:
 		submit_lang.translations.text = "LIBRARY_NEW"
 	submit_lang.refresh()
+	delete_button.disabled = not already_exists
 	_refresh_rename_button()
 
 func _on_rename_button_pressed():

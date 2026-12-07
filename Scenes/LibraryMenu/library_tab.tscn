@@ -166,4 +166,5 @@ layout_mode = 2
 [connection signal="pressed" from="Body/HBoxContainer/Editor/Buttons/Cancel" to="." method="_on_cancel_pressed"]
 [connection signal="confirmed" from="Body/HBoxContainer/Editor/Buttons/Delete" to="." method="_on_delete_confirmed"]
 [connection signal="toggled" from="Body/HBoxContainer/CollapseSidebar" to="." method="_on_collapse_sidebar_toggled"]
+[connection signal="directory_forced" from="Body/LibraryBrowser" to="." method="_on_library_browser_directory_forced"]
 [connection signal="transmission_opened" from="Body/LibraryBrowser" to="." method="_on_library_browser_transmission_opened"]

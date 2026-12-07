@@ -7,6 +7,7 @@ class_name LibraryBrowser
 @onready var path_label: Label = $PathRow/AutoScrollContainer/MarginContainer/Path
 @onready var path_back_button: Button = $PathRow/BackButton
 @onready var make_folder_button: Control = $SearchRow/FolderGoOrMakeButton
+@onready var make_transmission_button: Control = $SearchRow/TransmissionMakeButton
 @onready var rmb_menu: PanelContainer = $MarginContainer/PanelContainer
 @onready var scroll: ScrollContainer = $MarginContainer/ScrollContainer
 
@@ -41,9 +42,11 @@ func close_folder():
 	_reload()
 
 signal transmission_opened(path_array: PackedStringArray, tr_name: String)
+signal directory_forced(path_array: PackedStringArray)
 
 func _ready():
 	make_folder_button.visible = not read_only
+	make_transmission_button.visible = not read_only
 	hide_popup_options()
 	Main.instance.reload_dict.connect(_reload)
 	Main.instance.reload_library.connect(_reload)
@@ -104,7 +107,7 @@ func _on_entry_clicked(f_name: String, is_folder: bool):
 			LibraryHandler.move_transmission(_path, path_to, _popup_selected.get_t_name())
 		return
 	if not is_folder:
-		transmission_opened.emit(_path, f_name)
+		transmission_opened.emit(get_browsed_directory(), f_name)
 	else:
 		_path.append(f_name)
 		_reload()
@@ -165,9 +168,23 @@ func _on_back_button_pressed():
 	_reload()
 
 func _on_folder_go_or_make_button_pressed():
-	if search.text.is_empty() or read_only:
+	if read_only:
+		return
+	if search.text.is_empty():
+		directory_forced.emit(get_browsed_directory())
 		return
 	_path.append(search.text)
+	search.clear()
+	_reload()
+
+func _on_transmission_make_button_pressed():
+	if read_only:
+		return
+	if search.text.is_empty():
+		directory_forced.emit(get_browsed_directory())
+		return
+	LibraryHandler.set_transmission(_path, search.text, [])
+	transmission_opened.emit(get_browsed_directory(), search.text)
 	search.clear()
 	_reload()
 
