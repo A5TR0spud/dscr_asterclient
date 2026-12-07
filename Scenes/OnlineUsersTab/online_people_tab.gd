@@ -29,8 +29,8 @@ func _reload_helper(container: VBoxContainer, new_list: Array[int]):
 				if not i.name_node.focus_exited.is_connected(_reload_helper.bind(container, new_list)):
 					i.name_node.focus_exited.connect(_reload_helper.bind(container, new_list))
 			else:
+				i.move_to_front()
 				i.queue_free()
-				i.move_to_front.call_deferred()
 				continue
 		already_present.append(i.callsign)
 	var idx: int = 0
