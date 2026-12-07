@@ -2,7 +2,7 @@
 
 ## --WIP-- Library 2.0
 
-### ⚠️ ¡! |-230 |-145 ¡! WARNING ¡! OSTRZEŻENIE ¡! AVERTISSEMENT ¡! ОСТОРОЖНО ¡! ⚠️
+### ⚠️ ¡! |-230 |-145 ¡! WARNING ¡! UWAGA ¡! AVERTISSEMENT ¡! ОСТОРОЖНО ¡! ⚠️
 
 Loading this version will change the data structure of library data.
 It will save the old file as `old_library_data.json` in the same save directory.
