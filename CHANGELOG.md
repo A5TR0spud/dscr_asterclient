@@ -2,17 +2,17 @@
 
 ## --WIP-- Library 2.0
 
-### ¡! |-230 |-145 ¡! WARNING ¡! OSTRZEŻENIE ¡! AVERTISSEMENT ¡! ОСТОРОЖНО ¡!
+### ⚠️ ¡! |-230 |-145 ¡! WARNING ¡! OSTRZEŻENIE ¡! AVERTISSEMENT ¡! ОСТОРОЖНО ¡! ⚠️
 
 Loading this version will change the data structure of library data.
 It will save the old file as `old_library_data.json` in the same save directory.
-This means that downgrading it more difficult.
+This means that downgrading is more difficult.
 Downgrading will not delete any data from the new library unless you overwrite `root` or `version`.
 
 ### Additions
 
 * Library now allows creation of folders
-* Added Pусский/Russian translations by Konstans (@konstans_ on Discord)! Hell yeah! (With some late additions by Mii)
+* Added Pусский/Russian translations by Konstans (@konstans_ on Discord)! Hell yeah! (With some supplemental additions by Mii)
 * Added copy button to renders/images/visuals (|-53)
 * Added projection toggle to renders/images/visuals (|-53): perspective vs orthographic
 * Can now use `ctrl`/`cmd`+`enter` for newline (in addition to existing `shift`+`enter`)
@@ -33,6 +33,7 @@ Downgrading will not delete any data from the new library unless you overwrite `
 	* Deleting cannot be undone!
 	* Emptying, moving into parent, and deleting require a confirmation
 	* Pressing move into folder and then the back button will move it into its parent
+	* Delete button is now disabled if it wouldn't do anything
 * Unread tabs now get a blue underline. Pinged tabs now get a red underline.
 
 ### Fixes
