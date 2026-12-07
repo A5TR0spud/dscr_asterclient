@@ -30,8 +30,8 @@ const FOLDER: String = "folder"
 const TRANSMISSION: String = "trx"
 
 static func set_transmission(path: PackedStringArray, trx_name: String, msg: PackedInt64Array):
-	var had: bool = get_or_add_dir(path).get_or_add(TRANSMISSION, {}).has(trx_name)
-	var cur: Dictionary = get_or_add_dir(path).get_or_add(TRANSMISSION, {})
+	var had: bool = get_or_add_transmissions(path).has(trx_name)
+	var cur: Dictionary = get_or_add_transmissions(path)
 	cur.set(trx_name, msg)
 	if not had:
 		cur.sort()
@@ -39,26 +39,26 @@ static func set_transmission(path: PackedStringArray, trx_name: String, msg: Pac
 	SaveSystem.save_library()
 
 static func get_transmission(path: PackedStringArray, trx_name: String) -> PackedInt64Array:
-	var cur: Dictionary = get_or_add_dir(path).get_or_add(TRANSMISSION)
+	var cur: Dictionary = get_or_add_transmissions(path)
 	return PackedInt64Array(cur.get(trx_name, []) as Array)
 
 static func forget_transmission(path: PackedStringArray, trx_name: String, reload: bool = true):
-	var cur: Dictionary = get_or_add_dir(path).get_or_add(TRANSMISSION)
+	var cur: Dictionary = get_or_add_transmissions(path)
 	cur.erase(trx_name)
 	if reload:
 		Main.on_library_reload()
 		SaveSystem.save_library()
 
 static func forget_folder(path: PackedStringArray, fld_name: String, reload: bool = true):
-	var cur: Dictionary = get_or_add_folder(path)
+	var cur: Dictionary = get_or_add_folders(path)
 	cur.erase(fld_name)
 	if reload:
 		Main.on_library_reload()
 		SaveSystem.save_library()
-		
+
 static func move_folder(path_from: PackedStringArray, path_to: PackedStringArray, fld_name: String):
-	var fold_from: Dictionary = get_or_add_folder(path_from)
-	var fold_to: Dictionary = get_or_add_folder(path_to)
+	var fold_from: Dictionary = get_or_add_folders(path_from)
+	var fold_to: Dictionary = get_or_add_folders(path_to)
 	if fold_to.has(fld_name):
 		return
 	fold_to.set(fld_name, fold_from.get(fld_name))
@@ -68,8 +68,8 @@ static func move_folder(path_from: PackedStringArray, path_to: PackedStringArray
 	SaveSystem.save_library()
 
 static func move_transmission(path_from: PackedStringArray, path_to: PackedStringArray, trx_name: String):
-	var trans_from: Dictionary = get_or_add_dir(path_from).get_or_add(TRANSMISSION, {})
-	var trans_to: Dictionary = get_or_add_dir(path_to).get_or_add(TRANSMISSION, {})
+	var trans_from: Dictionary = get_or_add_transmissions(path_from)
+	var trans_to: Dictionary = get_or_add_transmissions(path_to)
 	if trans_to.has(trx_name):
 		return
 	trans_to.set(trx_name, trans_from.get(trx_name))
@@ -101,8 +101,8 @@ static func empty_folder(path: PackedStringArray, fld_name: String):
 		parent_trans.set(key, trans.get(key))
 		trans.erase(key)
 		
-	var folds: Dictionary = get_or_add_folder(full_path)
-	var parent_folds: Dictionary = get_or_add_folder(path)
+	var folds: Dictionary = get_or_add_folders(full_path)
+	var parent_folds: Dictionary = get_or_add_folders(path)
 	keys = folds.keys().duplicate()
 	for key in keys:
 		if parent_folds.has(key):
@@ -120,12 +120,15 @@ static func remove_folder(path: PackedStringArray):
 		return
 	var last: String = path.get(path.size() - 1)
 	path.remove_at(path.size() - 1)
-	get_or_add_folder(path).erase(last)
+	get_or_add_folders(path).erase(last)
 	Main.on_library_reload()
 	SaveSystem.save_library()
 
-static func get_or_add_folder(path: PackedStringArray) -> Dictionary:
+static func get_or_add_folders(path: PackedStringArray) -> Dictionary:
 	return get_or_add_dir(path).get_or_add(FOLDER, {})
+
+static func get_or_add_transmissions(path: PackedStringArray) -> Dictionary:
+	return get_or_add_dir(path).get_or_add(TRANSMISSION, {})
 
 static func get_or_add_dir(path: PackedStringArray) -> Dictionary:
 	var cur: Dictionary = SaveSystem.library.get_or_add(ROOT, {})
@@ -136,12 +139,12 @@ static func get_or_add_dir(path: PackedStringArray) -> Dictionary:
 
 static func get_all_folders(path: PackedStringArray) -> Array[String]:
 	var o: Array[String] = []
-	o.assign(get_or_add_folder(path).keys() )
+	o.assign(get_or_add_folders(path).keys() )
 	return o
 
 static func get_all_transmissions(path: PackedStringArray) -> Array[String]:
 	var o: Array[String] = []
-	o.assign(get_or_add_dir(path).get_or_add(TRANSMISSION, {}).keys())
+	o.assign(get_or_add_transmissions(path).keys())
 	return o
 
 static func import():
