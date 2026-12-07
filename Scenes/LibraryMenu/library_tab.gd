@@ -7,9 +7,8 @@ class_name Library
 @onready var t_preview: TransEntry = $Body/HBoxContainer/Editor/VSplitContainer/TransHolder/TransmissionEntry
 @onready var debounce: Timer = $RefreshDebounce
 
-@onready var catalog: Container = $Body/Sidebar/ScrollContainer/Catalogue
-@onready var search: LineEdit = $Body/Sidebar/SearchBar
-@onready var sidebar: Container = $Body/Sidebar
+@onready var path_label: Label = $Body/HBoxContainer/Editor/PathLabel
+@onready var browser: LibraryBrowser = $Body/LibraryBrowser
 
 @onready var submit_lang: LocaleNode = $Body/HBoxContainer/Editor/Buttons/Submit/LocaleNode
 @onready var rename_button: Button = $Body/HBoxContainer/Editor/Header/RenameButton
@@ -23,6 +22,7 @@ var pre_name: String = ""
 var current_input: String = ""
 var current_transmission: PackedInt64Array = []
 var unsaved_changes: bool = false
+var pre_path: PackedStringArray = []
 
 static var instance: Library
 
@@ -35,18 +35,26 @@ static func make_transmission(title: String, message: Array):
 	instance.pre_name = title
 	instance.name_edit.text = title
 	instance.current_transmission = message
+	instance.pre_path = instance.browser.get_browsed_directory()
+	instance.path_label.text = LibraryBrowser.path_to_string(instance.pre_path)
 	instance._reload()
 	instance.current_input = instance.words_edit.text
 	instance.force_select.emit()
 	instance.name_edit.grab_focus()
 	instance.name_edit.select_all()
 
-static func open_transmission(trx: String):
-	instance.pre_name = trx
-	instance.name_edit.text = trx
-	instance.current_transmission = LibraryHandler.get_transmission(trx)
-	instance._reload(false)
-	instance.current_input = instance.words_edit.text
+func _on_library_browser_directory_forced(path_array):
+	pre_path = path_array
+	instance.path_label.text = LibraryBrowser.path_to_string(instance.pre_path)
+
+func _on_library_browser_transmission_opened(path_array, tr_name):
+	pre_name = tr_name
+	name_edit.text = tr_name
+	current_transmission = LibraryHandler.get_transmission(path_array, tr_name)
+	pre_path = path_array
+	instance.path_label.text = LibraryBrowser.path_to_string(instance.pre_path)
+	_reload()
+	current_input = instance.words_edit.text
 
 func _on_transmission_edit_text_changed():
 	debounce.stop()
@@ -77,8 +85,12 @@ func _ready():
 	Main.instance.reload_library.connect(_reload)
 	Main.instance.reload_nicknames.connect(_refresh_preview)
 	Main.instance.on_callsign_changed.connect(func (_a): _refresh_preview())
-	Main.instance.localization_reload.connect(_refresh_rename_button)
-	Main.instance.localization_reload.connect(_set_sig_text)
+	Main.instance.localization_reload.connect(_on_locale_reload)
+
+func _on_locale_reload():
+	_refresh_rename_button()
+	_set_sig_text()
+	path_label.text = LibraryBrowser.path_to_string(pre_path)
 
 func _refresh_preview():
 	t_preview.refresh()
@@ -86,29 +98,11 @@ func _refresh_preview():
 	t_preview.refresh_callsign()
 	_set_sig_text()
 
-func _reload(reload_search: bool = true):
+func _reload():
 	_set_sig_text()
 	delete_button.set_confirm_state(false)
 	words_edit.text = DictionaryHandler.signals_to_words(current_transmission, true)
 	_refresh_preview()
-	var known: Array[String] = []
-	for idx in range(catalog.get_child_count()):
-		var c = catalog.get_child(idx)
-		if c is not LibraryEntry:
-			continue
-		c = c as LibraryEntry
-		if c.trans_name not in LibraryHandler.get_all_transmissions():
-			c.queue_free()
-		else:
-			known.append(c.trans_name)
-	for s in LibraryHandler.get_all_transmissions():
-		if s not in known:
-			var c: LibraryEntry = lib_entry.instantiate()
-			c.trans_name = s
-			catalog.add_child(c)
-	if search.text.is_empty():
-		_do_sort()
-	if reload_search: queue_search()
 	instance.refresh_submit_text()
 
 func _get_name() -> String:
@@ -119,7 +113,7 @@ func _get_name() -> String:
 
 func save():
 	_evaluate_transmission()
-	LibraryHandler.set_transmission(_get_name(), current_transmission)
+	LibraryHandler.set_transmission(pre_path, _get_name(), current_transmission)
 	_reload()
 	unsaved_changes = false
 	instance.pre_name = _get_name()
@@ -130,14 +124,18 @@ func _on_submit_pressed():
 
 func _on_cancel_pressed():
 	name_edit.text = pre_name
-	current_transmission = LibraryHandler.get_transmission(pre_name)
+	current_transmission = LibraryHandler.get_transmission(pre_path, pre_name)
 	_reload()
 	unsaved_changes = false
 
 func _on_delete_confirmed():
-	LibraryHandler.forget_transmission(_get_name())
+	if _get_name() not in LibraryHandler.get_all_transmissions(pre_path):
+		return
+	LibraryHandler.forget_transmission(pre_path, _get_name())
 	name_edit.text = ""
 	words_edit.text = ""
+	pre_path.clear()
+	instance.path_label.text = LibraryBrowser.path_to_string(pre_path)
 	current_transmission = []
 	unsaved_changes = false
 	_reload()
@@ -149,66 +147,29 @@ func _on_copy_signals_pressed():
 func _on_copy_words_pressed():
 	DisplayServer.clipboard_set(DictionaryHandler.signals_to_words(current_transmission, true))
 
-var _search_is_queued: bool = false
-func queue_search(new_text: String = search.text):
-	_search_is_queued = true
-	_do_search.call_deferred(new_text)
-
-func _do_sort(order: Array = []):
-	if order.is_empty():
-		var to_sort: Array = LibraryHandler.get_all_transmissions().duplicate()
-		to_sort.sort()
-		order = to_sort
-	
-	for i: int in range(order.size()):
-		var s: String = order[i]
-		for j: int in range(i, catalog.get_child_count()):
-			var c: LibraryEntry = catalog.get_child(j)
-			if c.trans_name == s:
-				catalog.move_child(c, i)
-				c.show()
-				break
-			else:
-				c.hide()
-
-func _do_search(new_text: String):
-	if not _search_is_queued:
-		return
-	_search_is_queued = false
-	if new_text.is_empty():
-		for c in catalog.get_children():
-			c.show()
-		_do_sort()
-		return
-	var best_candidates: Array[String] = AutocompleteManager.get_dl_candidates(
-		new_text, catalog.get_children().map(func (a: LibraryEntry): return a.trans_name), 10
-	)
-	_do_sort(best_candidates)
-
-func _on_search_bar_text_changed(new_text: String):
-	queue_search(new_text)
-
 func _on_collapse_sidebar_toggled(toggled_on: bool):
-	sidebar.visible = toggled_on
+	browser.visible = toggled_on
 
 func _on_trans_name_edit_text_changed(new_text: String):
 	refresh_submit_text(new_text)
 
 func refresh_submit_text(t: String = name_edit.text):
-	if t in LibraryHandler.get_all_transmissions():
+	var already_exists: bool = t in LibraryHandler.get_all_transmissions(pre_path)
+	if already_exists:
 		submit_lang.translations.text = "LIBRARY_REPLACE"
 	else:
 		submit_lang.translations.text = "LIBRARY_NEW"
 	submit_lang.refresh()
+	delete_button.disabled = not already_exists
 	_refresh_rename_button()
 
 func _on_rename_button_pressed():
-	LibraryHandler.forget_transmission(pre_name, false)
+	LibraryHandler.forget_transmission(pre_path, pre_name, false)
 	save()
 
 func _refresh_rename_button():
 	rename_button.text = Localizer.translate("LIBRARY_RENAME", pre_name)
-	rename_button.visible = pre_name in LibraryHandler.get_all_transmissions() and _get_name() not in LibraryHandler.get_all_transmissions()
+	rename_button.visible = pre_name in LibraryHandler.get_all_transmissions(pre_path) and _get_name() not in LibraryHandler.get_all_transmissions(pre_path)
 
 func _on_v_split_container_item_rect_changed():
 	if not is_node_ready():

@@ -28,6 +28,7 @@ static var _current_dictionary_filename: String = "DICTIONARY-1.save"
 const _SETTINGS_PATH: String = "settings.json"
 const _NICKNAMES_PATH: String = "nicknames.json"
 const _LIBRARY_PATH: String = "library.json"
+const _OLD_LIBRARY: String = "old_library_data.json"
 const _HISTORY_PATH: String = "history.res"
 const DIRECTORY_PATH: String = "user://directory.txt"
 static var opened_save_folder: String = ProjectSettings.globalize_path("user://save/")
@@ -158,6 +159,7 @@ static func load_nicknames() -> void:
 	Main.on_nicknames_reload()
 
 static func save_library() -> void:
+	LibraryHandler.export()
 	var json_string := JSON.stringify(library, "\t")
 	var file_access := FileAccess.open(opened_save_folder.path_join(_LIBRARY_PATH), FileAccess.WRITE)
 	if not file_access:
@@ -179,6 +181,7 @@ static func load_library() -> void:
 		print("JSON Parse Error: ", error)
 		return
 	library = json.data
+	LibraryHandler.import()
 	Main.on_library_reload()
 
 static func save_settings() -> void:

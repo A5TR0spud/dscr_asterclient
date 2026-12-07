@@ -1,5 +1,5 @@
 @tool
-extends MarginContainer
+extends Control
 class_name IconButton
 
 @export var icon: Texture2D:
@@ -41,6 +41,7 @@ func _ready():
 	button.toggled.connect(toggled.emit)
 	if not tooltip_key.is_empty():
 		Main.instance.localization_reload.connect(_refresh)
+		_refresh()
 		#Main.instance.reload_dict.connect(_refresh)
 
 func _on_change():
@@ -48,7 +49,6 @@ func _on_change():
 		return
 	tex_rect.texture = icon
 	tex_rect.expand_mode = expand_mode
-	queue_sort()
 	button.toggle_mode = toggle_mode
 	button.button_pressed = button_pressed
 
