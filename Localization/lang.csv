@@ -309,3 +309,5 @@ LIB_FOLDER_DISSOLVE_CONFIRM,-170 -41,,Empty folder.,,,
 LIB_TRANS_EXTRACT_ASK,-119 -40,,Move out?,,,
 LIB_TRANS_EXTRACT_CONFIRM,-118 -41,,Move out.,,,
 LIB_MOVE_INTO,-19 -41,,Move into folder,,,
+LIB_SEARCH_MAKE,-38 -77 -163,,Search or create,Wyszukaj lub stwórz,Chercher ou créer,Найти или создать
+LIB_ITEM_RENAME,,,Rename,,,

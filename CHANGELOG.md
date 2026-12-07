@@ -1,12 +1,36 @@
 # Versions
 
-## --WIP--
+## --WIP-- Library 2.0
+
+### ¡! |-230 |-145 ¡! WARNING ¡! OSTRZEŻENIE ¡! AVERTISSEMENT ¡! ПРЕДУПРЕЖДЕНИЕ ¡!
+
+Loading this version will change the data structure of library data.
+It will save the old file as `old_library_data.json` in the same save directory.
+This means that downgrading it more difficult.
+Downgrading will not delete any data from the new library unless you overwrite `root` or `version`.
 
 ### Additions
 
+* Library now allows creation of folders
 * Added Pусский/Russian translations by Konstans (@konstans_ on Discord)! Hell yeah!
 * Added copy button to renders/images/visuals (|-53)
 * Can now use `ctrl`/`cmd`+`enter` for newline (in addition to existing `shift`+`enter`)
+
+### Changes
+
+* Changed library data format to allow directories
+* Library:
+	* Type into search bar and press the left button to create a folder
+	* Type into search bar and press the right button to create a transmission
+	* Right click an item to bring up a menu:
+		* Top level folders: empty folder, move into folder, delete
+		* Top level transmissions: move into folder, delete
+		* Nested folders: empty folder, move into folder, move into parent folder, delete
+		* Nested transmissions: move into folder, move into parent folder, delete
+	* Emptying a folder moves all of its contents into the parent folder
+	* Deleting cannot be undone!
+	* Emptying, moving into parent, and deleting require a confirmation
+	* Pressing move into folder and then the back button will move it into its parent
 
 ### Fixes
 

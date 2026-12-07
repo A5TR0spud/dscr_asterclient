@@ -60,7 +60,7 @@ emoji_menu_enabled = false
 [node name="LocaleNode" type="Node" parent="SearchRow/SearchBar" unique_id=518320534]
 script = ExtResource("1_11fwj")
 translations = Dictionary[StringName, String]({
-&"placeholder_text": "LIBRARY_SEARCH"
+&"placeholder_text": "LIB_SEARCH_MAKE"
 })
 metadata/_custom_type_script = "uid://7gga31jeosxl"
 
