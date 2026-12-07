@@ -195,7 +195,7 @@ text = "rename"
 [node name="LocaleNode" type="Node" parent="MarginContainer/PanelContainer/VBoxContainer/RenameButton" unique_id=1932167387]
 script = ExtResource("1_11fwj")
 translations = Dictionary[StringName, String]({
-&"placeholder_text": "LIB_ITEM_RENAME"
+&"text": "LIB_ITEM_RENAME"
 })
 metadata/_custom_type_script = "uid://7gga31jeosxl"
 
@@ -221,6 +221,7 @@ translations = Dictionary[StringName, String]({
 metadata/_custom_type_script = "uid://7gga31jeosxl"
 
 [node name="ExtractButton" type="Button" parent="MarginContainer/PanelContainer/VBoxContainer" unique_id=56236654 node_paths=PackedStringArray("mutually_exclusive")]
+visible = false
 layout_mode = 2
 text = "extract to parent"
 script = ExtResource("7_vju5s")

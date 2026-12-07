@@ -195,7 +195,7 @@ func show_popup_options(obj: LibraryEntry):
 	_popup_selected = obj
 	rmb_menu.custom_maximum_size.x = trx_catalog.size.x
 	popup_empty_folder.visible = obj._is_folder
-	popup_extract.visible = not _path.is_empty()
+	#popup_extract.visible = not _path.is_empty()
 	popup_rename.text = obj.get_t_name()
 	rmb_menu.show()
 	rmb_menu.offset_transform_position.y = obj.global_position.y - rmb_menu.get_parent().global_position.y + obj.size.y

@@ -25,13 +25,11 @@ Downgrading will not delete any data from the new library unless you overwrite `
 	* Type into search bar and press the right button to create a transmission
 	* Click either with an empty search bar to change where the currently loaded transmission will be saved
 	* Right click an item to bring up a menu:
-		* Top level folders: rename, empty folder, move into folder, delete
-		* Top level transmissions: rename, move into folder, delete
-		* Nested folders: rename, empty folder, move into folder, move into parent folder, delete
-		* Nested transmissions: rename, move into folder, move into parent folder, delete
+		* Folders: rename, empty folder, move into folder, delete
+		* Transmissions: rename, move into folder, delete
 	* Emptying a folder moves all of its contents into the parent folder
 	* Deleting cannot be undone!
-	* Emptying, moving into parent, and deleting require a confirmation
+	* Emptying and deleting require a confirmation
 	* Pressing move into folder and then the back button will move it into its parent
 	* Delete button is now disabled if it wouldn't do anything
 * Unread tabs now get a blue underline. Pinged tabs now get a red underline.
