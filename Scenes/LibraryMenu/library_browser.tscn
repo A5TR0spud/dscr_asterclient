@@ -79,6 +79,7 @@ tooltip_key = "LIBRARY_MAKE_FOLDER"
 texture_filter = 1
 layout_mode = 2
 texture = ExtResource("4_nm0kk")
+expand_mode = 3
 stretch_mode = 3
 
 [node name="MarginContainer" type="MarginContainer" parent="SearchRow/FolderGoOrMakeButton/TextureRect" unique_id=215722103]
@@ -144,8 +145,20 @@ text = "empty folder"
 script = ExtResource("7_vju5s")
 normal_text = "LIB_FOLDER_DISSOLVE_ASK"
 confirm_text = "LIB_FOLDER_DISSOLVE_CONFIRM"
+confirm_color = Color(0.4, 0.6313726, 1, 1)
 mutually_exclusive = [NodePath("../DeleteButton"), NodePath("../ExtractButton")]
 metadata/_custom_type_script = "uid://dbvyvpj6id1sv"
+
+[node name="MoveIntoButton" type="Button" parent="MarginContainer/PanelContainer/VBoxContainer" unique_id=1558171221]
+layout_mode = 2
+text = "move to folder"
+
+[node name="LocaleNode" type="Node" parent="MarginContainer/PanelContainer/VBoxContainer/MoveIntoButton" unique_id=225115803]
+script = ExtResource("1_11fwj")
+translations = Dictionary[StringName, String]({
+&"text": "LIB_MOVE_INTO"
+})
+metadata/_custom_type_script = "uid://7gga31jeosxl"
 
 [node name="ExtractButton" type="Button" parent="MarginContainer/PanelContainer/VBoxContainer" unique_id=56236654 node_paths=PackedStringArray("mutually_exclusive")]
 layout_mode = 2
@@ -153,6 +166,7 @@ text = "extract to parent"
 script = ExtResource("7_vju5s")
 normal_text = "LIB_TRANS_EXTRACT_ASK"
 confirm_text = "LIB_TRANS_EXTRACT_CONFIRM"
+confirm_color = Color(0.4, 0.6313726, 1, 1)
 mutually_exclusive = [NodePath("../DeleteButton"), NodePath("../EmptyButton")]
 metadata/_custom_type_script = "uid://dbvyvpj6id1sv"
 
@@ -168,5 +182,6 @@ metadata/_custom_type_script = "uid://dbvyvpj6id1sv"
 [connection signal="text_changed" from="SearchRow/SearchBar" to="." method="_on_search_bar_text_changed"]
 [connection signal="pressed" from="SearchRow/FolderGoOrMakeButton" to="." method="_on_folder_go_or_make_button_pressed"]
 [connection signal="confirmed" from="MarginContainer/PanelContainer/VBoxContainer/EmptyButton" to="." method="_on_empty_button_confirmed"]
+[connection signal="pressed" from="MarginContainer/PanelContainer/VBoxContainer/MoveIntoButton" to="." method="_on_move_into_button_pressed"]
 [connection signal="confirmed" from="MarginContainer/PanelContainer/VBoxContainer/ExtractButton" to="." method="_on_extract_button_confirmed"]
 [connection signal="confirmed" from="MarginContainer/PanelContainer/VBoxContainer/DeleteButton" to="." method="_on_delete_button_confirmed"]

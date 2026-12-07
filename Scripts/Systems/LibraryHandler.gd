@@ -40,7 +40,7 @@ static func set_transmission(path: PackedStringArray, trx_name: String, msg: Pac
 
 static func get_transmission(path: PackedStringArray, trx_name: String) -> PackedInt64Array:
 	var cur: Dictionary = get_or_add_dir(path).get_or_add(TRANSMISSION)
-	return PackedInt64Array(cur.get(trx_name, []))
+	return PackedInt64Array(cur.get(trx_name, []) as Array)
 
 static func forget_transmission(path: PackedStringArray, trx_name: String, reload: bool = true):
 	var cur: Dictionary = get_or_add_dir(path).get_or_add(TRANSMISSION)
@@ -63,6 +63,18 @@ static func move_folder(path_from: PackedStringArray, path_to: PackedStringArray
 		return
 	fold_to.set(fld_name, fold_from.get(fld_name))
 	fold_from.erase(fld_name)
+	fold_to.sort()
+	Main.on_library_reload()
+	SaveSystem.save_library()
+
+static func move_transmission(path_from: PackedStringArray, path_to: PackedStringArray, trx_name: String):
+	var trans_from: Dictionary = get_or_add_dir(path_from).get_or_add(TRANSMISSION, {})
+	var trans_to: Dictionary = get_or_add_dir(path_to).get_or_add(TRANSMISSION, {})
+	if trans_to.has(trx_name):
+		return
+	trans_to.set(trx_name, trans_from.get(trx_name))
+	trans_from.erase(trx_name)
+	trans_to.sort()
 	Main.on_library_reload()
 	SaveSystem.save_library()
 
@@ -70,16 +82,6 @@ static func remove_subfolder_from_folder(path: PackedStringArray, fld_name: Stri
 	var parent_path = path.duplicate()
 	parent_path.remove_at(parent_path.size() - 1)
 	move_folder(path, parent_path, fld_name)
-
-static func move_transmission(path_from: PackedStringArray, path_to: PackedStringArray, trx_name: String):
-	var trans_from: Dictionary = get_or_add_dir(path_from).get(TRANSMISSION, {})
-	var trans_to: Dictionary = get_or_add_dir(path_to).get(TRANSMISSION, {})
-	if trans_to.has(trx_name):
-		return
-	trans_to.set(trx_name, trans_from.get(trx_name))
-	trans_from.erase(trx_name)
-	Main.on_library_reload()
-	SaveSystem.save_library()
 
 static func remove_transmission_from_folder(path: PackedStringArray, trx_name: String):
 	var parent_path = path.duplicate()
@@ -107,6 +109,8 @@ static func empty_folder(path: PackedStringArray, fld_name: String):
 			continue
 		parent_folds.set(key, folds.get(key))
 		folds.erase(key)
+	parent_folds.sort()
+	parent_trans.sort()
 	Main.on_library_reload()
 	SaveSystem.save_library()
 
@@ -143,12 +147,38 @@ static func get_all_transmissions(path: PackedStringArray) -> Array[String]:
 static func import():
 	var loaded_version: int = SaveSystem.library.get(VERSION, 0)
 	if loaded_version == 0:
-		_upgrade_0_to_1()
+		_upgrade_v0_to_v1()
+	if loaded_version == 1:
+		_validate_v1()
 
-static func _upgrade_0_to_1():
+static func _upgrade_v0_to_v1():
+	var json_string := JSON.stringify(SaveSystem.library, "\t")
+	var file_access := FileAccess.open(SaveSystem.opened_save_folder.path_join(SaveSystem._OLD_LIBRARY), FileAccess.WRITE)
+	if not file_access:
+		print("An error happened while saving data: ", FileAccess.get_open_error())
+		return
+	file_access.store_string(json_string)
+	file_access.close()
+	
 	var new: Dictionary = {}
 	new.set(VERSION, 1)
 	new.set(ROOT, {TRANSMISSION: SaveSystem.library.duplicate_deep()})
+	SaveSystem.library = new
+	SaveSystem.save_library()
+
+static func _validate_v1():
+	var old: Dictionary = SaveSystem.library.duplicate(true)
+	var new: Dictionary = {}
+	new.set(VERSION, 1)
+	new.set(ROOT, old.get(ROOT, {}))
+	for k: String in old.keys():
+		if k == VERSION:
+			continue
+		if k == ROOT:
+			continue
+		((new.get_or_add(ROOT, {}) as Dictionary
+		).get_or_add(TRANSMISSION, {}) as Dictionary
+		).set(k, old.get(k))
 	SaveSystem.library = new
 	SaveSystem.save_library()
 

@@ -14,6 +14,11 @@ var _is_folder: bool = false
 signal pressed(trans_name: String, is_folder: bool)
 signal right_clicked(obj: LibraryEntry)
 
+func set_disabled(disabled: bool):
+	button.disabled = disabled
+	button.mouse_default_cursor_shape = Control.CURSOR_ARROW if disabled else Control.CURSOR_POINTING_HAND
+	get_viewport().update_mouse_cursor_state.call_deferred()
+
 func set_is_folder(is_folder: bool = _is_folder):
 	_is_folder = is_folder
 	if is_node_ready():

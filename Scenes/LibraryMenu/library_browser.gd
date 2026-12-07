@@ -8,8 +8,11 @@ class_name LibraryBrowser
 @onready var path_back_button: Button = $PathRow/BackButton
 @onready var make_folder_button: Control = $SearchRow/FolderGoOrMakeButton
 @onready var rmb_menu: PanelContainer = $MarginContainer/PanelContainer
+@onready var scroll: ScrollContainer = $MarginContainer/ScrollContainer
+
 @onready var popup_empty_folder: Control = $MarginContainer/PanelContainer/VBoxContainer/EmptyButton
 @onready var popup_delete: Control = $MarginContainer/PanelContainer/VBoxContainer/DeleteButton
+@onready var popup_extract: Control = $MarginContainer/PanelContainer/VBoxContainer/ExtractButton
 
 @export var read_only: bool = false
 
@@ -26,7 +29,7 @@ func select_search_bar():
 	search.grab_focus()
 
 func get_browsed_directory() -> PackedStringArray:
-	return _path
+	return _path.duplicate()
 
 func open_folder(folder_name: String):
 	_path.append(folder_name)
@@ -70,7 +73,7 @@ func _reload():
 		c.right_clicked.connect(_on_entry_right_clicked)
 		folder_catalog.add_child(c)
 	
-	var known: Array[String] = []
+	var known_trx: Array[String] = []
 	for idx in range(trx_catalog.get_child_count()):
 		var c = trx_catalog.get_child(idx)
 		if c is not LibraryEntry:
@@ -79,9 +82,9 @@ func _reload():
 		if c.get_t_name() not in LibraryHandler.get_all_transmissions(_path):
 			c.queue_free()
 		else:
-			known.append(c.get_t_name())
+			known_trx.append(c.get_t_name())
 	for s in LibraryHandler.get_all_transmissions(_path):
-		if s not in known:
+		if s not in known_trx:
 			var c: LibraryEntry = lib_entry.instantiate()
 			c.set_t_name(s)
 			c.pressed.connect(_on_entry_clicked)
@@ -91,6 +94,15 @@ func _reload():
 	_set_path_label()
 
 func _on_entry_clicked(f_name: String, is_folder: bool):
+	if _item_is_selected_for_movement:
+		var path_to: PackedStringArray = get_browsed_directory()
+		path_to.append(f_name)
+		_start_movement(false)
+		if _popup_selected._is_folder:
+			LibraryHandler.move_folder(_path, path_to, _popup_selected.get_t_name())
+		else:
+			LibraryHandler.move_transmission(_path, path_to, _popup_selected.get_t_name())
+		return
 	if not is_folder:
 		transmission_opened.emit(_path, f_name)
 	else:
@@ -101,34 +113,6 @@ var _search_is_queued: bool = false
 func queue_search(new_text: String = search.text):
 	_search_is_queued = true
 	_do_search.call_deferred(new_text)
-
-#func _do_sort(order: Array = []):
-	#var re_ordered_children: Array[LibraryEntry] = []
-	#re_ordered_children.resize(order.size())
-	#
-	#for cidx: int in range(trx_catalog.get_child_count()):
-		#var c: LibraryEntry = trx_catalog.get_child(cidx)
-		#var target_position: int = order.find(c.get_t_name())
-		#if target_position < 0:
-			#c.hide()
-			#continue
-		#re_ordered_children[target_position] = c
-		#c.show()
-	#
-	#for cdx: int in range(re_ordered_children.size()):
-		#if is_instance_valid(re_ordered_children[cdx]):
-			#trx_catalog.move_child(re_ordered_children[cdx], cdx)
-	#
-	#for i: int in range(order.size()):
-		#var s: String = order[i]
-		#for j: int in range(i, trx_catalog.get_child_count()):
-			#var c: LibraryEntry = trx_catalog.get_child(j)
-			#if c.get_t_name() == s:
-				#trx_catalog.move_child(c, i)
-				#c.show()
-				#break
-			#else:
-				#c.hide()
 
 func _do_search(new_text: String):
 	if not _search_is_queued:
@@ -161,15 +145,24 @@ func _do_search(new_text: String):
 	Utils.sort_children(folder_catalog, fld_order,
 		func(a: LibraryEntry, o: Array): return o.find(a.get_t_name())
 	)
-	
 
 func _on_search_bar_text_changed(new_text: String):
 	queue_search(new_text)
 
 func _on_back_button_pressed():
-	if not _path.is_empty():
-		_path.remove_at(_path.size() - 1)
-		_reload()
+	if _path.is_empty():
+		return
+	if _item_is_selected_for_movement:
+		var path_to: PackedStringArray = get_browsed_directory()
+		path_to.remove_at(path_to.size() - 1)
+		_start_movement(false)
+		if _popup_selected._is_folder:
+			LibraryHandler.move_folder(_path, path_to, _popup_selected.get_t_name())
+		else:
+			LibraryHandler.move_transmission(_path, path_to, _popup_selected.get_t_name())
+		return
+	_path.remove_at(_path.size() - 1)
+	_reload()
 
 func _on_folder_go_or_make_button_pressed():
 	if search.text.is_empty() or read_only:
@@ -179,11 +172,12 @@ func _on_folder_go_or_make_button_pressed():
 	_reload()
 
 func show_popup_options(obj: LibraryEntry):
-	if read_only:
+	if read_only or _item_is_selected_for_movement:
 		return
 	_popup_selected = obj
 	rmb_menu.custom_maximum_size.x = trx_catalog.size.x
 	popup_empty_folder.visible = obj._is_folder
+	popup_extract.visible = not _path.is_empty()
 	rmb_menu.show()
 	rmb_menu.offset_transform_position.y = obj.global_position.y - rmb_menu.get_parent().global_position.y + obj.size.y
 	for c: LibraryEntry in trx_catalog.get_children():
@@ -208,6 +202,7 @@ func hide_popup_options():
 
 var _popup_locked_visible: bool = false
 var _popup_selected: LibraryEntry = null
+var _item_is_selected_for_movement: bool = false
 
 func _on_entry_right_clicked(obj: LibraryEntry):
 	if read_only: return
@@ -216,14 +211,35 @@ func _on_entry_right_clicked(obj: LibraryEntry):
 	show_popup_options(obj)
 
 func _input(event):
-	if not rmb_menu.visible:
-		return
-	if event.is_action_pressed("ui_close_dialog"):
+	if (
+		(rmb_menu.visible or _item_is_selected_for_movement) and
+		(event.is_action_pressed("ui_close_dialog") or event.is_action_pressed("ui_cancel"))
+	):
+		_start_movement(false)
 		hide_popup_options()
 		accept_event()
+		return
 	if event is InputEventMouseButton and event.pressed:
+		if _item_is_selected_for_movement and (event as InputEventMouseButton).button_index == MouseButton.MOUSE_BUTTON_RIGHT:
+			_start_movement(false)
+			accept_event()
 		if not Rect2(Vector2.ZERO, rmb_menu.size).has_point(rmb_menu.get_local_mouse_position()):
 			hide_popup_options()
+		if not Rect2(Vector2.ZERO, self.size).has_point(get_local_mouse_position()):
+			_start_movement(false)
+		return
+
+func _start_movement(starting: bool):
+	if not is_instance_valid(_popup_selected):
+		starting = false
+	if starting:
+		scroll.scroll_vertical = 0
+	_item_is_selected_for_movement = starting
+	trx_catalog.modulate.a = 0.5 if starting else 1.0
+	for c: LibraryEntry in trx_catalog.get_children():
+		c.set_disabled(starting)
+	if is_instance_valid(_popup_selected):
+		_popup_selected.set_disabled(starting)
 
 func _on_empty_button_confirmed():
 	if read_only:
@@ -250,3 +266,10 @@ func _on_delete_button_confirmed():
 			LibraryHandler.forget_folder(_path, _popup_selected.get_t_name())
 		else:
 			LibraryHandler.forget_transmission(_path, _popup_selected.get_t_name())
+
+func _on_move_into_button_pressed():
+	if read_only:
+		return
+	hide_popup_options()
+	if is_instance_valid(_popup_selected):
+		_start_movement(true)
