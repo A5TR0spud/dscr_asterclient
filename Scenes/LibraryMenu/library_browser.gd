@@ -98,11 +98,14 @@ func _reload():
 	_set_path_label()
 
 func resolvePath(path: PackedStringArray):
-	var result = PackedStringArray()
+	var split = Array()
 	for element in path:
+		split.append_array(element.split("/"))
+	var result = PackedStringArray()
+	for element in split:
 		if element == ".." && !result.is_empty():
 			result.remove_at(result.size()-1)
-		elif element == "/":
+		elif element == "":
 			result.clear()
 		else:
 			result.append(element)
@@ -198,8 +201,12 @@ func _on_transmission_make_button_pressed():
 	if search.text.is_empty():
 		directory_forced.emit(get_browsed_directory())
 		return
-	LibraryHandler.set_transmission(_path, search.text, [])
-	transmission_opened.emit(get_browsed_directory(), search.text)
+	_path.append(search.text)
+	_path = resolvePath(_path)
+	var transName = _path.get(_path.size()-1)
+	_path.remove_at(_path.size()-1)
+	LibraryHandler.set_transmission(_path, transName, [])
+	transmission_opened.emit(get_browsed_directory(), transName)
 	search.clear()
 	_reload()
 
