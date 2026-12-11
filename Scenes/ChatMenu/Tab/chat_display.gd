@@ -63,9 +63,11 @@ func add_message_node(message: ChatEntry, mark_ping: bool = false):
 	_recalculate_sep(message, true)
 	
 	if (
-		Chat.instance.channel_container.current_tab != get_index() and
+		(Chat.instance.channel_container.current_tab != get_index() and
 		id != SigDB.CHANNEL_SKELETON_KEY and
-		Chat.get_current_channel_node().id != SigDB.CHANNEL_SKELETON_KEY
+		Chat.get_current_channel_node().id != SigDB.CHANNEL_SKELETON_KEY)
+		or 
+		not is_visible_in_tree()
 	):
 		set_notification(mark_ping)
 	#try_show_history()
@@ -203,11 +205,13 @@ func set_notification(pinged: bool = false):
 	if pinged:
 		_unread_ping = true
 	update_name()
+	Radio.notification_status_changed.emit()
 
 func clear_notification():
 	_unread_notification = false
 	_unread_ping = false
 	update_name()
+	Radio.notification_status_changed.emit()
 
 func has_notification() -> bool:
 	return _unread_notification
@@ -236,3 +240,9 @@ func get_prefix() -> PackedInt64Array:
 func _on_scroll_to_new_pressed():
 	scroll_container.scroll_to_bottom()
 	try_hide_history()
+
+func _on_visibility_changed():
+	if not is_instance_valid(scroll_container):
+		return
+	if is_visible_in_tree() and scroll_container.bottom_is_visible():
+		clear_notification()

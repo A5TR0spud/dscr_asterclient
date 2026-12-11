@@ -11,6 +11,7 @@ signal reload_localization
 signal post_load
 signal reload_dict_support
 signal connected_user_change
+signal notification_status_changed
 
 @warning_ignore_restore("unused_signal")
 

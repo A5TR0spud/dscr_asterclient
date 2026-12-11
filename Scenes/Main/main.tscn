@@ -139,16 +139,6 @@ tab_1/title = "library"
 tab_2/title = "sources"
 tab_3/title = "references"
 
-[node name="LocaleNode" type="Node" parent="Body/Corpus/Header/Tabber" unique_id=927415609]
-script = ExtResource("6_2ok46")
-translations = Dictionary[StringName, String]({
-&"tab_0/title": "TAB_CHAT",
-&"tab_1/title": "TAB_LIBRARY",
-&"tab_2/title": "TAB_SOURCES",
-&"tab_3/title": "TAB_REFERENCES"
-})
-metadata/_custom_type_script = "uid://7gga31jeosxl"
-
 [node name="Spacer" type="Control" parent="Body/Corpus/Header" unique_id=601842669]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -211,6 +201,7 @@ layout_mode = 2
 [connection signal="timeout" from="TimeoutTime" to="." method="_on_timeout_time_timeout"]
 [connection signal="timeout" from="ReconnectTime" to="." method="_on_reconnect_time_timeout"]
 [connection signal="callsign_submitted" from="Body/Sidebar/CallsignContainer/CallsignPickerMain" to="." method="_on_callsign_edit_callsign_submitted"]
+[connection signal="draw" from="Body/Corpus/Header/Tabber" to="Body/Corpus" method="_on_tabber_draw"]
 [connection signal="tab_changed" from="Body/Corpus/Header/Tabber" to="Body/Corpus" method="_on_tabber_tab_changed"]
 [connection signal="pressed" from="Body/Corpus/Header/DSMIDI_Button" to="." method="_on_dsmidi_button_pressed"]
 [connection signal="pressed" from="Body/Corpus/Header/DSVE_Button" to="." method="_on_dsve_button_pressed"]

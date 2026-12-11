@@ -126,6 +126,7 @@ wait_time = 45.0
 autostart = true
 ignore_time_scale = true
 
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
 [connection signal="active_tab_rearranged" from="TabContainer" to="." method="_on_tab_container_active_tab_rearranged"]
 [connection signal="tab_changed" from="TabContainer" to="." method="_on_tab_container_tab_changed"]
 [connection signal="item_rect_changed" from="ParseBarBox" to="." method="_on_parse_bar_box_item_rect_changed"]

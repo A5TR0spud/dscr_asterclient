@@ -53,5 +53,6 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
 
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
 [connection signal="child_entered_tree" from="ScrollContainer/ChatDisplay" to="." method="_on_chat_display_child_entered_tree"]
 [connection signal="pressed" from="ScrollToNew" to="." method="_on_scroll_to_new_pressed"]

@@ -38,6 +38,24 @@ func _ready():
 	_refresh_parse_bar()
 	tabbar.draw.connect(_draw_notifs)
 
+func has_unread() -> bool:
+	for t: int in range(channel_container.get_child_count()):
+		if channel_container.is_tab_hidden(t):
+			continue
+		var _channel: ChatChannel = channel_container.get_child(t)
+		if _channel._unread_notification:
+			return true
+	return false
+
+func has_ping() -> bool:
+	for t: int in range(channel_container.get_child_count()):
+		if channel_container.is_tab_hidden(t):
+			continue
+		var _channel: ChatChannel = channel_container.get_child(t)
+		if _channel._unread_ping:
+			return true
+	return false
+
 func _draw_notifs():
 	for t: int in range(channel_container.get_child_count()):
 		if channel_container.is_tab_hidden(t):
@@ -641,3 +659,8 @@ func _post_update_parse_bar():
 		b.value = b.max_value
 
 #endregion
+
+
+func _on_visibility_changed():
+	if is_visible_in_tree():
+		_update_skeleton_key_notification.call_deferred()
