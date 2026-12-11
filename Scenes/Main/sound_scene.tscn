@@ -10,6 +10,8 @@
 [ext_resource type="AudioStream" uid="uid://dokxqms87xtdo" path="res://Assets/Sounds/triple_dial.ogg" id="6_jfsv2"]
 [ext_resource type="AudioStream" uid="uid://eqcsl67khrwl" path="res://Assets/Sounds/party_horn.mp3" id="8_etekg"]
 
+[sub_resource type="AudioStreamGenerator" id="AudioStreamGenerator_g4v7s"]
+
 [node name="SoundManager" type="Node" unique_id=467419252]
 script = ExtResource("1_pkawr")
 
@@ -61,4 +63,10 @@ pitch_scale = 1.25
 stream = ExtResource("8_etekg")
 volume_db = -7.0
 pitch_scale = 1.49
+bus = &"System"
+
+[node name="callsign_gen" type="AudioStreamPlayer" parent="." unique_id=598056134]
+stream = SubResource("AudioStreamGenerator_g4v7s")
+volume_db = -24.0
+max_polyphony = 4
 bus = &"System"

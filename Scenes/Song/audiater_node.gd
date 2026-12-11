@@ -205,7 +205,7 @@ func parse_song_group(parser: TransmissionParser) -> Array[Note]:
 	parser.expect(SigDB.GROUP_END)
 	return items
 
-func smoothed_square_wave(phase: float, smoothness: float = 0) -> float:
+static func smoothed_square_wave(phase: float, smoothness: float = 0) -> float:
 	var neg: bool = phase >= 0.5
 	if neg: phase -= 0.5
 	var mag: float = 0

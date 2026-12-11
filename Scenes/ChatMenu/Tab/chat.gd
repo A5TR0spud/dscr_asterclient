@@ -216,7 +216,10 @@ static func new_transmission(packet: PackedStringArray) -> void:
 		)
 		and channel_is_selectable(channel_id)
 	):
-		SoundManager.play_sound(SoundManager.Sounds.NOTIFICATION)
+		if SettingsHandler.do_callsign_jingle:
+			SoundManager.play_callsign_sound(Main.base_10_to_callsign(new_message.sender))
+		else:
+			SoundManager.play_sound(SoundManager.Sounds.NOTIFICATION)
 		var flash_taskbar: bool = SettingsHandler.request_attention_mode == 2
 		var target_cs: String = String.num_int64(Main.instance.previously_accepted_callsign, 8)
 		var target_cs2: String = Main.base_10_to_callsign(Main.instance.previously_accepted_callsign)

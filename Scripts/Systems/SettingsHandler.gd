@@ -37,6 +37,7 @@ static var do_parsebar: bool = true
 static var periodic_table_visualization: int = 0
 static var require_pipe_escape: bool = true
 static var low_contrast_mode: bool = true
+static var do_callsign_jingle: bool = false
 
 static func validate_and_set_language(code: String = language):
 	if not LocaleMenu.is_lang_valid(code):
@@ -122,6 +123,7 @@ static func initialize() -> void:
 	require_pipe_escape = SaveSystem.settings.get_or_add("require_pipe_escape", require_pipe_escape)
 	low_contrast_mode = SaveSystem.settings.get_or_add("low_contrast_mode", low_contrast_mode)
 	request_attention_mode = SaveSystem.settings.get_or_add("request_attention_mode", request_attention_mode)
+	do_callsign_jingle = SaveSystem.settings.get_or_add("do_callsign_jingle", do_callsign_jingle)
 
 static func evaluate_volume() -> void:
 	AudioServer.set_bus_volume_linear(
@@ -191,3 +193,4 @@ static func export() -> void:
 	SaveSystem.settings.set("require_pipe_escape", require_pipe_escape)
 	SaveSystem.settings.set("low_contrast_mode", low_contrast_mode)
 	SaveSystem.settings.set("request_attention_mode", request_attention_mode)
+	SaveSystem.settings.set("do_callsign_jingle", do_callsign_jingle)

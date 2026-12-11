@@ -16,6 +16,7 @@ Downgrading will not delete any data from the new library unless you overwrite `
 * Added copy button to renders/images/visuals (|-53)
 * Added projection toggle to renders/images/visuals (|-53): perspective vs orthographic
 * Can now use `ctrl`/`cmd`+`enter` for newline (in addition to existing `shift`+`enter`)
+* New setting: callsign jingle. Matches the tone of Relay3544
 
 ### Changes
 

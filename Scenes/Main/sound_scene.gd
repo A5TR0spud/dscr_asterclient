@@ -14,6 +14,60 @@ static var instance: SoundManager
 @onready var party_horn: AudioStreamPlayer = $party_horn
 @onready var ping: AudioStreamPlayer = $ping
 
+
+@onready var cs_player: AudioStreamPlayer = $callsign_gen
+var cs_playback: AudioStreamPlayback
+@onready var sample_hz = cs_player.stream.mix_rate
+var _phase: float = 0.0
+var _notes: Array = []
+var _time_spent: float = 0.0
+var _time_spent_total: float = 0.0
+var _max_time: float = 0.0
+const TIME_PER_CALLSIGN: float = Main.HE6_HALF_LIFE * 0.5
+## Sourced from: [br/]
+## https://github.com/electraminer/relay3544/blob/002a0abd4ca253ad3ad91be2c37be9dc78888c10/src/spoilers/Song.ts#L154
+const DIGIT_FREQUENCY: PackedFloat32Array = [261, 293, 329, 349, 392, 440, 493, 523]
+
+static func play_callsign_sound(callsign: String):
+	instance._play_cs_sound(callsign)
+
+func _play_cs_sound(cs: String):
+	_notes = [null, int(cs[3]), int(cs[2]), int(cs[1]), int(cs[0])] + _notes
+	_max_time += TIME_PER_CALLSIGN
+	cs_player.play()
+	cs_playback = cs_player.get_stream_playback()
+	_fill_cs_buffer()
+
+func _process(_delta):
+	if cs_playback:
+		_fill_cs_buffer()
+
+func _fill_cs_buffer():
+	var increment: float = 1.0 / sample_hz
+	var frames_available = cs_playback.get_frames_available()
+
+	for i in range(frames_available):
+		var freq: float = 0
+		if _time_spent >= TIME_PER_CALLSIGN * 0.25:
+			_time_spent -= TIME_PER_CALLSIGN * 0.25
+			if not _notes.is_empty():
+				_notes.remove_at(_notes.size() - 1)
+		if not _notes.is_empty() and _notes.back() is int:
+			freq = DIGIT_FREQUENCY[_notes.back()]
+		var v: float = AudiaterNode.smoothed_square_wave(_phase, 0.3)
+		if _time_spent_total < 0.0025:
+			v *= _time_spent_total / 0.0025
+		cs_playback.push_frame(Vector2(v, v))
+		_phase = fmod(_phase + freq / sample_hz, 1.0)
+		_time_spent += increment
+		_time_spent_total += increment
+	if cs_playback.get_playback_position() >= _max_time:
+		cs_player.stop()
+		_time_spent = 0.0
+		_max_time = 0.0
+		_time_spent_total = 0.0
+		cs_playback = null
+
 enum Sounds {
 	NONE,
 	NOTIFICATION,

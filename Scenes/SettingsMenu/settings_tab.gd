@@ -32,6 +32,7 @@ func _ready() -> void:
 @export var low_contrast: SettingEntry
 @export var app_attention: OptionButton
 @export_subgroup("Sounds")
+@export var callsign_jingle: SettingEntry
 @export var sound_slider: Range
 @export var music_slider: Range
 @export var sound_sample: AudioStreamPlayer
@@ -77,6 +78,7 @@ func refresh() -> void:
 	pipe_escape.set_state_no_signal(SettingsHandler.require_pipe_escape)
 	low_contrast.set_state_no_signal(SettingsHandler.low_contrast_mode)
 	app_attention.selected = SettingsHandler.request_attention_mode
+	callsign_jingle.set_state_no_signal(SettingsHandler.do_callsign_jingle)
 
 func _refresh_dict_supports():
 	confetti_setting.visible = SigDB.support_dscr(SigDB.CONFETTI)
@@ -295,3 +297,7 @@ func _on_ping_volume_normal_pressed():
 
 func _on_ping_deafening_pressed():
 	ping_slider.value = ping_slider.max_value
+
+func _on_callsign_jingle_set(new_value):
+	SettingsHandler.do_callsign_jingle = new_value
+	save(false)

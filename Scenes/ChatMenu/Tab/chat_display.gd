@@ -67,7 +67,7 @@ func add_message_node(message: ChatEntry, mark_ping: bool = false):
 		id != SigDB.CHANNEL_SKELETON_KEY and
 		Chat.get_current_channel_node().id != SigDB.CHANNEL_SKELETON_KEY)
 		or 
-		not is_visible_in_tree()
+		not Chat.instance.is_visible_in_tree()
 	):
 		set_notification(mark_ping)
 	#try_show_history()
