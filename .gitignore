@@ -4,6 +4,7 @@
 /Builds
 /Unused
 Localization/.~lock.lang.csv\#
+Localization/*.translation
 
 # pretend that no mac users edited this code
 .DS_Store
