@@ -4,31 +4,24 @@ class_name AutocompleteManager
 const PUA_OFFSET = 0xe000
 const PUA_SIZE = 0x0100 # there is more but we prob dont need it
 
-static var _autocomplete_finder: CodeEdit
+static var _autocomplete_finder: FuzzySearch
 
-## Returns autocomplete options using Godot's own CodeEdit.[br]
+## Returns autocomplete options using Godot's own FuzzySearch.[br]
 ## [code]against[/code] should be an array of strings.
 ## Returned array is populated with strings.
-static func get_autocomplete_options(to_check: String, against: Array) -> Array:
+static func get_autocomplete_options(to_check: String, against: PackedStringArray) -> Array:
 	if _autocomplete_finder == null:
-		_autocomplete_finder = CodeEdit.new()
-		_autocomplete_finder.code_completion_enabled = true
-		_autocomplete_finder.delimiter_strings.clear()
-	_autocomplete_finder.text = encode_special_chars(to_check)
-	_autocomplete_finder.set_caret_column(to_check.length() + 1)
-	for word: String in against:
-		word = encode_special_chars(word)
-		_autocomplete_finder.add_code_completion_option(CodeEdit.KIND_PLAIN_TEXT, word, word)
-	_autocomplete_finder.update_code_completion_options(true)
+		_autocomplete_finder = FuzzySearch.new()
+		_autocomplete_finder.max_results = 128
 
-	var options: Array[Dictionary] = _autocomplete_finder.get_code_completion_options()
-	_autocomplete_finder.cancel_code_completion()
-	options.sort_custom(func(a,b):
-		return a["insert_text"].length() < b["insert_text"].length()
+	var options: Array[FuzzySearchMatch] = _autocomplete_finder.search_all(to_check, against)
+
+	options.sort_custom(func(a: FuzzySearchMatch,b: FuzzySearchMatch):
+		return a.target.length() < b.target.length()
 	)
 	if options.is_empty() and to_check in against:
 		return [to_check]
-	return options.map(func(a): return decode_special_chars(a["display_text"]))
+	return options.map(func(a: FuzzySearchMatch): return a.target)
 
 static func is_special_character(chr: String) -> bool:
 	return chr in "!\"#$%&'()*+,-./:;<=>?@[\\]^`{|}~"
