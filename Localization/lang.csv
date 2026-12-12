@@ -164,7 +164,6 @@ DICT_COUNT,-42 -23 -4 {0},yes,{0} defined signal,Zdefiniowano {0} hasło,{0} sig
 ,,,{0} defined signals,Zdefiniowano {0} hasła,{0} signaux définis,{0} названных сигнала
 ,,,,Zdefiniowano {0} haseł,,{0} названных сигналов
 LIBRARY_SEARCH,-163,,Search…,Wyszukaj…,Chercher…,Искать…
-CHAT_CHANNEL,{0},,{0},{0},{0},{0}
 CHAT_CHANNEL_NONE,-111 -65535,,None {0},Główne {0},{0} général,Без {0}
 CHAT_CHANNEL_UNREAD,-124 {0},,(?) {0},(?) {0},(?) {0},(?) {0}
 CHAT_CHANNEL_PINGED,-127 {0},,(!) {0},(!) {0},(!) {0},(!) {0}
@@ -314,3 +313,4 @@ LIB_MOVE_INTO,-19 -41,,Move into folder,Przenieś do…,Ranger dans un dossier,�
 LIB_SEARCH_MAKE,-38 -77 -163,,Search or create,Szukaj lub stwórz,Chercher ou créer,Найти или создать
 LIB_ITEM_RENAME,-174,,Rename,Zmień nazwę,Renommer,Переименовать
 SETTINGS_CALLSIGN_JINGLE,-26 -14 -104 -149 -43 -86 -167 -86 -130 -11 -196 -85 -15 -4,,New messages play callsign jingle?,Powiadomienie gra spersonalizowaną melodyjkę,Bruit de notification tiré de l'indicatif d'appel,Входящие сообщения проигрывают мелодию позывного?
+NOTIFICATION_TOAST_TITLE,,,{sender} mentioned you in {channel},,,

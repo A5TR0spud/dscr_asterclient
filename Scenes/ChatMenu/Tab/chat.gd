@@ -238,11 +238,20 @@ static func new_transmission(packet: PackedStringArray) -> void:
 				flash_taskbar = true
 		if flash_taskbar:
 			instance.get_window().request_attention()
-		#TODO: toasts, for Godot 4.8
-		#if not instance.get_window().has_focus() and ping:
-		#var _title: String = Localizer.translate("NOTIFICATION_TOAST_TITLE", [Main.base_10_to_callsign(sender), channel])
-		#contents: translated message
-		#	DisplayServer.send_toast_notification()
+		#TODO: make this a setting
+		if OS.get_name() == "Windows" and not instance.get_window().has_focus() and ping:
+			var _title: String = Localizer.translate("NOTIFICATION_TOAST_TITLE", {"sender": Main.base_10_to_callsign(sender), "channel": channel.get_channel_name()})
+			var _text: String = DictionaryHandler.signals_to_words(integer_message.slice(0, 64))
+			const _app_icon: Texture2D = preload("uid://d1lnrhn7myhgj")
+			DisplayServer.send_toast_notification(_title, _text, _app_icon,
+				func(_a: int, b: DisplayServer.NotificationStatus):
+					if b == DisplayServer.NOTIFICATION_ACTIVATED:
+						if channel_id is int:
+							open_channel_from_selector(channel_id)
+						else:
+							instance.main_channel.show()
+					return
+			)
 		
 	var ghost_to_skeleton: bool = true
 	if channel_id == SigDB.CHANNEL_SKELETON_KEY:
