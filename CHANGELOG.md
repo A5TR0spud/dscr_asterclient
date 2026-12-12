@@ -1,6 +1,6 @@
 # Versions
 
-## --WIP-- Library 2.0
+## 0.12.0: Library 2.0
 
 ### ⚠️ ¡! |-230 |-145 ¡! WARNING ¡! UWAGA ¡! AVERTISSEMENT ¡! ОСТОРОЖНО ¡! ⚠️
 
