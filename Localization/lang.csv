@@ -191,92 +191,92 @@ REFERENCE_PD_DIATOMIC,-57 -14 2 -229 -56 -15,,Diatomic,dwuatomowy,Diatomique,Д�
 REF_M0,-44 0,,Meteorite Message 0,Meteoryt 0,Météorite 0,Метеорит 0
 REF_UNITS,-68,,Units,Jednostki,Unités,Единицы измерения
 REF_UNIT_LENGTHS,-20,,Lengths,Długość,Longueurs,Длины
-REF_UNIT_AKERMETER,-73,yes,octoid meter,ośmiometr,Octo-mètre,инопланетный метр
-,,,octoid meters,ośmiometry,Octo-mètres,инопланетных метра
-,,,,ośmiometrów,,инопланетных метров
-REF_UNIT_CENTIMETER,-130 -197 -68 100 -8,yes,centimetre,centymetr,Centimètre,сантиметр
-,,,centimetres,centymetry,Centimètres,сантиметра
-,,,,centymetrów,,сантиметров
-REF_UNIT_METER,-130 -197 -68,yes,metric metre,metr,Mètre,метр
-,,,metric metres,metry,Mètres,метра
-,,,,metrów,,метров
-REF_UNIT_LIGHT_ASEC,-72,yes,light-octoidsecond,ośmiosekunda świetlna,Octo-seconde-lumière,инопланетная световая секунда
-,,,light-octoidseconds,ośmiosekundy świetlne,Octo-secondes-lumière,инопланетные световые секунды
-,,,,ośmiosekund świetlnych,,инопланетных световых секунд
-REF_UNIT_LIGHTSEC,-67 -130 -69 -6,yes,lightsecond,sekunda świetlna,Seconde-lumière,световая секунда
-,,,lightseconds,sekundy świetlne,Secondes-lumière,световые секунды
-,,,,sekund świetlnych,,световых секунд
-REF_UNIT_AU,-139 -90 -91,y,astronomical unit,jednostka astronomiczna,Unité astronomique,астрономическая единица
-,,,astronomical units,jednostki astronomiczne,Unités astronomiques,астрономические единицы
-,,,,jednostek astronomicznych,,астрономических единиц
-REF_UNIT_LIGHTYEAR,-67 -139 -90 -92 -65 -6,y,lightyear,rok świetlny,Année-lumière,световой год
-,,,lightyears,lata świetlne,Années-lumière,световых года
-,,,,lat świetlnych,,световых лет
-REF_UNIT_FOOT,-130 -158,y,foot,stopa,Pied,фут
-,,,feet,stopy,Pieds,фута
-,,,,stóp,,футов
-REF_UNIT_INCH,-130 -158 12 -8,y,inch,cal,Pouce,дюйм
-,,,inches,cale,Pouces,дюйма
-,,,,cali,,дюймов
-REF_UNIT_MILE,1000 -219 -158,y,mile,mila,Mille,миля
-,,,miles,mile,Milles,мили
-,,,,mil,,миль
+REF_UNIT_AKERMETER,%s -73,yes,%s octoid meter,%s ośmiometr,%s Octo-mètre,%s инопланетный метр
+,,,%s octoid meters,%s ośmiometry,%s Octo-mètres,%s инопланетных метра
+,,,,%s ośmiometrów,,%s инопланетных метров
+REF_UNIT_CENTIMETER,%s -130 -197 -68 100 -8,yes,%s centimetre,%s centymetr,%s Centimètre,%s сантиметр
+,,,%s centimetres,%s centymetry,%s Centimètres,%s сантиметра
+,,,,%s centymetrów,,%s сантиметров
+REF_UNIT_METER,%s -130 -197 -68,yes,%s metric metre,%s metr,%s Mètre,%s метр
+,,,%s metric metres,%s metry,%s Mètres,%s метра
+,,,,%s metrów,,%s метров
+REF_UNIT_LIGHT_ASEC,%s -72,yes,%s light-octoidsecond,%s ośmiosekunda świetlna,%s Octo-seconde-lumière,%s инопланетная световая секунда
+,,,%s light-octoidseconds,%s ośmiosekundy świetlne,%s Octo-secondes-lumière,%s инопланетные световые секунды
+,,,,%s ośmiosekund świetlnych,,%s инопланетных световых секунд
+REF_UNIT_LIGHTSEC,%s -67 -130 -69 -6,yes,%s lightsecond,%s sekunda świetlna,%s Seconde-lumière,%s световая секунда
+,,,%s lightseconds,%s sekundy świetlne,%s Secondes-lumière,%s световые секунды
+,,,,%s sekund świetlnych,,%s световых секунд
+REF_UNIT_AU,%s -139 -90 -91,y,%s astronomical unit,%s jednostka astronomiczna,%s Unité astronomique,%s астрономическая единица
+,,,%s astronomical units,%s jednostki astronomiczne,%s Unités astronomiques,%s астрономические единицы
+,,,,%s jednostek astronomicznych,,%s астрономических единиц
+REF_UNIT_LIGHTYEAR,%s -67 -139 -90 -92 -65 -6,y,%s lightyear,%s rok świetlny,%s Année-lumière,%s световой год
+,,,%s lightyears,%s lata świetlne,%s Années-lumière,%s световых года
+,,,,%s lat świetlnych,,%s световых лет
+REF_UNIT_FOOT,%s -130 -158,y,%s foot,%s stopa,%s Pied,%s фут
+,,,%s feet,%s stopy,%s Pieds,%s фута
+,,,,%s stóp,,%s футов
+REF_UNIT_INCH,%s -130 -158 12 -8,y,%s inch,%s cal,%s Pouce,%s дюйм
+,,,%s inches,%s cale,%s Pouces,%s дюйма
+,,,,%s cali,,%s дюймов
+REF_UNIT_MILE,%s 1000 -219 -158,y,%s mile,%s mila,%s Mille,%s миля
+,,,%s miles,%s mile,%s Milles,%s мили
+,,,,%s mil,,%s миль
 REF_UNIT_DURATIONS,-65 -20,,Durations,Czas,Durées,Отрезки времени
-REF_UNIT_HESEC,-69,t,He-6 half-life,okres półtrwania He-6,Demi-vie d’He-6,полураспад He-6
-,,,He-6 half-lifes,okresy półtrwania He-6,Demi-vies d’He-6,полураспада He-6
-,,,,okresów półtrwania He-6,,полураспадов He-6
-REF_UNIT_SECOND,-130 -69,t,second,sekunda,Seconde,секунда
-,,,seconds,sekundy,Secondes,секунды
-,,,,sekund,,секунд
-REF_UNIT_MINUTE,60 -130 -69,t,minute,minuta,Minute,минута
-,,,minutes,minuty,Minutes,минуты
-,,,,minut,,минут
-REF_UNIT_HOUR,3600 -130 -69,t,hour,godzina,Heure,час
-,,,hours,godziny,Heures,часа
-,,,,godzin,,часов
-REF_UNIT_DAY,-139 -139 -92,t,terran day,doba,Jour solaire terrestre,земной день
-,,,terran days,doby,Jours solaires terrestres,земных дня
-,,,,dób,,земных дней
-REF_UNIT_OCTMONTH,-71,t,octoid moon-month,ośmiomiesiąc,Octo-mois lunaire,инопланетный луно-месяц
-,,,octoid moon-months,ośmiomiesięce,Octo-mois lunaires,инопланетных луно-месяца
-,,,,ośmiomiesięcy,,инопланетных луно-месяцев
-REF_UNIT_OCTYEAR,-70,t,octoid year,ośmiorok,Octo-année,инопланетный год
-,,,octoid years,ośmiolata,Octo-années,инопланетных года
-,,,,ośmiolat,,инопланетных лет
-REF_UNIT_YEAR,-139 -90 -92,t,terran year,rok,Année terrestre,земной год
-,,,terran years,lata,Années terrestres,земных года
-,,,,lat,,земных лет
+REF_UNIT_HESEC,%s -69,t,%s He-6 half-life,%s okres półtrwania He-6,%s Demi-vie d’He-6,%s полураспад He-6
+,,,%s He-6 half-lifes,%s okresy półtrwania He-6,%s Demi-vies d’He-6,полураспада He-6
+,,,,%s okresów półtrwania He-6,,%s полураспадов He-6
+REF_UNIT_SECOND,%s -130 -69,t,%s second,%s sekunda,%s Seconde,%s секунда
+,,,%s seconds,%s sekundy,%s Secondes,%s секунды
+,,,,%s sekund,,%s секунд
+REF_UNIT_MINUTE,%s 60 -130 -69,t,%s minute,%s minuta,%s Minute,%s минута
+,,,%s minutes,%s minuty,%s Minutes,%s минуты
+,,,,%s minut,,%s минут
+REF_UNIT_HOUR,%s 3600 -130 -69,t,%s hour,%s godzina,%s Heure,%s час
+,,,%s hours,%s godziny,%s Heures,%s часа
+,,,,%s godzin,,%s часов
+REF_UNIT_DAY,%s -139 -139 -92,t,%s terran day,%s doba,%s Jour solaire terrestre,%s земной день
+,,,%s terran days,%s doby,%s Jours solaires terrestres,%s земных дня
+,,,,%s dób,,%s земных дней
+REF_UNIT_OCTMONTH,%s -71,t,%s octoid moon-month,%s ośmiomiesiąc,%s Octo-mois lunaire,%s инопланетный луно-месяц
+,,,%s octoid moon-months,%s ośmiomiesięce,%s Octo-mois lunaires,%s инопланетных луно-месяца
+,,,,%s ośmiomiesięcy,,%s инопланетных луно-месяцев
+REF_UNIT_OCTYEAR,%s -70,t,%s octoid year,%s ośmiorok,%s Octo-année,%s инопланетный год
+,,,%s octoid years,%s ośmiolata,%s Octo-années,%s инопланетных года
+,,,,%s ośmiolat,,%s инопланетных лет
+REF_UNIT_YEAR,%s -139 -90 -92,t,%s terran year,%s rok,%s Année terrestre,%s земной год
+,,,%s terran years,%s lata,%s Années terrestres,%s земных года
+,,,,%s lat,,%s земных лет
 REF_UNIT_MASSES,-74,,Masses,Masa,Masses,Массы
-REF_UNIT_AKERGRAM,-75,t,octoid gram,ośmiogram,Octo-gramme,инопланетный грамм
-,,,octoid grams,ośmiogramy,Octo-grammes,инопланетных грамма
-,,,,ośmiogramów,,инопланетных грамм
-REF_UNIT_KILOGRAM,-130 -197 -68,t,metric kilogram,kilogram,Kilogramme,килограмм
-,,,metric kilograms,kilogramy,Kilogrammes,килограмма
-,,,,kilogramów,,килограмм
-REF_UNIT_POUND,-130 -104 -151 -74 -68,t,pound-mass,funt,Livre,фунт
-,,,pound-masses,funty,Livres,фунта
-,,,,funtów,,фунтов
-REF_UNIT_STONE,16 -130 -104 -151 -74 -68,t,stone,kamień,Stone,стоун
-,,,stones,kamienie,Stone,стоуна
-,,,,kamieni,,стоунов
-REF_UNIT_SLUG,-104 -151 -30 -139 -189 -68,t,slug,slug,Slug,слизень
-,,,slugs,slug,Slugs,слизня
-,,,,slug,,слизней
-REF_UNIT_TON,2240 -130 -104 -151 -74 -68,t,long ton,tona angielska,Long ton,английская тонна
-,,,long tons,tony angielskie,Long tons,английские тонны
-,,,,ton angielskich,,английских тонн
-REF_UNIT_SUPERMASS,-76,t,octoid planet,masa Ośmioplanety,Planète Octoïde,масса планеты пришельцев
-,,,octoid planets,masy Ośmioplanety,Planètes Octoïdes,массы планеты пришельцев
-,,,,mas Ośmioplanety,,масс планеты пришельцев
-REF_UNIT_EARTH,-139 -74,t,terran mass,masa Ziemi,Masse terrestre,масса Земли
-,,,terran masses,masy Ziemi,Masses terrestres,массы Земли
-,,,,mas Ziemi,,масс Земли
-REF_UNIT_OCTSUN,-141 -74,t,octoid star,masa Ośmiogwiazdy,Étoile Octoïde,масса звезды пришельцев
-,,,octoid stars,masy Ośmiogwiazdy,Étoiles Octoïdes,массы звезды пришельцев
-,,,,mas Ośmiogwiazdy,,масс звезды пришельцев
-REF_UNIT_SOL,-130 -90 -74,t,solar mass,masa Słońca,Masse solaire,масса Солнца
-,,,solar masses,masy Słońca,Masses solaires,массы Солнца
-,,,,mas Słońca,,масс Солнца
+REF_UNIT_AKERGRAM,%s -75,t,%s octoid gram,%s ośmiogram,%s Octo-gramme,%s инопланетный грамм
+,,,%s octoid grams,%s ośmiogramy,%s Octo-grammes,%s инопланетных грамма
+,,,,%s ośmiogramów,,%s инопланетных грамм
+REF_UNIT_KILOGRAM,%s -130 -197 -68,t,%s metric kilogram,%s kilogram,%s Kilogramme,%s килограмм
+,,,%s metric kilograms,%s kilogramy,%s Kilogrammes,%s килограмма
+,,,,%s kilogramów,,%s килограмм
+REF_UNIT_POUND,%s -130 -104 -151 -74 -68,t,%s pound-mass,%s funt,%s Livre,%s фунт
+,,,%s pound-masses,%s funty,%s Livres,%s фунта
+,,,,%s funtów,,%s фунтов
+REF_UNIT_STONE,%s 16 -130 -104 -151 -74 -68,t,%s stone,%s kamień,%s Stone,%s стоун
+,,,%s stones,%s kamienie,%s Stone,%s стоуна
+,,,,%s kamieni,,%s стоунов
+REF_UNIT_SLUG,%s -104 -151 -30 -139 -189 -68,t,%s slug,%s slug,%s Slug,%s слизень
+,,,%s slugs,%s slug,%s Slugs,%s слизня
+,,,,%s slug,,%s слизней
+REF_UNIT_TON,%s 2240 -130 -104 -151 -74 -68,t,%s long ton,%s tona angielska,%s Long ton,%s английская тонна
+,,,%s long tons,%s tony angielskie,%s Long tons,%s английские тонны
+,,,,%s ton angielskich,,%s английских тонн
+REF_UNIT_SUPERMASS,%s -76,t,%s octoid planet,%s masa Ośmioplanety,%s Planète Octoïde,%s масса планеты пришельцев
+,,,%s octoid planets,%s masy Ośmioplanety,%s Planètes Octoïdes,%s массы планеты пришельцев
+,,,,%s mas Ośmioplanety,,%s масс планеты пришельцев
+REF_UNIT_EARTH,-139 -74,t,%s terran mass,%s masa Ziemi,%s Masse terrestre,%s масса Земли
+,,,%s terran masses,%s masy Ziemi,%s Masses terrestres,%s массы Земли
+,,,,%s mas Ziemi,,%s масс Земли
+REF_UNIT_OCTSUN,%s -141 -74,t,%s octoid star,%s masa Ośmiogwiazdy,%s Étoile Octoïde,%s масса звезды пришельцев
+,,,%s octoid stars,%s masy Ośmiogwiazdy,%s Étoiles Octoïdes,%s массы звезды пришельцев
+,,,,%s mas Ośmiogwiazdy,,%s масс звезды пришельцев
+REF_UNIT_SOL,%s -130 -90 -74,t,%s solar mass,%s masa Słońca,%s Masse solaire,%s масса Солнца
+,,,%s solar masses,%s masy Słońca,%s Masses solaires,%s массы Солнца
+,,,,%s mas Słońca,,%s масс Солнца
 REFERENCE_BASES,1 0 -4 -12,,Numerical Bases,Systemy liczbowe,Bases numériques,Системы счисления
 SETTINGS_DO_PARSEBAR,-26 -14 -86 -42 -163 -145 -85 -43 -38 -121 -15 -4,,Show pre-parse bar?,Pokaż wstążkę wprowadzania,Barre de pré-analyse,Показывать предпросмотр ввода?
 REF_PD_SPLIT,-159 -29,,Split,blok f oddzielony,Divisé,Классическая

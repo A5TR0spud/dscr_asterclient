@@ -524,14 +524,14 @@ allow_greater = true
 allow_lesser = true
 custom_arrow_step = 1.0
 custom_arrow_round = true
-suffix = "octometer"
+format = "%s octometer"
 script = ExtResource("5_vb677")
 metadata/_custom_type_script = "uid://daa7cp85f4qgs"
 
 [node name="LocaleNode" type="Node" parent="Corpus/VBoxContainer/UnitsDrop/UnitConversion/Length/Akermeter" unique_id=85093383]
 script = ExtResource("2_jk0c3")
 translations = Dictionary[StringName, String]({
-&"suffix": "REF_UNIT_AKERMETER"
+&"format": "REF_UNIT_AKERMETER"
 })
 isPluralizable = true
 metadata/_custom_type_script = "uid://7gga31jeosxl"
@@ -546,14 +546,14 @@ allow_greater = true
 allow_lesser = true
 custom_arrow_step = 1.0
 custom_arrow_round = true
-suffix = "light asec"
+format = "%s light asec"
 script = ExtResource("5_vb677")
 metadata/_custom_type_script = "uid://daa7cp85f4qgs"
 
 [node name="LocaleNode" type="Node" parent="Corpus/VBoxContainer/UnitsDrop/UnitConversion/Length/Lightakersecond" unique_id=619987922]
 script = ExtResource("2_jk0c3")
 translations = Dictionary[StringName, String]({
-&"suffix": "REF_UNIT_LIGHT_ASEC"
+&"format": "REF_UNIT_LIGHT_ASEC"
 })
 isPluralizable = true
 metadata/_custom_type_script = "uid://7gga31jeosxl"
@@ -568,14 +568,14 @@ allow_greater = true
 allow_lesser = true
 custom_arrow_step = 1.0
 custom_arrow_round = true
-suffix = "lightsec"
+format = "%s lightsec"
 script = ExtResource("5_vb677")
 metadata/_custom_type_script = "uid://daa7cp85f4qgs"
 
 [node name="LocaleNode" type="Node" parent="Corpus/VBoxContainer/UnitsDrop/UnitConversion/Length/Lightsecond" unique_id=933461512]
 script = ExtResource("2_jk0c3")
 translations = Dictionary[StringName, String]({
-&"suffix": "REF_UNIT_LIGHTSEC"
+&"format": "REF_UNIT_LIGHTSEC"
 })
 isPluralizable = true
 metadata/_custom_type_script = "uid://7gga31jeosxl"
@@ -590,14 +590,14 @@ allow_greater = true
 allow_lesser = true
 custom_arrow_step = 1.0
 custom_arrow_round = true
-suffix = "ly"
+format = "%s ly"
 script = ExtResource("5_vb677")
 metadata/_custom_type_script = "uid://daa7cp85f4qgs"
 
 [node name="LocaleNode" type="Node" parent="Corpus/VBoxContainer/UnitsDrop/UnitConversion/Length/Lightyear" unique_id=1204375615]
 script = ExtResource("2_jk0c3")
 translations = Dictionary[StringName, String]({
-&"suffix": "REF_UNIT_LIGHTYEAR"
+&"format": "REF_UNIT_LIGHTYEAR"
 })
 isPluralizable = true
 metadata/_custom_type_script = "uid://7gga31jeosxl"
@@ -612,14 +612,14 @@ allow_greater = true
 allow_lesser = true
 custom_arrow_step = 1.0
 custom_arrow_round = true
-suffix = "metric meter"
+format = "%s metric meter"
 script = ExtResource("5_vb677")
 metadata/_custom_type_script = "uid://daa7cp85f4qgs"
 
 [node name="LocaleNode" type="Node" parent="Corpus/VBoxContainer/UnitsDrop/UnitConversion/Length/Metrimeter" unique_id=319568712]
 script = ExtResource("2_jk0c3")
 translations = Dictionary[StringName, String]({
-&"suffix": "REF_UNIT_METER"
+&"format": "REF_UNIT_METER"
 })
 isPluralizable = true
 metadata/_custom_type_script = "uid://7gga31jeosxl"
@@ -634,14 +634,14 @@ allow_greater = true
 allow_lesser = true
 custom_arrow_step = 1.0
 custom_arrow_round = true
-suffix = "ft"
+format = "%s ft"
 script = ExtResource("5_vb677")
 metadata/_custom_type_script = "uid://daa7cp85f4qgs"
 
 [node name="LocaleNode" type="Node" parent="Corpus/VBoxContainer/UnitsDrop/UnitConversion/Length/Feet" unique_id=1597588837]
 script = ExtResource("2_jk0c3")
 translations = Dictionary[StringName, String]({
-&"suffix": "REF_UNIT_FOOT"
+&"format": "REF_UNIT_FOOT"
 })
 isPluralizable = true
 metadata/_custom_type_script = "uid://7gga31jeosxl"
@@ -656,14 +656,14 @@ allow_greater = true
 allow_lesser = true
 custom_arrow_step = 1.0
 custom_arrow_round = true
-suffix = "centimeter"
+format = "%s centimeter"
 script = ExtResource("5_vb677")
 metadata/_custom_type_script = "uid://daa7cp85f4qgs"
 
 [node name="LocaleNode" type="Node" parent="Corpus/VBoxContainer/UnitsDrop/UnitConversion/Length/Metricentimeter" unique_id=1692732996]
 script = ExtResource("2_jk0c3")
 translations = Dictionary[StringName, String]({
-&"suffix": "REF_UNIT_CENTIMETER"
+&"format": "REF_UNIT_CENTIMETER"
 })
 isPluralizable = true
 metadata/_custom_type_script = "uid://7gga31jeosxl"
@@ -678,14 +678,14 @@ allow_greater = true
 allow_lesser = true
 custom_arrow_step = 1.0
 custom_arrow_round = true
-suffix = "inch"
+format = "%s inch"
 script = ExtResource("5_vb677")
 metadata/_custom_type_script = "uid://daa7cp85f4qgs"
 
 [node name="LocaleNode" type="Node" parent="Corpus/VBoxContainer/UnitsDrop/UnitConversion/Length/Inches" unique_id=557941731]
 script = ExtResource("2_jk0c3")
 translations = Dictionary[StringName, String]({
-&"suffix": "REF_UNIT_INCH"
+&"format": "REF_UNIT_INCH"
 })
 isPluralizable = true
 metadata/_custom_type_script = "uid://7gga31jeosxl"
@@ -700,14 +700,14 @@ allow_greater = true
 allow_lesser = true
 custom_arrow_step = 1.0
 custom_arrow_round = true
-suffix = "au"
+format = "%s au"
 script = ExtResource("5_vb677")
 metadata/_custom_type_script = "uid://daa7cp85f4qgs"
 
 [node name="LocaleNode" type="Node" parent="Corpus/VBoxContainer/UnitsDrop/UnitConversion/Length/AU" unique_id=2117206059]
 script = ExtResource("2_jk0c3")
 translations = Dictionary[StringName, String]({
-&"suffix": "REF_UNIT_AU"
+&"format": "REF_UNIT_AU"
 })
 isPluralizable = true
 metadata/_custom_type_script = "uid://7gga31jeosxl"
@@ -722,14 +722,14 @@ allow_greater = true
 allow_lesser = true
 custom_arrow_step = 1.0
 custom_arrow_round = true
-suffix = "mi"
+format = "%s mi"
 script = ExtResource("5_vb677")
 metadata/_custom_type_script = "uid://daa7cp85f4qgs"
 
 [node name="LocaleNode" type="Node" parent="Corpus/VBoxContainer/UnitsDrop/UnitConversion/Length/Miles" unique_id=1682954491]
 script = ExtResource("2_jk0c3")
 translations = Dictionary[StringName, String]({
-&"suffix": "REF_UNIT_MILE"
+&"format": "REF_UNIT_MILE"
 })
 isPluralizable = true
 metadata/_custom_type_script = "uid://7gga31jeosxl"
@@ -769,7 +769,7 @@ metadata/_custom_type_script = "uid://daa7cp85f4qgs"
 [node name="LocaleNode" type="Node" parent="Corpus/VBoxContainer/UnitsDrop/UnitConversion/Time/HeSec" unique_id=502600484]
 script = ExtResource("2_jk0c3")
 translations = Dictionary[StringName, String]({
-&"suffix": "REF_UNIT_HESEC"
+&"format": "REF_UNIT_HESEC"
 })
 isPluralizable = true
 metadata/_custom_type_script = "uid://7gga31jeosxl"
@@ -790,7 +790,7 @@ metadata/_custom_type_script = "uid://daa7cp85f4qgs"
 [node name="LocaleNode" type="Node" parent="Corpus/VBoxContainer/UnitsDrop/UnitConversion/Time/CeSec" unique_id=309216847]
 script = ExtResource("2_jk0c3")
 translations = Dictionary[StringName, String]({
-&"suffix": "REF_UNIT_SECOND"
+&"format": "REF_UNIT_SECOND"
 })
 isPluralizable = true
 metadata/_custom_type_script = "uid://7gga31jeosxl"
@@ -811,7 +811,7 @@ metadata/_custom_type_script = "uid://daa7cp85f4qgs"
 [node name="LocaleNode" type="Node" parent="Corpus/VBoxContainer/UnitsDrop/UnitConversion/Time/DecMinute" unique_id=1220727968]
 script = ExtResource("2_jk0c3")
 translations = Dictionary[StringName, String]({
-&"suffix": "REF_UNIT_MINUTE"
+&"format": "REF_UNIT_MINUTE"
 })
 isPluralizable = true
 metadata/_custom_type_script = "uid://7gga31jeosxl"
@@ -832,7 +832,7 @@ metadata/_custom_type_script = "uid://daa7cp85f4qgs"
 [node name="LocaleNode" type="Node" parent="Corpus/VBoxContainer/UnitsDrop/UnitConversion/Time/DecHour" unique_id=329118414]
 script = ExtResource("2_jk0c3")
 translations = Dictionary[StringName, String]({
-&"suffix": "REF_UNIT_HOUR"
+&"format": "REF_UNIT_HOUR"
 })
 isPluralizable = true
 metadata/_custom_type_script = "uid://7gga31jeosxl"
@@ -853,7 +853,7 @@ metadata/_custom_type_script = "uid://daa7cp85f4qgs"
 [node name="LocaleNode" type="Node" parent="Corpus/VBoxContainer/UnitsDrop/UnitConversion/Time/OctMonth" unique_id=1347360163]
 script = ExtResource("2_jk0c3")
 translations = Dictionary[StringName, String]({
-&"suffix": "REF_UNIT_OCTMONTH"
+&"format": "REF_UNIT_OCTMONTH"
 })
 isPluralizable = true
 metadata/_custom_type_script = "uid://7gga31jeosxl"
@@ -874,7 +874,7 @@ metadata/_custom_type_script = "uid://daa7cp85f4qgs"
 [node name="LocaleNode" type="Node" parent="Corpus/VBoxContainer/UnitsDrop/UnitConversion/Time/DecDay" unique_id=1396291362]
 script = ExtResource("2_jk0c3")
 translations = Dictionary[StringName, String]({
-&"suffix": "REF_UNIT_DAY"
+&"format": "REF_UNIT_DAY"
 })
 isPluralizable = true
 metadata/_custom_type_script = "uid://7gga31jeosxl"
@@ -895,7 +895,7 @@ metadata/_custom_type_script = "uid://daa7cp85f4qgs"
 [node name="LocaleNode" type="Node" parent="Corpus/VBoxContainer/UnitsDrop/UnitConversion/Time/OctYear" unique_id=550240910]
 script = ExtResource("2_jk0c3")
 translations = Dictionary[StringName, String]({
-&"suffix": "REF_UNIT_OCTYEAR"
+&"format": "REF_UNIT_OCTYEAR"
 })
 isPluralizable = true
 metadata/_custom_type_script = "uid://7gga31jeosxl"
@@ -916,7 +916,7 @@ metadata/_custom_type_script = "uid://daa7cp85f4qgs"
 [node name="LocaleNode" type="Node" parent="Corpus/VBoxContainer/UnitsDrop/UnitConversion/Time/DecYear" unique_id=536858284]
 script = ExtResource("2_jk0c3")
 translations = Dictionary[StringName, String]({
-&"suffix": "REF_UNIT_YEAR"
+&"format": "REF_UNIT_YEAR"
 })
 isPluralizable = true
 metadata/_custom_type_script = "uid://7gga31jeosxl"
@@ -956,7 +956,7 @@ metadata/_custom_type_script = "uid://daa7cp85f4qgs"
 [node name="LocaleNode" type="Node" parent="Corpus/VBoxContainer/UnitsDrop/UnitConversion/Mass/Akergram" unique_id=1857852732]
 script = ExtResource("2_jk0c3")
 translations = Dictionary[StringName, String]({
-&"suffix": "REF_UNIT_AKERGRAM"
+&"format": "REF_UNIT_AKERGRAM"
 })
 isPluralizable = true
 metadata/_custom_type_script = "uid://7gga31jeosxl"
@@ -977,7 +977,7 @@ metadata/_custom_type_script = "uid://daa7cp85f4qgs"
 [node name="LocaleNode" type="Node" parent="Corpus/VBoxContainer/UnitsDrop/UnitConversion/Mass/Kilogram" unique_id=202126004]
 script = ExtResource("2_jk0c3")
 translations = Dictionary[StringName, String]({
-&"suffix": "REF_UNIT_KILOGRAM"
+&"format": "REF_UNIT_KILOGRAM"
 })
 isPluralizable = true
 metadata/_custom_type_script = "uid://7gga31jeosxl"
@@ -998,7 +998,7 @@ metadata/_custom_type_script = "uid://daa7cp85f4qgs"
 [node name="LocaleNode" type="Node" parent="Corpus/VBoxContainer/UnitsDrop/UnitConversion/Mass/Pound" unique_id=719069516]
 script = ExtResource("2_jk0c3")
 translations = Dictionary[StringName, String]({
-&"suffix": "REF_UNIT_POUND"
+&"format": "REF_UNIT_POUND"
 })
 isPluralizable = true
 metadata/_custom_type_script = "uid://7gga31jeosxl"
@@ -1019,7 +1019,7 @@ metadata/_custom_type_script = "uid://daa7cp85f4qgs"
 [node name="LocaleNode" type="Node" parent="Corpus/VBoxContainer/UnitsDrop/UnitConversion/Mass/Stones" unique_id=1448884241]
 script = ExtResource("2_jk0c3")
 translations = Dictionary[StringName, String]({
-&"suffix": "REF_UNIT_STONE"
+&"format": "REF_UNIT_STONE"
 })
 isPluralizable = true
 metadata/_custom_type_script = "uid://7gga31jeosxl"
@@ -1040,7 +1040,7 @@ metadata/_custom_type_script = "uid://daa7cp85f4qgs"
 [node name="LocaleNode" type="Node" parent="Corpus/VBoxContainer/UnitsDrop/UnitConversion/Mass/Slugs" unique_id=1629403847]
 script = ExtResource("2_jk0c3")
 translations = Dictionary[StringName, String]({
-&"suffix": "REF_UNIT_SLUG"
+&"format": "REF_UNIT_SLUG"
 })
 isPluralizable = true
 metadata/_custom_type_script = "uid://7gga31jeosxl"
@@ -1061,7 +1061,7 @@ metadata/_custom_type_script = "uid://daa7cp85f4qgs"
 [node name="LocaleNode" type="Node" parent="Corpus/VBoxContainer/UnitsDrop/UnitConversion/Mass/ImpTon" unique_id=1404648906]
 script = ExtResource("2_jk0c3")
 translations = Dictionary[StringName, String]({
-&"suffix": "REF_UNIT_TON"
+&"format": "REF_UNIT_TON"
 })
 isPluralizable = true
 metadata/_custom_type_script = "uid://7gga31jeosxl"
@@ -1082,7 +1082,7 @@ metadata/_custom_type_script = "uid://daa7cp85f4qgs"
 [node name="LocaleNode" type="Node" parent="Corpus/VBoxContainer/UnitsDrop/UnitConversion/Mass/Supermass" unique_id=764231416]
 script = ExtResource("2_jk0c3")
 translations = Dictionary[StringName, String]({
-&"suffix": "REF_UNIT_SUPERMASS"
+&"format": "REF_UNIT_SUPERMASS"
 })
 isPluralizable = true
 metadata/_custom_type_script = "uid://7gga31jeosxl"
@@ -1103,7 +1103,7 @@ metadata/_custom_type_script = "uid://daa7cp85f4qgs"
 [node name="LocaleNode" type="Node" parent="Corpus/VBoxContainer/UnitsDrop/UnitConversion/Mass/Earth" unique_id=974868012]
 script = ExtResource("2_jk0c3")
 translations = Dictionary[StringName, String]({
-&"suffix": "REF_UNIT_EARTH"
+&"format": "REF_UNIT_EARTH"
 })
 isPluralizable = true
 metadata/_custom_type_script = "uid://7gga31jeosxl"
@@ -1124,7 +1124,7 @@ metadata/_custom_type_script = "uid://daa7cp85f4qgs"
 [node name="LocaleNode" type="Node" parent="Corpus/VBoxContainer/UnitsDrop/UnitConversion/Mass/Octsun" unique_id=97202780]
 script = ExtResource("2_jk0c3")
 translations = Dictionary[StringName, String]({
-&"suffix": "REF_UNIT_OCTSUN"
+&"format": "REF_UNIT_OCTSUN"
 })
 isPluralizable = true
 metadata/_custom_type_script = "uid://7gga31jeosxl"
@@ -1145,7 +1145,7 @@ metadata/_custom_type_script = "uid://daa7cp85f4qgs"
 [node name="LocaleNode" type="Node" parent="Corpus/VBoxContainer/UnitsDrop/UnitConversion/Mass/Sol" unique_id=1874873009]
 script = ExtResource("2_jk0c3")
 translations = Dictionary[StringName, String]({
-&"suffix": "REF_UNIT_SOL"
+&"format": "REF_UNIT_SOL"
 })
 isPluralizable = true
 metadata/_custom_type_script = "uid://7gga31jeosxl"
