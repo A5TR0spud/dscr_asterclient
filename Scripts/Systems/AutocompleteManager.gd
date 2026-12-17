@@ -16,9 +16,6 @@ static func get_autocomplete_options(to_check: String, against: PackedStringArra
 
 	var options: Array[FuzzySearchMatch] = _autocomplete_finder.search_all(to_check, against)
 
-	options.sort_custom(func(a: FuzzySearchMatch,b: FuzzySearchMatch):
-		return a.target.length() < b.target.length()
-	)
 	if options.is_empty() and to_check in against:
 		return [to_check]
 	return options.map(func(a: FuzzySearchMatch): return a.target)
