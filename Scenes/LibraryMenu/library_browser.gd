@@ -254,6 +254,8 @@ func _input(event):
 func _start_movement(starting: bool):
 	if not is_instance_valid(_popup_selected):
 		starting = false
+	if not starting and not _item_is_selected_for_movement:
+		return
 	if starting:
 		scroll.scroll_vertical = 0
 	_item_is_selected_for_movement = starting
