@@ -21,9 +21,6 @@ enum FitMode {
 		aspect_ratio = maxf(value, 1e-19)
 		_refresh()
 
-func _enter_tree():
-	_refresh()
-
 func _refresh() -> void:
 	update_minimum_size()
 	update_maximum_size()
@@ -37,7 +34,12 @@ func _refresh() -> void:
 		fit_child_in_rect(get_child(0), r)
 
 func _notification(what):
-	if what == NOTIFICATION_RESIZED or what == NOTIFICATION_SORT_CHILDREN:
+	if (
+		what == NOTIFICATION_RESIZED or
+		what == NOTIFICATION_SORT_CHILDREN or
+		what == NOTIFICATION_PARENTED or
+		what == NOTIFICATION_ENTER_TREE
+	):
 		_refresh()
 	if what == NOTIFICATION_CHILD_ORDER_CHANGED:
 		update_configuration_warnings()
