@@ -1,3 +1,4 @@
+@icon("uid://jg6nygtukgt2")
 extends ScrollContainer
 class_name AutoScrollContainer
 

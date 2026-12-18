@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b1t0ne2nxs6pi"]
 
 [ext_resource type="Script" uid="uid://baymf4kshn718" path="res://Scenes/ReferenceTab/element_cell.gd" id="1_ilioc"]
-[ext_resource type="Script" uid="uid://dyrk2tduw4pqv" path="res://Scripts/NodeTypes/PingPongScroll.gd" id="2_tgtpm"]
+[ext_resource type="Script" uid="uid://dyrk2tduw4pqv" path="res://Scripts/NodeTypes/PingPongScrollContainer.gd" id="2_tgtpm"]
 
 [node name="ElementCell" type="PanelContainer" unique_id=1338587854]
 offset_right = 107.0

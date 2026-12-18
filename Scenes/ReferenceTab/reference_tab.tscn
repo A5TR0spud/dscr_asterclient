@@ -3,15 +3,14 @@
 [ext_resource type="PackedScene" uid="uid://cto24hb8qmf3w" path="res://Scenes/ReferenceTab/color_reference.tscn" id="1_16g7y"]
 [ext_resource type="Script" uid="uid://cpdqgtv6o5dp" path="res://Scenes/ReferenceTab/reference_tab.gd" id="1_k3cvq"]
 [ext_resource type="Script" uid="uid://7gga31jeosxl" path="res://Localization/LocaleNode.gd" id="2_jk0c3"]
+[ext_resource type="Script" uid="uid://b1j2naij1rhor" path="res://Scripts/NodeTypes/FitContainer.gd" id="4_ci5x2"]
 [ext_resource type="PackedScene" uid="uid://ebnh5oxmelbl" path="res://Scenes/ReferenceTab/periodic_table.tscn" id="4_cydeu"]
-[ext_resource type="Script" uid="uid://v8wj07p1qiel" path="res://Scripts/NodeTypes/Fit_By_Parent.gd" id="4_nqcgi"]
 [ext_resource type="Script" uid="uid://cwy0rhlrtctmt" path="res://Scenes/ReferenceTab/unit_conversion.gd" id="4_vb677"]
 [ext_resource type="Script" uid="uid://daa7cp85f4qgs" path="res://Scripts/NodeTypes/NumberEdit.gd" id="5_vb677"]
 [ext_resource type="Script" uid="uid://dqvp5kv0ktkp4" path="res://Scenes/ReferenceTab/base_conversion.gd" id="6_f6m34"]
 [ext_resource type="Script" uid="uid://gtpqlwktlalr" path="res://Scripts/NodeTypes/FilteredLineEdit.gd" id="6_n1kvl"]
 
 [node name="ReferenceTab" type="PanelContainer" unique_id=834008978]
-anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
@@ -76,6 +75,7 @@ metadata/_custom_type_script = "uid://7gga31jeosxl"
 
 [node name="GridContainer" type="GridContainer" parent="Corpus/VBoxContainer/M0Refs/VBoxContainer" unique_id=84187917]
 layout_mode = 2
+size_flags_horizontal = 0
 theme_override_constants/h_separation = 32
 columns = 4
 
@@ -129,16 +129,15 @@ text = "2"
 layout_mode = 2
 text = "32"
 
-[node name="ProtonsBar" type="ColorRect" parent="Corpus/VBoxContainer/M0Refs/VBoxContainer/GridContainer" unique_id=1880657776]
-custom_minimum_size = Vector2(32, 0)
+[node name="ProtonsBar" type="Container" parent="Corpus/VBoxContainer/M0Refs/VBoxContainer/GridContainer" unique_id=2057917128]
 layout_mode = 2
-size_flags_horizontal = 0
-color = Color(0.6431373, 0.11372549, 1, 1)
+script = ExtResource("4_ci5x2")
+mode = 1
+metadata/_custom_type_script = "uid://b1j2naij1rhor"
 
-[node name="FitByParent" type="Node" parent="Corpus/VBoxContainer/M0Refs/VBoxContainer/GridContainer/ProtonsBar" unique_id=1480318482]
-script = ExtResource("4_nqcgi")
-ratio = 2.0
-metadata/_custom_type_script = "uid://v8wj07p1qiel"
+[node name="ProtonsBar" type="ColorRect" parent="Corpus/VBoxContainer/M0Refs/VBoxContainer/GridContainer/ProtonsBar" unique_id=1880657776]
+layout_mode = 2
+color = Color(0.6431373, 0.11372549, 1, 1)
 
 [node name="NeutronsName" type="Label" parent="Corpus/VBoxContainer/M0Refs/VBoxContainer/GridContainer" unique_id=1686923993]
 layout_mode = 2
@@ -159,16 +158,16 @@ text = "2"
 layout_mode = 2
 text = "61"
 
-[node name="NeutronsBar" type="ColorRect" parent="Corpus/VBoxContainer/M0Refs/VBoxContainer/GridContainer" unique_id=660522148]
-custom_minimum_size = Vector2(32, 0)
+[node name="NeutronsBar" type="Container" parent="Corpus/VBoxContainer/M0Refs/VBoxContainer/GridContainer" unique_id=1493180294]
 layout_mode = 2
-size_flags_horizontal = 0
-color = Color(0.7411765, 0.7411765, 0.7411765, 1)
+script = ExtResource("4_ci5x2")
+mode = 1
+aspect_ratio = 2.0
+metadata/_custom_type_script = "uid://b1j2naij1rhor"
 
-[node name="FitByParent" type="Node" parent="Corpus/VBoxContainer/M0Refs/VBoxContainer/GridContainer/NeutronsBar" unique_id=679402638]
-script = ExtResource("4_nqcgi")
-ratio = 2.0
-metadata/_custom_type_script = "uid://v8wj07p1qiel"
+[node name="NeutronsBar" type="ColorRect" parent="Corpus/VBoxContainer/M0Refs/VBoxContainer/GridContainer/NeutronsBar" unique_id=660522148]
+layout_mode = 2
+color = Color(0.7411765, 0.7411765, 0.7411765, 1)
 
 [node name="ElectronsName" type="Label" parent="Corpus/VBoxContainer/M0Refs/VBoxContainer/GridContainer" unique_id=1452249597]
 layout_mode = 2
@@ -189,15 +188,15 @@ text = "1"
 layout_mode = 2
 text = "6"
 
-[node name="ElectronsBar" type="ColorRect" parent="Corpus/VBoxContainer/M0Refs/VBoxContainer/GridContainer" unique_id=1099833665]
-custom_minimum_size = Vector2(16, 0)
+[node name="ElectronsBar" type="Container" parent="Corpus/VBoxContainer/M0Refs/VBoxContainer/GridContainer" unique_id=241824710]
 layout_mode = 2
-size_flags_horizontal = 0
-color = Color(0.7764706, 0.8980392, 0, 1)
+script = ExtResource("4_ci5x2")
+mode = 1
+metadata/_custom_type_script = "uid://b1j2naij1rhor"
 
-[node name="FitByParent" type="Node" parent="Corpus/VBoxContainer/M0Refs/VBoxContainer/GridContainer/ElectronsBar" unique_id=962032093]
-script = ExtResource("4_nqcgi")
-metadata/_custom_type_script = "uid://v8wj07p1qiel"
+[node name="ElectronsBar" type="ColorRect" parent="Corpus/VBoxContainer/M0Refs/VBoxContainer/GridContainer/ElectronsBar" unique_id=1099833665]
+layout_mode = 2
+color = Color(0.7764706, 0.8980392, 0, 1)
 
 [node name="HName" type="Label" parent="Corpus/VBoxContainer/M0Refs/VBoxContainer/GridContainer" unique_id=1775392911]
 layout_mode = 2
@@ -218,16 +217,16 @@ text = "2"
 layout_mode = 2
 text = "61"
 
-[node name="HBar" type="ColorRect" parent="Corpus/VBoxContainer/M0Refs/VBoxContainer/GridContainer" unique_id=1940574263]
-custom_minimum_size = Vector2(32, 0)
+[node name="HBar" type="Container" parent="Corpus/VBoxContainer/M0Refs/VBoxContainer/GridContainer" unique_id=761069065]
 layout_mode = 2
-size_flags_horizontal = 0
-color = Color(0.7411765, 0.7411765, 0.7411765, 1)
+script = ExtResource("4_ci5x2")
+mode = 1
+aspect_ratio = 2.0
+metadata/_custom_type_script = "uid://b1j2naij1rhor"
 
-[node name="FitByParent" type="Node" parent="Corpus/VBoxContainer/M0Refs/VBoxContainer/GridContainer/HBar" unique_id=1508994593]
-script = ExtResource("4_nqcgi")
-ratio = 2.0
-metadata/_custom_type_script = "uid://v8wj07p1qiel"
+[node name="HBar" type="ColorRect" parent="Corpus/VBoxContainer/M0Refs/VBoxContainer/GridContainer/HBar" unique_id=1940574263]
+layout_mode = 2
+color = Color(0.7411765, 0.7411765, 0.7411765, 1)
 
 [node name="CName" type="Label" parent="Corpus/VBoxContainer/M0Refs/VBoxContainer/GridContainer" unique_id=304333476]
 layout_mode = 2
@@ -248,16 +247,16 @@ text = "4"
 layout_mode = 2
 text = "7"
 
-[node name="CBar" type="ColorRect" parent="Corpus/VBoxContainer/M0Refs/VBoxContainer/GridContainer" unique_id=1929579353]
-custom_minimum_size = Vector2(64, 0)
+[node name="CBar" type="Container" parent="Corpus/VBoxContainer/M0Refs/VBoxContainer/GridContainer" unique_id=1779671044]
 layout_mode = 2
-size_flags_horizontal = 0
-color = Color(0.7372549, 0.99215686, 0, 1)
+script = ExtResource("4_ci5x2")
+mode = 1
+aspect_ratio = 4.0
+metadata/_custom_type_script = "uid://b1j2naij1rhor"
 
-[node name="FitByParent" type="Node" parent="Corpus/VBoxContainer/M0Refs/VBoxContainer/GridContainer/CBar" unique_id=1442706603]
-script = ExtResource("4_nqcgi")
-ratio = 4.0
-metadata/_custom_type_script = "uid://v8wj07p1qiel"
+[node name="CBar" type="ColorRect" parent="Corpus/VBoxContainer/M0Refs/VBoxContainer/GridContainer/CBar" unique_id=1929579353]
+layout_mode = 2
+color = Color(0.7372549, 0.99215686, 0, 1)
 
 [node name="xName" type="Label" parent="Corpus/VBoxContainer/M0Refs/VBoxContainer/GridContainer" unique_id=602955896]
 layout_mode = 2
@@ -278,16 +277,16 @@ text = "3"
 layout_mode = 2
 text = "1"
 
-[node name="xBar" type="ColorRect" parent="Corpus/VBoxContainer/M0Refs/VBoxContainer/GridContainer" unique_id=1945017056]
-custom_minimum_size = Vector2(48, 0)
+[node name="xBar" type="Container" parent="Corpus/VBoxContainer/M0Refs/VBoxContainer/GridContainer" unique_id=6582410]
 layout_mode = 2
-size_flags_horizontal = 0
-color = Color(0.9607843, 0.4392157, 0, 1)
+script = ExtResource("4_ci5x2")
+mode = 1
+aspect_ratio = 3.0
+metadata/_custom_type_script = "uid://b1j2naij1rhor"
 
-[node name="FitByParent" type="Node" parent="Corpus/VBoxContainer/M0Refs/VBoxContainer/GridContainer/xBar" unique_id=164725849]
-script = ExtResource("4_nqcgi")
-ratio = 3.0
-metadata/_custom_type_script = "uid://v8wj07p1qiel"
+[node name="xBar" type="ColorRect" parent="Corpus/VBoxContainer/M0Refs/VBoxContainer/GridContainer/xBar" unique_id=1945017056]
+layout_mode = 2
+color = Color(0.9607843, 0.4392157, 0, 1)
 
 [node name="BaseConversion" type="FoldableContainer" parent="Corpus/VBoxContainer" unique_id=1965888826]
 layout_mode = 2

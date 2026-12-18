@@ -1,4 +1,6 @@
+@icon("uid://lluc6755keao")
 extends LineEdit
+## Extension of [LineEdit] that filters written text according to an allow/deny list, a replacement list, and whether to forcefully capitalize or not.
 class_name FilteredLineEdit
 
 @export var deny_list: String = "@$|0123456789"

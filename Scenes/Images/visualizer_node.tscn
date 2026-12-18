@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://clw6gb5wupvng" path="res://Scenes/Images/visualizer_node.gd" id="1_psu8h"]
 [ext_resource type="Script" uid="uid://7gga31jeosxl" path="res://Localization/LocaleNode.gd" id="2_psu8h"]
 [ext_resource type="PackedScene" uid="uid://000b36jo5qbu" path="res://Scenes/Images/backdrop.tscn" id="3_indmu"]
+[ext_resource type="Script" uid="uid://b1j2naij1rhor" path="res://Scripts/NodeTypes/FitContainer.gd" id="3_uu5u4"]
 [ext_resource type="MultiMesh" uid="uid://x57ntwryxlhs" path="res://Scenes/Images/sphere_multi_mesh.tres" id="4_indmu"]
 [ext_resource type="PackedScene" uid="uid://iqh1s0683kvy" path="res://Scenes/Common/icon_button.tscn" id="5_1c76j"]
 [ext_resource type="MultiMesh" uid="uid://b25iqmc8gnt6q" path="res://Scenes/Images/cube_multi_mesh.tres" id="5_1eel7"]
@@ -12,9 +13,6 @@
 [ext_resource type="Texture2D" uid="uid://cni15an0u8f3x" path="res://Assets/Icons/copy.svg" id="10_3bk5g"]
 [ext_resource type="Texture2D" uid="uid://d0byx3qrpb50f" path="res://Assets/Icons/perspective.svg" id="11_ltomq"]
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_kq2tu"]
-viewport_path = NodePath("Intermediate/Corpus/RenderAndYaw/VisualizerRect/SubViewport")
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3bk5g"]
 render_priority = 0
 shader = ExtResource("6_1eel7")
@@ -22,142 +20,165 @@ shader = ExtResource("6_1eel7")
 [sub_resource type="ImmediateMesh" id="ImmediateMesh_g4v7s"]
 resource_local_to_scene = true
 
-[node name="VisualizerNode" type="PanelContainer" unique_id=1907311917]
+[node name="VisualizerNode" type="PanelContainer" unique_id=1907311917 node_paths=PackedStringArray("cam_pivot", "cam", "zoom_slider", "yaw_slider", "pitch_slider", "visualizer", "res_button", "center_button", "header", "index_display", "plot_spheres", "plot_cubes", "plot_lines")]
 custom_minimum_size = Vector2(300, 0)
 custom_maximum_size = Vector2(576, -1)
+offset_right = 300.0
+offset_bottom = 193.0
 script = ExtResource("1_psu8h")
+cam_pivot = NodePath("VBoxContainer/Intermediate/Corpus/RenderAndYaw/FitContainer/VisualizerRect/SubViewport/CameraOrigin")
+cam = NodePath("VBoxContainer/Intermediate/Corpus/RenderAndYaw/FitContainer/VisualizerRect/SubViewport/CameraOrigin/Cam")
+zoom_slider = NodePath("VBoxContainer/Intermediate/Corpus/ZoomSlider")
+yaw_slider = NodePath("VBoxContainer/Intermediate/Corpus/RenderAndYaw/YawSlider")
+pitch_slider = NodePath("VBoxContainer/Intermediate/Corpus/PitchSlider")
+visualizer = NodePath("VBoxContainer/Intermediate/Corpus/RenderAndYaw/FitContainer/VisualizerRect")
+res_button = NodePath("VBoxContainer/Intermediate/Corpus/VBoxContainer/ResolutionButton")
+center_button = NodePath("VBoxContainer/Intermediate/Corpus/VBoxContainer/CenterButton")
+header = NodePath("VBoxContainer/Intermediate/Header")
+index_display = NodePath("VBoxContainer/Intermediate/Header/Label")
+plot_spheres = NodePath("VBoxContainer/Intermediate/Corpus/RenderAndYaw/FitContainer/VisualizerRect/SubViewport/Spheres")
+plot_cubes = NodePath("VBoxContainer/Intermediate/Corpus/RenderAndYaw/FitContainer/VisualizerRect/SubViewport/Cubes")
+plot_lines = NodePath("VBoxContainer/Intermediate/Corpus/RenderAndYaw/FitContainer/VisualizerRect/SubViewport/Lines")
 
-[node name="Intermediate" type="VBoxContainer" parent="." unique_id=550316154]
+[node name="VBoxContainer" type="HBoxContainer" parent="." unique_id=884649694]
 layout_mode = 2
 
-[node name="Header" type="HBoxContainer" parent="Intermediate" unique_id=178107880]
+[node name="Intermediate" type="VBoxContainer" parent="VBoxContainer" unique_id=550316154]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Header" type="HBoxContainer" parent="VBoxContainer/Intermediate" unique_id=178107880]
 layout_mode = 2
 
-[node name="PrevButton" type="Button" parent="Intermediate/Header" unique_id=1309135874]
+[node name="PrevButton" type="Button" parent="VBoxContainer/Intermediate/Header" unique_id=1309135874]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "prior"
 
-[node name="LocaleNode" type="Node" parent="Intermediate/Header/PrevButton" unique_id=1583633967]
+[node name="LocaleNode" type="Node" parent="VBoxContainer/Intermediate/Header/PrevButton" unique_id=1583633967]
 script = ExtResource("2_psu8h")
 translations = Dictionary[StringName, String]({
 &"text": "IMAGE_PREVIOUS"
 })
 metadata/_custom_type_script = "uid://7gga31jeosxl"
 
-[node name="Label" type="Label" parent="Intermediate/Header" unique_id=1014532277]
+[node name="Label" type="Label" parent="VBoxContainer/Intermediate/Header" unique_id=1014532277]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "0 ;; 5"
 horizontal_alignment = 1
 
-[node name="NextButton" type="Button" parent="Intermediate/Header" unique_id=1642205301]
+[node name="NextButton" type="Button" parent="VBoxContainer/Intermediate/Header" unique_id=1642205301]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "next"
 
-[node name="LocaleNode" type="Node" parent="Intermediate/Header/NextButton" unique_id=485596975]
+[node name="LocaleNode" type="Node" parent="VBoxContainer/Intermediate/Header/NextButton" unique_id=485596975]
 script = ExtResource("2_psu8h")
 translations = Dictionary[StringName, String]({
 &"text": "IMAGE_NEXT"
 })
 metadata/_custom_type_script = "uid://7gga31jeosxl"
 
-[node name="Corpus" type="HBoxContainer" parent="Intermediate" unique_id=89764320]
+[node name="Corpus" type="HBoxContainer" parent="VBoxContainer/Intermediate" unique_id=89764320]
 layout_mode = 2
 
-[node name="ZoomSlider" type="VScrollBar" parent="Intermediate/Corpus" unique_id=235791851]
+[node name="ZoomSlider" type="VScrollBar" parent="VBoxContainer/Intermediate/Corpus" unique_id=235791851]
 layout_mode = 2
 min_value = -60.0
 page = 40.0
 
-[node name="LocaleNode" type="Node" parent="Intermediate/Corpus/ZoomSlider" unique_id=196089722]
+[node name="LocaleNode" type="Node" parent="VBoxContainer/Intermediate/Corpus/ZoomSlider" unique_id=196089722]
 script = ExtResource("2_psu8h")
 translations = Dictionary[StringName, String]({
 &"tooltip_text": "IMAGE_ZOOM"
 })
 metadata/_custom_type_script = "uid://7gga31jeosxl"
 
-[node name="RenderAndYaw" type="VBoxContainer" parent="Intermediate/Corpus" unique_id=2113766076]
+[node name="RenderAndYaw" type="VBoxContainer" parent="VBoxContainer/Intermediate/Corpus" unique_id=2113766076]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="VisualizerRect" type="TextureRect" parent="Intermediate/Corpus/RenderAndYaw" unique_id=1823197112]
-custom_minimum_size = Vector2(200, 0)
+[node name="FitContainer" type="Container" parent="VBoxContainer/Intermediate/Corpus/RenderAndYaw" unique_id=2046310727]
 layout_mode = 2
 size_flags_vertical = 3
-mouse_filter = 0
-mouse_force_pass_scroll_events = false
-mouse_default_cursor_shape = 13
-texture = SubResource("ViewportTexture_kq2tu")
-expand_mode = 5
-stretch_mode = 5
+script = ExtResource("3_uu5u4")
+aspect_ratio = 1.563
+metadata/_custom_type_script = "uid://b1j2naij1rhor"
 
-[node name="SubViewport" type="SubViewport" parent="Intermediate/Corpus/RenderAndYaw/VisualizerRect" unique_id=626713555]
+[node name="VisualizerRect" type="SubViewportContainer" parent="VBoxContainer/Intermediate/Corpus/RenderAndYaw/FitContainer" unique_id=699787497]
+layout_mode = 2
+size_flags_vertical = 3
+stretch = true
+mouse_target = true
+
+[node name="SubViewport" type="SubViewport" parent="VBoxContainer/Intermediate/Corpus/RenderAndYaw/FitContainer/VisualizerRect" unique_id=626713555]
 own_world_3d = true
+handle_input_locally = false
 scaling_3d_mode = 5
 anisotropic_filtering_level = 0
 oversampling = false
-size = Vector2i(200, 128)
+size = Vector2i(206, 131)
+render_target_update_mode = 4
 
-[node name="CameraOrigin" type="Node3D" parent="Intermediate/Corpus/RenderAndYaw/VisualizerRect/SubViewport" unique_id=1532143772]
+[node name="CameraOrigin" type="Node3D" parent="VBoxContainer/Intermediate/Corpus/RenderAndYaw/FitContainer/VisualizerRect/SubViewport" unique_id=1532143772]
 
-[node name="Cam" type="Camera3D" parent="Intermediate/Corpus/RenderAndYaw/VisualizerRect/SubViewport/CameraOrigin" unique_id=2127089122]
+[node name="Cam" type="Camera3D" parent="VBoxContainer/Intermediate/Corpus/RenderAndYaw/FitContainer/VisualizerRect/SubViewport/CameraOrigin" unique_id=2127089122]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 16)
 fov = 60.0
 size = 16.0
 far = 64.0
 
-[node name="Backdrop" parent="Intermediate/Corpus/RenderAndYaw/VisualizerRect/SubViewport" unique_id=1970434345 instance=ExtResource("3_indmu")]
+[node name="Backdrop" parent="VBoxContainer/Intermediate/Corpus/RenderAndYaw/FitContainer/VisualizerRect/SubViewport" unique_id=1970434345 instance=ExtResource("3_indmu")]
 
-[node name="Spheres" type="MultiMeshInstance3D" parent="Intermediate/Corpus/RenderAndYaw/VisualizerRect/SubViewport" unique_id=1090367063]
+[node name="Spheres" type="MultiMeshInstance3D" parent="VBoxContainer/Intermediate/Corpus/RenderAndYaw/FitContainer/VisualizerRect/SubViewport" unique_id=1090367063]
 cast_shadow = 0
 custom_aabb = AABB(-16, -8, -16, 32, 16, 32)
 gi_mode = 0
 multimesh = ExtResource("4_indmu")
 
-[node name="Cubes" type="MultiMeshInstance3D" parent="Intermediate/Corpus/RenderAndYaw/VisualizerRect/SubViewport" unique_id=1261465019]
+[node name="Cubes" type="MultiMeshInstance3D" parent="VBoxContainer/Intermediate/Corpus/RenderAndYaw/FitContainer/VisualizerRect/SubViewport" unique_id=1261465019]
 cast_shadow = 0
 custom_aabb = AABB(-16, -8, -16, 32, 16, 32)
 gi_mode = 0
 multimesh = ExtResource("5_1eel7")
 
-[node name="Lines" type="MeshInstance3D" parent="Intermediate/Corpus/RenderAndYaw/VisualizerRect/SubViewport" unique_id=593617939]
+[node name="Lines" type="MeshInstance3D" parent="VBoxContainer/Intermediate/Corpus/RenderAndYaw/FitContainer/VisualizerRect/SubViewport" unique_id=593617939]
 material_override = SubResource("ShaderMaterial_3bk5g")
 cast_shadow = 0
 mesh = SubResource("ImmediateMesh_g4v7s")
 
-[node name="YawSlider" type="HScrollBar" parent="Intermediate/Corpus/RenderAndYaw" unique_id=2145835859]
+[node name="YawSlider" type="HScrollBar" parent="VBoxContainer/Intermediate/Corpus/RenderAndYaw" unique_id=2145835859]
 layout_mode = 2
 min_value = -60.0
 page = 40.0
 
-[node name="LocaleNode" type="Node" parent="Intermediate/Corpus/RenderAndYaw/YawSlider" unique_id=947944797]
+[node name="LocaleNode" type="Node" parent="VBoxContainer/Intermediate/Corpus/RenderAndYaw/YawSlider" unique_id=947944797]
 script = ExtResource("2_psu8h")
 translations = Dictionary[StringName, String]({
 &"tooltip_text": "IMAGE_YAW"
 })
 metadata/_custom_type_script = "uid://7gga31jeosxl"
 
-[node name="PitchSlider" type="VScrollBar" parent="Intermediate/Corpus" unique_id=2089934509]
+[node name="PitchSlider" type="VScrollBar" parent="VBoxContainer/Intermediate/Corpus" unique_id=2089934509]
 layout_mode = 2
 min_value = -60.0
 page = 40.0
 
-[node name="LocaleNode" type="Node" parent="Intermediate/Corpus/PitchSlider" unique_id=14300425]
+[node name="LocaleNode" type="Node" parent="VBoxContainer/Intermediate/Corpus/PitchSlider" unique_id=14300425]
 script = ExtResource("2_psu8h")
 translations = Dictionary[StringName, String]({
 &"tooltip_text": "IMAGE_PITCH"
 })
 metadata/_custom_type_script = "uid://7gga31jeosxl"
 
-[node name="VSeparator" type="VSeparator" parent="Intermediate/Corpus" unique_id=1764003837]
+[node name="VSeparator" type="VSeparator" parent="VBoxContainer/Intermediate/Corpus" unique_id=1764003837]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Intermediate/Corpus" unique_id=507738295]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Intermediate/Corpus" unique_id=507738295]
 layout_mode = 2
 
-[node name="CenterButton" parent="Intermediate/Corpus/VBoxContainer" unique_id=1745782209 instance=ExtResource("5_1c76j")]
+[node name="CenterButton" parent="VBoxContainer/Intermediate/Corpus/VBoxContainer" unique_id=1745782209 instance=ExtResource("5_1c76j")]
 custom_minimum_size = Vector2(30, 0)
 layout_mode = 2
 icon = ExtResource("5_8vf8x")
@@ -165,7 +186,7 @@ expand_mode = 5
 tooltip_key = "IMAGE_RECENTER"
 start_disabled = true
 
-[node name="ResolutionButton" parent="Intermediate/Corpus/VBoxContainer" unique_id=575959960 instance=ExtResource("5_1c76j")]
+[node name="ResolutionButton" parent="VBoxContainer/Intermediate/Corpus/VBoxContainer" unique_id=575959960 instance=ExtResource("5_1c76j")]
 texture_filter = 1
 custom_minimum_size = Vector2(30, 0)
 layout_mode = 2
@@ -174,14 +195,14 @@ expand_mode = 5
 tooltip_key = "IMAGE_RESOLUTION"
 toggle_mode = true
 
-[node name="CopyButton" parent="Intermediate/Corpus/VBoxContainer" unique_id=171257682 instance=ExtResource("5_1c76j")]
+[node name="CopyButton" parent="VBoxContainer/Intermediate/Corpus/VBoxContainer" unique_id=171257682 instance=ExtResource("5_1c76j")]
 custom_minimum_size = Vector2(30, 0)
 layout_mode = 2
 icon = ExtResource("10_3bk5g")
 expand_mode = 5
 tooltip_key = "COPY_SIGNAL_NUMBERS"
 
-[node name="PerspectiveButton" parent="Intermediate/Corpus/VBoxContainer" unique_id=227167291 instance=ExtResource("5_1c76j")]
+[node name="PerspectiveButton" parent="VBoxContainer/Intermediate/Corpus/VBoxContainer" unique_id=227167291 instance=ExtResource("5_1c76j")]
 custom_minimum_size = Vector2(30, 0)
 layout_mode = 2
 icon = ExtResource("11_ltomq")
@@ -189,21 +210,39 @@ expand_mode = 5
 tooltip_key = "IMAGE_PROJECTION"
 toggle_mode = true
 
-[node name="ResizeButton" type="Button" parent="Intermediate/Corpus/VBoxContainer" unique_id=1985047988]
-custom_minimum_size = Vector2(30, 30)
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" unique_id=1073822319]
 layout_mode = 2
+theme_override_constants/margin_right = -15
+
+[node name="ResizeButton" type="Button" parent="VBoxContainer/MarginContainer" unique_id=1985047988]
+z_index = 1
+custom_minimum_size = Vector2(12, 0)
+custom_maximum_size = Vector2(12, -1)
+layout_mode = 2
+size_flags_horizontal = 8
 size_flags_vertical = 3
 mouse_filter = 1
 mouse_default_cursor_shape = 10
 
-[connection signal="pressed" from="Intermediate/Header/PrevButton" to="." method="_on_prev_button_pressed"]
-[connection signal="pressed" from="Intermediate/Header/NextButton" to="." method="_on_next_button_pressed"]
-[connection signal="value_changed" from="Intermediate/Corpus/ZoomSlider" to="." method="_on_zoom_slider_value_changed"]
-[connection signal="gui_input" from="Intermediate/Corpus/RenderAndYaw/VisualizerRect" to="." method="_on_visualizer_rect_gui_input"]
-[connection signal="value_changed" from="Intermediate/Corpus/RenderAndYaw/YawSlider" to="." method="_on_yaw_slider_value_changed"]
-[connection signal="value_changed" from="Intermediate/Corpus/PitchSlider" to="." method="_on_pitch_slider_value_changed"]
-[connection signal="pressed" from="Intermediate/Corpus/VBoxContainer/CenterButton" to="." method="_on_center_button_pressed"]
-[connection signal="toggled" from="Intermediate/Corpus/VBoxContainer/ResolutionButton" to="." method="_on_resolution_button_toggled"]
-[connection signal="pressed" from="Intermediate/Corpus/VBoxContainer/CopyButton" to="." method="_on_copy_button_pressed"]
-[connection signal="toggled" from="Intermediate/Corpus/VBoxContainer/PerspectiveButton" to="." method="_on_perspective_button_toggled"]
-[connection signal="gui_input" from="Intermediate/Corpus/VBoxContainer/ResizeButton" to="." method="_on_resize_button_gui_input"]
+[node name="Panel" type="Panel" parent="VBoxContainer/MarginContainer/ResizeButton" unique_id=83968615]
+show_behind_parent = true
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[connection signal="pressed" from="VBoxContainer/Intermediate/Header/PrevButton" to="." method="_on_prev_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/Intermediate/Header/NextButton" to="." method="_on_next_button_pressed"]
+[connection signal="value_changed" from="VBoxContainer/Intermediate/Corpus/ZoomSlider" to="." method="_on_zoom_slider_value_changed"]
+[connection signal="gui_input" from="VBoxContainer/Intermediate/Corpus/RenderAndYaw/FitContainer/VisualizerRect" to="." method="_on_visualizer_rect_gui_input"]
+[connection signal="value_changed" from="VBoxContainer/Intermediate/Corpus/RenderAndYaw/YawSlider" to="." method="_on_yaw_slider_value_changed"]
+[connection signal="value_changed" from="VBoxContainer/Intermediate/Corpus/PitchSlider" to="." method="_on_pitch_slider_value_changed"]
+[connection signal="pressed" from="VBoxContainer/Intermediate/Corpus/VBoxContainer/CenterButton" to="." method="_on_center_button_pressed"]
+[connection signal="toggled" from="VBoxContainer/Intermediate/Corpus/VBoxContainer/ResolutionButton" to="." method="_on_resolution_button_toggled"]
+[connection signal="pressed" from="VBoxContainer/Intermediate/Corpus/VBoxContainer/CopyButton" to="." method="_on_copy_button_pressed"]
+[connection signal="toggled" from="VBoxContainer/Intermediate/Corpus/VBoxContainer/PerspectiveButton" to="." method="_on_perspective_button_toggled"]
+[connection signal="gui_input" from="VBoxContainer/MarginContainer/ResizeButton" to="." method="_on_resize_button_gui_input"]

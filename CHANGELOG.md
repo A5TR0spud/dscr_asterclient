@@ -1,5 +1,18 @@
 # Versions
 
+## --WIP-- Godot 4.8
+
+### Changes
+
+* Updated to Godot 4.8
+* Moved render (|-53) resize from with the buttons to the right side
+* Changed how |-53 scales to use a more built-in feature. As a side-effect, scaling the visual causes 'shimmering' because the resolution scales until an integer can split it.
+
+### Fixes
+
+* Fixed poor performance of Library ([Phizilion](https://github.com/A5TR0spud/dscr_asterclient/commits?author=Phizilion))
+* Disable sorting autocomplete options by size, to allow fuzzy search to sort by its own metric. (Sugar)
+
 ## 0.12.0: Library 2.0
 
 ### ⚠️ ¡! |-230 |-145 ¡! WARNING ¡! UWAGA ¡! AVERTISSEMENT ¡! ОСТОРОЖНО ¡! ⚠️

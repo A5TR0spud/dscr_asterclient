@@ -1,22 +1,23 @@
 extends Control
 class_name LibraryBrowser
 
-@onready var trx_catalog: Container = $MarginContainer/ScrollContainer/Catalogue/Transmissions
-@onready var folder_catalog: Container = $MarginContainer/ScrollContainer/Catalogue/Folders
-@onready var search: LineEdit = $SearchRow/SearchBar
-@onready var path_label: Label = $PathRow/AutoScrollContainer/MarginContainer/Path
-@onready var path_back_button: Button = $PathRow/BackButton
-@onready var make_folder_button: Control = $SearchRow/FolderGoOrMakeButton
-@onready var make_transmission_button: Control = $SearchRow/TransmissionMakeButton
-@onready var rmb_menu: PanelContainer = $MarginContainer/PanelContainer
-@onready var scroll: ScrollContainer = $MarginContainer/ScrollContainer
-
-@onready var popup_empty_folder: Control = $MarginContainer/PanelContainer/VBoxContainer/EmptyButton
-@onready var popup_delete: Control = $MarginContainer/PanelContainer/VBoxContainer/DeleteButton
-@onready var popup_extract: Control = $MarginContainer/PanelContainer/VBoxContainer/ExtractButton
-@onready var popup_rename: LineEdit = $MarginContainer/PanelContainer/VBoxContainer/RenameLineEdit
-
 @export var read_only: bool = false
+
+@export_group("Nodes")
+@export var trx_catalog: Container
+@export var folder_catalog: Container
+@export var search: LineEdit
+@export var path_label: Label
+@export var path_back_button: Button
+@export var make_folder_button_parent: Control
+@export var make_transmission_button_parent: Control
+@export var rmb_menu: PanelContainer
+@export var scroll: ScrollContainer
+
+@export var popup_empty_folder: Control
+@export var popup_delete: Control
+@export var popup_extract: Control
+@export var popup_rename: LineEdit
 
 var lib_entry = preload("res://Scenes/LibraryMenu/library_entry.tscn")
 
@@ -46,8 +47,8 @@ signal transmission_opened(path_array: PackedStringArray, tr_name: String)
 signal directory_forced(path_array: PackedStringArray)
 
 func _ready():
-	make_folder_button.visible = not read_only
-	make_transmission_button.visible = not read_only
+	make_folder_button_parent.visible = not read_only
+	make_transmission_button_parent.visible = not read_only
 	hide_popup_options()
 	Radio.reload_dict.connect(_reload)
 	Radio.reload_library.connect(_reload)
