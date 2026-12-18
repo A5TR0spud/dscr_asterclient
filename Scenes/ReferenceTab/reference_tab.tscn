@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://gtpqlwktlalr" path="res://Scripts/NodeTypes/FilteredLineEdit.gd" id="6_n1kvl"]
 
 [node name="ReferenceTab" type="PanelContainer" unique_id=834008978]
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
@@ -133,6 +134,7 @@ text = "32"
 layout_mode = 2
 script = ExtResource("4_ci5x2")
 mode = 1
+ratio = 2.0
 metadata/_custom_type_script = "uid://b1j2naij1rhor"
 
 [node name="ProtonsBar" type="ColorRect" parent="Corpus/VBoxContainer/M0Refs/VBoxContainer/GridContainer/ProtonsBar" unique_id=1880657776]
@@ -162,7 +164,7 @@ text = "61"
 layout_mode = 2
 script = ExtResource("4_ci5x2")
 mode = 1
-aspect_ratio = 2.0
+ratio = 2.0
 metadata/_custom_type_script = "uid://b1j2naij1rhor"
 
 [node name="NeutronsBar" type="ColorRect" parent="Corpus/VBoxContainer/M0Refs/VBoxContainer/GridContainer/NeutronsBar" unique_id=660522148]
@@ -221,7 +223,7 @@ text = "61"
 layout_mode = 2
 script = ExtResource("4_ci5x2")
 mode = 1
-aspect_ratio = 2.0
+ratio = 2.0
 metadata/_custom_type_script = "uid://b1j2naij1rhor"
 
 [node name="HBar" type="ColorRect" parent="Corpus/VBoxContainer/M0Refs/VBoxContainer/GridContainer/HBar" unique_id=1940574263]
@@ -251,7 +253,7 @@ text = "7"
 layout_mode = 2
 script = ExtResource("4_ci5x2")
 mode = 1
-aspect_ratio = 4.0
+ratio = 4.0
 metadata/_custom_type_script = "uid://b1j2naij1rhor"
 
 [node name="CBar" type="ColorRect" parent="Corpus/VBoxContainer/M0Refs/VBoxContainer/GridContainer/CBar" unique_id=1929579353]
@@ -281,7 +283,7 @@ text = "1"
 layout_mode = 2
 script = ExtResource("4_ci5x2")
 mode = 1
-aspect_ratio = 3.0
+ratio = 3.0
 metadata/_custom_type_script = "uid://b1j2naij1rhor"
 
 [node name="xBar" type="ColorRect" parent="Corpus/VBoxContainer/M0Refs/VBoxContainer/GridContainer/xBar" unique_id=1945017056]
