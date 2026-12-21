@@ -245,11 +245,15 @@ static func new_transmission(packet: PackedStringArray) -> void:
 			const _app_icon: Texture2D = preload("uid://d1lnrhn7myhgj")
 			DisplayServer.send_toast_notification(_title, _text, _app_icon,
 				func(_a: int, b: DisplayServer.NotificationStatus):
+					#print("notification callbacks")
+					#print(_a)
+					#print(b)
 					if b == DisplayServer.NOTIFICATION_ACTIVATED:
 						if channel_id is int:
 							open_channel_from_selector(channel_id)
 						else:
 							instance.main_channel.show()
+						instance.get_window().grab_focus()
 					return
 			)
 		
