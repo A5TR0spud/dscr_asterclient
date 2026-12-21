@@ -181,7 +181,11 @@ func render_data(data: SignalRendering.VisualData):
 	_viewport_res.call_deferred()
 
 
+var _held_mouse_pos: Vector2
 var _is_holding: bool = false
+func _held_mouse_pos_is_good() -> bool:
+	return OS.get_name() != "macOS"
+
 func _on_visualizer_rect_gui_input(event: InputEvent):
 	if event.is_action_pressed("zoom in"):
 		zoom_slider.value += event.get_action_strength("zoom in") * zoom_slider.page * 0.5
@@ -193,10 +197,14 @@ func _on_visualizer_rect_gui_input(event: InputEvent):
 		return
 	if event.is_action_released("rotate_image"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		if _held_mouse_pos_is_good():
+			visualizer.warp_mouse.call_deferred(_held_mouse_pos)
 		_is_holding = false
 		accept_event()
 		return
 	if event.is_action_pressed("rotate_image"):
+		if _held_mouse_pos_is_good():
+			_held_mouse_pos = visualizer.get_local_mouse_position()
 		Input.mouse_mode = Input.MOUSE_MODE_CONFINED_HIDDEN
 		_is_holding = true
 		accept_event()
@@ -223,10 +231,17 @@ func _on_visualizer_rect_gui_input(event: InputEvent):
 		return
 	if !_is_holding:
 		return
+	if _held_mouse_pos_is_good() and visualizer.get_local_mouse_position() == _held_mouse_pos:
+		return
+	if _held_mouse_pos_is_good():
+		visualizer.warp_mouse.call_deferred(_held_mouse_pos)
 	if event is InputEventMouseMotion:
 		event = event as InputEventMouseMotion
-		
-		var motion: Vector2 = event.screen_relative * 0.1
+		var motion: Vector2
+		if _held_mouse_pos_is_good():
+			motion = event.position - _held_mouse_pos
+		else:
+			motion = event.screen_relative * 0.1
 		motion.x *= yaw_slider.max_value - yaw_slider.min_value - yaw_slider.page
 		motion.y *= pitch_slider.max_value - pitch_slider.min_value - pitch_slider.page
 		motion.x /= yaw_slider.size.x

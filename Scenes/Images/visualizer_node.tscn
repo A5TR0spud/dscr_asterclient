@@ -103,7 +103,7 @@ size_flags_horizontal = 3
 layout_mode = 2
 size_flags_vertical = 3
 script = ExtResource("3_uu5u4")
-aspect_ratio = 1.563
+ratio = 1.563
 metadata/_custom_type_script = "uid://b1j2naij1rhor"
 
 [node name="VisualizerRect" type="SubViewportContainer" parent="VBoxContainer/Intermediate/Corpus/RenderAndYaw/FitContainer" unique_id=699787497]
