@@ -72,6 +72,7 @@ folder_colors={
 
 [gui]
 
+timers/tooltip_delay_sec=0.25
 common/drag_threshold=0
 theme/custom="uid://c0reghmcwiqpy"
 
