@@ -79,174 +79,6 @@ func read_group_items(item_parser: Callable, collapse_arrays: bool = false) -> A
 	
 	return items
 
-const SIGNAL_CONSTANTS: Dictionary = {
-	-805: 2.71828182846, #e (of euler fame)
-	-806: PI, #pi
-	-354405: TAU, #tau
-	-604002: (sqrt(5.0)+1.0)/2.0, #phi (golden ratio),
-	-157428: 0, #epsilon (sqrt(0))
-	-329: 0, #epsilon (surreal)
-}
-
-var TRANSFORMERS: Dictionary = {
-	SigDB.DELIMIT: func(a): return a,
-	SigDB.ADD: func(a: PackedFloat64Array):
-		if a.size() < 2:
-			return a
-		a[a.size()-2] += a[a.size()-1]
-		a.remove_at(a.size()-1)
-		return a,
-	SigDB.MULT: func(a: PackedFloat64Array):
-		if a.size() < 2:
-			return a
-		a[a.size()-2] *= a[a.size()-1]
-		a.remove_at(a.size()-1)
-		return a,
-	SigDB.SUB: func(a: PackedFloat64Array):
-		if a.size() < 2:
-			return a
-		a[a.size()-2] -= a[a.size()-1]
-		a.remove_at(a.size()-1)
-		return a,
-	SigDB.DIV: func(a: PackedFloat64Array):
-		if a.size() < 2:
-			return a
-		a[a.size()-2] /= a[a.size()-1]
-		a.remove_at(a.size()-1)
-		return a,
-	SigDB.POW: func(a: PackedFloat64Array):
-		if a.size() < 2:
-			return a
-		a[a.size()-2] **= a[a.size()-1]
-		a.remove_at(a.size()-1)
-		return a,
-	SigDB.LENGTH: func(a: PackedFloat64Array):
-		if a.size() < 1:
-			return a
-		a[a.size()-1] = abs(a[a.size()-1])
-		return a,
-	SigDB.SIGFIG_ROUND: func(a: PackedFloat64Array):
-		if a.size() < 2:
-			return a
-		a[a.size()-2] = String.num(a.size()-2, int(a.size()-1)).to_float()
-		a.remove_at(a.size()-1)
-		return a,
-	SigDB.ROOT: func(a: PackedFloat64Array):
-		if a.size() < 1:
-			return a
-		var _n: float = 2
-		if a.size() >= 2:
-			_n = a[a.size()-1]
-			a.remove_at(a.size()-1)
-		a[a.size()-1] = pow(a[a.size()-1], 1.0 / _n)
-		return a,
-	SigDB.NATLOG: func(a: PackedFloat64Array):
-		if a.size() < 1:
-			return a
-		a[a.size()-1] = log(a[a.size()-1])
-		return a,
-	SigDB.WAVE_SINE: func(a: PackedFloat64Array):
-		if a.size() < 1:
-			return a
-		a[a.size()-1] = sin(a[a.size()-1])
-		return a,
-	SigDB.COSINE: func(a: PackedFloat64Array):
-		if a.size() < 1:
-			return a
-		a[a.size()-1] = cos(a[a.size()-1])
-		return a,
-	SigDB.TANGENT: func(a: PackedFloat64Array):
-		if a.size() < 1:
-			return a
-		a[a.size()-1] = tan(a[a.size()-1])
-		return a,
-	SigDB.FACTORIAL: func(a: PackedFloat64Array):
-		if a.size() < 1:
-			return a
-		var _a: int = int(a[a.size() - 1])
-		var _b: int = 1
-		for _i in range(_a):
-			_b *= _i + 1
-		a[a.size() - 1] = _b
-		return a,
-	SigDB.DEGREE: func(a: PackedFloat64Array):
-		if a.size() < 1:
-			return a
-		a[a.size()-1] = deg_to_rad(a[a.size()-1])
-		return a,
-	SigDB.RADIAN: func(a): return a,
-	SigDB.LOGARITHM: func(a: PackedFloat64Array):
-		if a.size() < 2:
-			return a
-		a[a.size()-2] = log(a[a.size()-2]) / log(a[a.size()-1])
-		a.remove_at(a.size()-1)
-		return a,
-	SigDB.NORMALIZE: func(a: PackedFloat64Array):
-		if a.size() < 1:
-			return a
-		a[a.size()-1] = sign(a[a.size()-1])
-		return a,
-	SigDB.WAVE_SAW: func(a: PackedFloat64Array):
-		if a.size() < 1:
-			return a
-		a[a.size()-1] = (fposmod(a[a.size()-1] - PI, TAU) - PI) / PI
-		return a,
-	SigDB.WAVE_TRI: func(a: PackedFloat64Array):
-		if a.size() < 1:
-			return a
-		a[a.size()-1] = absf(fposmod(a[a.size()-1] - (0.5 * PI), TAU) - PI) * 2.0 / PI - 1.0
-		return a,
-	SigDB.WAVE_SQUARE: func(a: PackedFloat64Array):
-		if a.size() < 1:
-			return a
-		a[a.size()-1] = sign(sin(a[a.size()-1]))
-		return a,
-	SigDB.MODULO: func(a: PackedFloat64Array):
-		if a.size() < 2:
-			return a
-		a[a.size()-2] = fposmod(a[a.size()-2], a[a.size()-1])
-		a.remove_at(a.size()-1)
-		return a
-}
-
-func parse_out_number() -> float:
-	#print("------")
-	var stack: PackedFloat64Array = []
-	var do: bool = has_number_or_constant()
-	while do:
-		#print(stack)
-		if peek() is not int:
-			break
-		var _next: int = peek()
-		#print(_next)
-		if has_number_or_constant():
-			stack.append(read_number_or_constant())
-		elif _next in TRANSFORMERS.keys():
-			if !DictionaryHandler.contains_signal(_next):
-				break
-			if _next < -245 and !DictionaryHandler.support_dscr:
-				break
-			stack = Callable(TRANSFORMERS[advance()]).call(stack)
-		else:
-			break
-		do = has_number_or_constant()
-		if not do:
-			do = peek() in TRANSFORMERS.keys()
-		#	print("preview: ", peek())
-	#print(stack)
-	var prod: float = 0.0 if stack.is_empty() else 1.0
-	for _j in stack:
-		prod *= _j
-	return prod
-
-func read_number_or_constant() -> float:
-	if DictionaryHandler.support_dscr:
-		for _sigconst: int in SIGNAL_CONSTANTS.keys():
-			if DictionaryHandler.contains_signal(_sigconst) and check(_sigconst):
-				advance()
-				return SIGNAL_CONSTANTS[_sigconst]
-	return read_number()
-
 ## Peeks a number at the current position + offset and returns its length in signals.
 ## Uses the same logic as [code]read_number()[/code].
 func number_length(offset: int = 0) -> int:
@@ -267,15 +99,70 @@ func number_length(offset: int = 0) -> int:
 
 	return idx - offset
 
-func has_number_or_constant() -> bool:
-	return has_number() or peek() in SIGNAL_CONSTANTS.keys()
-
 func has_number() -> bool:
 	var p = peek()
 	return p != null and (p >= 0 or p == SigDB.NEGATIVE or p == SigDB.DECIMAL)
 
+## Reads an integer at the current position.
+## Failed parses result in an output of 0 and setting the parser to an error state.
+## [param base] is an integer by convention, not necessity.
+func read_int(allow_negative: bool = true, base: int = 10) -> int:
+	var negative := try_consume(SigDB.NEGATIVE)
+	if negative and not allow_negative:
+		_fail("`read_int` `allow_negative` was false but found a negative")
+		return 0
+	var digits: PackedInt64Array = []
+	while can_continue() and peek() >= 0:
+		digits.append(advance())
+	if digits.is_empty():
+		_fail("`read_int` found no numbers")
+		return 0
+	var o: int = 0
+	for i: int in range(digits.size()):
+		var digit: int = digits[digits.size() - 1 - i]
+		o += digit * (base ** i)
+	if negative:
+		o *= -1
+	return o
+
 ## Reads a floating-point number at the current position.
-## Ignores leading zeroes in the integer portion, but preserves them in the fractional portion.
+## Failed parses result in an output of 0 and setting the parser to an error state.
+## [param base] is an integer by convention, not necessity.
+func read_float(allow_negative: bool = true, base: int = 10) -> float:
+	var negative := try_consume(SigDB.NEGATIVE)
+	if negative and not allow_negative:
+		_fail("`read_float` `allow_negative` was false but found a negative")
+		return 0
+	var digits: PackedInt64Array = []
+	while can_continue() and peek() >= 0:
+		digits.append(advance())
+	var no_integer: bool = digits.is_empty()
+	var o_int: int = 0
+	for i: int in range(digits.size()):
+		var digit: int = digits[digits.size() - 1 - i]
+		o_int += digit * (base ** i)
+	if negative:
+		o_int *= -1
+	
+	if not no_integer and not try_consume(SigDB.DECIMAL):
+		return o_int
+	
+	digits.clear()
+	while can_continue() and peek() >= 0:
+		digits.append(advance())
+	if digits.is_empty() and no_integer:
+		_fail("`read_float` found no numbers")
+		return 0
+	var o_float: int = 0
+	for i: int in range(digits.size()):
+		var digit: int = digits[i]
+		o_float += digit * (base ** -(i + 1))
+	if negative:
+		o_float *= -1
+	
+	return o_int + o_float
+
+## Reads a floating-point number at the current position.
 ## Failed parses result in an output of 0.
 func read_number() -> float:
 	var negative := try_consume(SigDB.NEGATIVE)
@@ -335,4 +222,4 @@ func _fail(message: String) -> void:
 
 	_error = true
 	_error_pos = _pos
-	_error_msg = "Parse error at %d: %s" % [_pos, message]
+	_error_msg = "Parse error at index %d: %s" % [_pos, message]
