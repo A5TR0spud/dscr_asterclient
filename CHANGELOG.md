@@ -1,11 +1,11 @@
 # Versions
 
-## --WIP-- Godot 4.8
+## 0.13.0: Godot 4.8
 
 ### Changes
 
 * Updated to Godot 4.8
-* Moved render (|-53) resize from with the buttons to the right side
+* Moved render (|-53) resize bar from with the buttons to the right side
 * Changed how |-53 scales to use a more built-in feature. As a side-effect, scaling the visual causes 'shimmering' because the resolution scales until an integer can split it.
 * Halved time it takes for tooltips to appear
 
