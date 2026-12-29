@@ -291,4 +291,4 @@ func _calc_center_button_enabled():
 	)
 
 func _on_copy_button_pressed():
-	DisplayServer.clipboard_set(current_data.to_signal_string() if current_data else "")
+	SigDB.copy_signals(current_data.to_signals())

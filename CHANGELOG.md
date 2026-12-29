@@ -11,6 +11,10 @@
 
 ### Fixes
 
+* Updated systems to new DSCR changes. Numbers are now digit-by-digit, like in the game! Woo! Also, maximum signals have increased from 2000 to 3000.
+	* Numbers greater than 9 can still be sent by pipe-escaping
+	* `095` will send as `0, 9, 5`, which is three signals
+	* `|095` will send as `95` (9 * 10 + 5), which is one signal
 * Fixed poor performance of Library ([Phizilion](https://github.com/A5TR0spud/dscr_asterclient/commits?author=Phizilion))
 * Disable sorting autocomplete options by size, to allow fuzzy search to sort by its own metric. (Sugar)
 

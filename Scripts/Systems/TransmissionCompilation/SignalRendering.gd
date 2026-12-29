@@ -53,42 +53,38 @@ class VisualObject:
 	@export var color: int
 	@export var type: int
 	
-	func to_signal_string() -> String:
-		var o: String = str("|", type)
-		o += str(" ", SigDB.number_to_sig_string(pos.x))
-		o += str(" |", SigDB.SEP)
-		o += str(" ", SigDB.number_to_sig_string(pos.y))
-		o += str(" |", SigDB.SEP)
-		o += str(" ", SigDB.number_to_sig_string(pos.z))
-		o += str(" |", SigDB.SEP)
+	func to_signals() -> PackedInt64Array:
+		var o: PackedInt64Array = [type]
+		o.append_array(SigDB.number_to_signals(pos.x))
+		o.append(SigDB.SEP)
+		o.append_array(SigDB.number_to_signals(pos.y))
+		o.append(SigDB.SEP)
+		o.append_array(SigDB.number_to_signals(pos.z))
+		o.append(SigDB.SEP)
 		
-		o += str(" ", SigDB.number_to_sig_string(delta.x))
-		o += str(" |", SigDB.SEP)
+		o.append_array(SigDB.number_to_signals(delta.x))
+		o.append(SigDB.SEP)
 		if type == SigDB.BOX or type == SigDB.RENDER_LINE:
-			o += str(" ", SigDB.number_to_sig_string(delta.y))
-			o += str(" |", SigDB.SEP)
-			o += str(" ", SigDB.number_to_sig_string(delta.z))
-			o += str(" |", SigDB.SEP)
-		
-		o += str(" ", color)
+			o.append_array(SigDB.number_to_signals(delta.y))
+			o.append(SigDB.SEP)
+			o.append_array(SigDB.number_to_signals(delta.z))
+			o.append(SigDB.SEP)
+		o.append_array(SigDB.number_to_signals(color))
 		return o
 
 class VisualData:
 	extends Resource
 	@export var objects: Array[VisualObject]
 	
-	func to_signal_string() -> String:
-		var o: String = str(
-			"|", SigDB.RENDER,
-			" |", SigDB.GROUP_START
-			)
+	func to_signals() -> PackedInt64Array:
+		var o: PackedInt64Array = [SigDB.RENDER, SigDB.GROUP_START]
 		var first: bool = true
 		for obj: VisualObject in objects:
 			if not first:
-				o += str(" |", SigDB.SEP)
-			o += " " + obj.to_signal_string()
+				o.append(SigDB.SEP)
+			o.append_array(obj.to_signals())
 			first = false
-		o += str(" |", SigDB.GROUP_END)
+		o.append(SigDB.GROUP_END)
 		return o
 
 static func check_message(message0: Array) -> Array[VisualData]:
