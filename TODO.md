@@ -1,7 +1,6 @@
 ## TODO
 
 * ctrl s for library
-* steal jingle from 3544 for new messages
 * per-channel mute
 * signal counter in parse bar
 * unit circle reference
@@ -38,4 +37,3 @@
 * tagging signals and searching by tag
   * tag system using proposed [RFC](https://comparator.neocities.org/tags)
   * option to apply the same formatting to all signals of one tag
-* Polish translations

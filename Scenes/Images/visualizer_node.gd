@@ -11,6 +11,9 @@ class_name VisualizeNode
 @export var center_button: IconButton
 @export var header: Control
 @export var index_display: Label
+@export var plot_spheres: MultiMeshInstance3D
+@export var plot_cubes: MultiMeshInstance3D
+@export var plot_lines: MeshInstance3D
 
 func _ready():
 	Radio.reload_image_inversion.connect(_refresh_inversions)
@@ -25,6 +28,9 @@ func _on_perspective_button_toggled(toggled_on):
 var _orthographic: bool = true
 func set_orthographic(value: bool):
 	_orthographic = value
+	plot_spheres.set_instance_shader_parameter("orthographic", value)
+	plot_cubes.set_instance_shader_parameter("orthographic", value)
+	plot_lines.set_instance_shader_parameter("orthographic", value)
 	cam.projection = Camera3D.PROJECTION_ORTHOGONAL if value else Camera3D.PROJECTION_PERSPECTIVE
 	_set_zoom(zoom_slider.value / zoom_slider.min_value)
 
@@ -80,15 +86,12 @@ func _on_pitch_slider_value_changed(value: float):
 	value /= zoom_slider.min_value
 	_set_pitch(value)
 
-@export var plot_spheres: MultiMeshInstance3D
 var multimesh_spheres: MultiMesh:
 	get():
 		return plot_spheres.multimesh
-@export var plot_cubes: MultiMeshInstance3D
 var multimesh_cubes: MultiMesh:
 	get():
 		return plot_cubes.multimesh
-@export var plot_lines: MeshInstance3D
 var line_mesh: ImmediateMesh:
 	get():
 		return plot_lines.mesh

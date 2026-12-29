@@ -17,6 +17,7 @@
 	* `|095` will send as `95` (9 * 10 + 5), which is one signal
 * Fixed poor performance of Library ([Phizilion](https://github.com/A5TR0spud/dscr_asterclient/commits?author=Phizilion))
 * Disable sorting autocomplete options by size, to allow fuzzy search to sort by its own metric. (Sugar)
+* Fixed image fresnel psuedo-shading in orthographic view pointing at the camera instead of in the direction opposite the camera's direction
 
 ## 0.12.0: Library 2.0
 
