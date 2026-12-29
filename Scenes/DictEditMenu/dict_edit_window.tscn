@@ -7,7 +7,6 @@
 [ext_resource type="Script" uid="uid://dbvyvpj6id1sv" path="res://Scripts/NodeTypes/ConfirmationButton.gd" id="5_2h3m4"]
 
 [node name="DictEditWindow" type="PanelContainer" unique_id=1113766720]
-anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
@@ -83,7 +82,7 @@ translations = Dictionary[StringName, String]({
 })
 metadata/_custom_type_script = "uid://7gga31jeosxl"
 
-[node name="NameLineEdit" type="LineEdit" parent="DictEditMainframe/SignalNameEdit" unique_id=2113161036]
+[node name="NameLineEdit" type="LineEdit" parent="DictEditMainframe/SignalNameEdit" unique_id=168909709]
 layout_mode = 2
 size_flags_horizontal = 3
 placeholder_text = "small meaning makes"
@@ -93,6 +92,7 @@ context_menu_enabled = false
 emoji_menu_enabled = false
 caret_blink = true
 script = ExtResource("3_f8ufa")
+metadata/_custom_type_script = "uid://gtpqlwktlalr"
 
 [node name="LocaleNode" type="Node" parent="DictEditMainframe/SignalNameEdit/NameLineEdit" unique_id=955907769]
 script = ExtResource("2_ql6ly")

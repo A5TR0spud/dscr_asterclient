@@ -142,7 +142,7 @@ func _on_delete_confirmed():
 
 func _on_copy_signals_pressed():
 	_evaluate_transmission()
-	t_preview.copy_as_signals()
+	SigDB.copy_signals(current_transmission)
 
 func _on_copy_words_pressed():
 	DisplayServer.clipboard_set(DictionaryHandler.signals_to_words(current_transmission, true))

@@ -153,7 +153,7 @@ func _on_etc_button_toggled(_toggled_on):
 func transmit_pressed(id: int) -> void:
 	match id:
 		0:
-			copy_as_signals()
+			SigDB.copy_signals(message)
 		1:
 			Library.make_transmission(
 				Localizer.translate(
@@ -166,23 +166,6 @@ func transmit_pressed(id: int) -> void:
 				),
 				message
 			)
-
-func copy_as_signals():
-	var s: String = ""
-	var w: bool = false
-	for i in message:
-		if i < 0:
-			w = true
-		if w and s:
-			s += " "
-		if i >= 0:
-			if SettingsHandler.number_auto_sep and DictionaryHandler.support_m0:
-				w = false
-			s += str(i)
-		else:
-			s += str("|", i)
-			w = true
-	DisplayServer.clipboard_set(s)
 
 func supports_bbcode() -> bool:
 	return true

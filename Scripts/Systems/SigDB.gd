@@ -1,29 +1,54 @@
 class_name SigDB
 
+static func copy_signals(message: Array) -> void:
+	DisplayServer.clipboard_set(export_signals_to_string(message))
+
+static func export_signals_to_string(message: Array) -> String:
+	var o: PackedStringArray = []
+	for sig in message:
+		if sig is not int and sig is not String:
+			sig = String(sig)
+		if sig is String:
+			if sig.is_valid_int():
+				sig = sig.to_int()
+			else:
+				o.append(sig)
+		if sig is int:
+			o.append(str("|", sig))
+	return " ".join(o)
+
 static func support_dscr(sig: int) -> bool:
 	return DictionaryHandler.support_dscr and DictionaryHandler.contains_signal(sig)
 
-static func number_to_sig_string(num: float) -> String:
-	var o: String = ""
-	var neg: bool = num < 0
+static func number_to_signals(num: float) -> PackedInt64Array:
+	var o: PackedInt64Array = []
+	if num < 0:
+		o.append(SigDB.NEGATIVE)
 	num = absf(num)
 	var integer_comp: int = int(num)
-	if neg:
-		o += "|-1 "
-	o += str(integer_comp)
-	var frac_comp: float = num - integer_comp
 	const precision: int = 10000
-	const inv_precision: float = 1.0 / precision
-	if frac_comp < inv_precision:
+	var frac_comp: int = roundi((num - integer_comp) * precision)
+	
+	if frac_comp >= precision:
+		integer_comp += 1
+		frac_comp = 0
+	
+	var int_string: String = String.num_uint64(integer_comp)
+	for digit: String in int_string:
+		o.append(digit.to_int())
+	
+	if frac_comp == 0:
 		return o
-	var frac_string: String = str(roundi(frac_comp * precision))
+	var frac_string: String = String.num_uint64(frac_comp)
 	while frac_string.ends_with("0"):
 		frac_string = frac_string.left(-1)
-	if frac_string:
-		o += " |-10 " + frac_string
+	if not frac_string.is_empty():
+		o.append(SigDB.DECIMAL)
+	for digit: String in frac_string:
+		o.append(digit.to_int())
 	return o
 
-#region Non-human
+#region DSCR Commands
 ## DSCR command to stop viewing a channel
 const CHANNEL_LEAVE: int = -65533
 ## DSCR command to start viewing a channel

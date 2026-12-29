@@ -1,3 +1,4 @@
+@icon("uid://1yw2qrc8vwk8")
 @tool
 extends ScrollContainer
 class_name PingPongScrollContainer

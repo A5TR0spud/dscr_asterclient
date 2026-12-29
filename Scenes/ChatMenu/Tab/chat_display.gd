@@ -216,19 +216,24 @@ func clear_notification():
 func has_notification() -> bool:
 	return _unread_notification
 
-func update_name():
-	var key: String = "CHAT_CHANNEL"
-	if _unread_ping:
-		key = "CHAT_CHANNEL_PINGED"
-	elif _unread_notification:
-		key = "CHAT_CHANNEL_UNREAD"
-	Chat.instance.channel_container.set_tab_title(
-		get_index(),
-		Localizer.translate(key,
-			Localizer.translate("CHAT_CHANNEL_NONE", DictionaryHandler.get_or_default_signal_name(SigDB.CHANNEL_SELECTOR))
-			if default_channel else
-			DictionaryHandler.get_or_default_signal_name(id) if id < 0 else str(id)
+func get_channel_name() -> String:
+	if default_channel:
+		return Localizer.translate(
+			"CHAT_CHANNEL_NONE",
+			DictionaryHandler.get_or_default_signal_name(SigDB.CHANNEL_SELECTOR)
 		)
+	return DictionaryHandler.get_or_default_signal_name(id) if id < 0 else str(id)
+
+func update_name():
+	var new_name: String
+	if _unread_ping:
+		new_name = Localizer.translate("CHAT_CHANNEL_PINGED", get_channel_name())
+	elif _unread_notification:
+		new_name = Localizer.translate("CHAT_CHANNEL_UNREAD", get_channel_name())
+	else:
+		new_name = get_channel_name()
+	Chat.instance.channel_container.set_tab_title(
+		get_index(), new_name
 	)
 
 func get_prefix() -> PackedInt64Array:

@@ -22,6 +22,9 @@ grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 8
 script = ExtResource("1_ssv51")
+image_open_override = null
+stasis = null
+delete_empty_parses = null
 
 [node name="Header" type="HBoxContainer" parent="." unique_id=1945409952]
 layout_mode = 2

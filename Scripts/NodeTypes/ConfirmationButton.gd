@@ -1,3 +1,4 @@
+@icon("uid://b24f4ryfkantg")
 extends Button
 class_name ConfirmationButton
 

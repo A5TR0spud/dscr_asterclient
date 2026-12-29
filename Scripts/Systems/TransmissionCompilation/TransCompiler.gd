@@ -80,41 +80,21 @@ static func compile_text(input: String) -> PackedInt64Array:
 						per_starts.append([start])
 					start = end - 1
 				continue
-		if input[start] == "0":
+		if input[start].is_valid_int():
 			var end: int = start + 1
 			if end not in group_ends:
 				if start in group_ends:
 					var found_idx: int = group_ends.find(start)
 					group_ends[found_idx] = end
-					group_sigs[found_idx].append(0)
+					group_sigs[found_idx].append(input[start].to_int())
 					per_lengths[found_idx].append(1)
 					per_starts[found_idx].append(start)
 				else:
 					group_starts.append(start)
 					group_ends.append(end)
-					group_sigs.append([0])
+					group_sigs.append([input[start].to_int()])
 					per_lengths.append([1])
 					per_starts.append([start])
-			continue
-		if input[start].is_valid_int():
-			var _sub: String = input.substr(start)
-			var m := RegEx.create_from_string("^([0-9]{1,18})").search(_sub)
-			if m:
-				var end: int = start + m.get_string().length()
-				if end not in group_ends:
-					if start in group_ends:
-						var found_idx: int = group_ends.find(start)
-						group_ends[found_idx] = end
-						group_sigs[found_idx].append(m.get_string().to_int())
-						per_lengths[found_idx].append(m.get_string().length())
-						per_starts[found_idx].append(start)
-					else:
-						group_starts.append(start)
-						group_ends.append(end)
-						group_sigs.append([m.get_string().to_int()])
-						per_lengths.append([m.get_string().length()])
-						per_starts.append([start])
-					start = end - 1
 			continue
 		
 		var extension_idx: PackedInt64Array = []

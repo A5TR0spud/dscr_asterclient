@@ -1,23 +1,25 @@
 extends Control
 class_name VisualizeNode
 
-@onready var cam_pivot: Node3D = $Intermediate/Corpus/RenderAndYaw/VisualizerRect/SubViewport/CameraOrigin
-@onready var cam: Camera3D = $Intermediate/Corpus/RenderAndYaw/VisualizerRect/SubViewport/CameraOrigin/Cam
-@onready var zoom_slider: Range = $Intermediate/Corpus/ZoomSlider
-@onready var yaw_slider: Range = $Intermediate/Corpus/RenderAndYaw/YawSlider
-@onready var pitch_slider: Range = $Intermediate/Corpus/PitchSlider
-@onready var visualizer: TextureRect = $Intermediate/Corpus/RenderAndYaw/VisualizerRect
-@onready var viewport: SubViewport = $Intermediate/Corpus/RenderAndYaw/VisualizerRect/SubViewport
-@onready var res_button: IconButton = $Intermediate/Corpus/VBoxContainer/ResolutionButton
-@onready var center_button: IconButton = $Intermediate/Corpus/VBoxContainer/CenterButton
-@onready var header: Control = $Intermediate/Header
-@onready var index_display: Label = $Intermediate/Header/Label
+@export var cam_pivot: Node3D
+@export var cam: Camera3D
+@export var zoom_slider: Range
+@export var yaw_slider: Range
+@export var pitch_slider: Range
+@export var visualizer: SubViewportContainer
+@export var res_button: IconButton
+@export var center_button: IconButton
+@export var header: Control
+@export var index_display: Label
+@export var plot_spheres: MultiMeshInstance3D
+@export var plot_cubes: MultiMeshInstance3D
+@export var plot_lines: MeshInstance3D
 
 func _ready():
 	Radio.reload_image_inversion.connect(_refresh_inversions)
-	if res_button.visible:
-		Radio.reload_settings.connect(_viewport_res)
-		_viewport_res()
+	Radio.reload_localization.connect(_set_index_label_text)
+	Radio.reload_settings.connect(_viewport_res)
+	_viewport_res()
 	set_orthographic(false)
 
 func _on_perspective_button_toggled(toggled_on):
@@ -26,6 +28,9 @@ func _on_perspective_button_toggled(toggled_on):
 var _orthographic: bool = true
 func set_orthographic(value: bool):
 	_orthographic = value
+	plot_spheres.set_instance_shader_parameter("orthographic", value)
+	plot_cubes.set_instance_shader_parameter("orthographic", value)
+	plot_lines.set_instance_shader_parameter("orthographic", value)
 	cam.projection = Camera3D.PROJECTION_ORTHOGONAL if value else Camera3D.PROJECTION_PERSPECTIVE
 	_set_zoom(zoom_slider.value / zoom_slider.min_value)
 
@@ -81,22 +86,29 @@ func _on_pitch_slider_value_changed(value: float):
 	value /= zoom_slider.min_value
 	_set_pitch(value)
 
-@onready var plot_spheres: MultiMeshInstance3D = $Intermediate/Corpus/RenderAndYaw/VisualizerRect/SubViewport/Spheres
-@onready var multimesh_spheres: MultiMesh = plot_spheres.multimesh
-@onready var plot_cubes: MultiMeshInstance3D = $Intermediate/Corpus/RenderAndYaw/VisualizerRect/SubViewport/Cubes
-@onready var multimesh_cubes: MultiMesh = plot_cubes.multimesh
-@onready var line_mesh: ImmediateMesh = $Intermediate/Corpus/RenderAndYaw/VisualizerRect/SubViewport/Lines.mesh
+var multimesh_spheres: MultiMesh:
+	get():
+		return plot_spheres.multimesh
+var multimesh_cubes: MultiMesh:
+	get():
+		return plot_cubes.multimesh
+var line_mesh: ImmediateMesh:
+	get():
+		return plot_lines.mesh
 
 var saved_data: Array[SignalRendering.VisualData] = []
 var current_data: SignalRendering.VisualData = null
 var data_index: int = 0
+
+func _set_index_label_text(idx: int = data_index + Localizer.index(), count: int = saved_data.size()) -> void:
+	index_display.text = Localizer.translate("IMAGE_CURRENT", [idx, count])
 
 func prepare_from_multiple(data: Array[SignalRendering.VisualData]):
 	saved_data = data
 	if not data.is_empty():
 		data_index %= data.size()
 		render_data(data[data_index])
-		index_display.text = Localizer.translate("IMAGE_CURRENT", [data_index + Localizer.index(), data.size()])
+		_set_index_label_text(data_index + Localizer.index(), data.size())
 		header.visible = data.size() > 1
 		return
 	header.hide()
@@ -107,14 +119,14 @@ func _on_next_button_pressed():
 	if saved_data.is_empty():
 		return
 	data_index = (data_index + 1) % saved_data.size()
-	index_display.text = Localizer.translate("IMAGE_CURRENT", [data_index + Localizer.index(), saved_data.size()])
+	_set_index_label_text()
 	render_data(saved_data[data_index])
 
 func _on_prev_button_pressed():
 	if saved_data.is_empty():
 		return
 	data_index = posmod(data_index - 1, saved_data.size())
-	index_display.text = Localizer.translate("IMAGE_CURRENT", [data_index + Localizer.index(), saved_data.size()])
+	_set_index_label_text()
 	render_data(saved_data[data_index])
 
 func render_data(data: SignalRendering.VisualData):
@@ -174,6 +186,9 @@ func render_data(data: SignalRendering.VisualData):
 
 var _held_mouse_pos: Vector2
 var _is_holding: bool = false
+func _held_mouse_pos_is_good() -> bool:
+	return OS.get_name() != "macOS"
+
 func _on_visualizer_rect_gui_input(event: InputEvent):
 	if event.is_action_pressed("zoom in"):
 		zoom_slider.value += event.get_action_strength("zoom in") * zoom_slider.page * 0.5
@@ -185,12 +200,14 @@ func _on_visualizer_rect_gui_input(event: InputEvent):
 		return
 	if event.is_action_released("rotate_image"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-		visualizer.warp_mouse.call_deferred(_held_mouse_pos)
+		if _held_mouse_pos_is_good():
+			visualizer.warp_mouse.call_deferred(_held_mouse_pos)
 		_is_holding = false
 		accept_event()
 		return
 	if event.is_action_pressed("rotate_image"):
-		_held_mouse_pos = visualizer.get_local_mouse_position()
+		if _held_mouse_pos_is_good():
+			_held_mouse_pos = visualizer.get_local_mouse_position()
 		Input.mouse_mode = Input.MOUSE_MODE_CONFINED_HIDDEN
 		_is_holding = true
 		accept_event()
@@ -217,12 +234,17 @@ func _on_visualizer_rect_gui_input(event: InputEvent):
 		return
 	if !_is_holding:
 		return
-	if visualizer.get_local_mouse_position() == _held_mouse_pos:
+	if _held_mouse_pos_is_good() and visualizer.get_local_mouse_position() == _held_mouse_pos:
 		return
-	visualizer.warp_mouse.call_deferred(_held_mouse_pos)
+	if _held_mouse_pos_is_good():
+		visualizer.warp_mouse.call_deferred(_held_mouse_pos)
 	if event is InputEventMouseMotion:
 		event = event as InputEventMouseMotion
-		var motion: Vector2 = event.position - _held_mouse_pos
+		var motion: Vector2
+		if _held_mouse_pos_is_good():
+			motion = event.position - _held_mouse_pos
+		else:
+			motion = event.screen_relative * 0.1
 		motion.x *= yaw_slider.max_value - yaw_slider.min_value - yaw_slider.page
 		motion.y *= pitch_slider.max_value - pitch_slider.min_value - pitch_slider.page
 		motion.x /= yaw_slider.size.x
@@ -242,19 +264,19 @@ func _on_resize_button_gui_input(event: InputEvent):
 		return
 	if event is InputEventMouseMotion:
 		custom_maximum_size.x = max(custom_minimum_size.x, custom_maximum_size.x + event.relative.x)
-		if res_button.is_pressed():
-			_viewport_res.bind(true).call_deferred()
+		if not res_button.is_pressed():
+			_viewport_res.call_deferred()
 
 func _on_resolution_button_toggled(toggled_on):
 	_viewport_res(toggled_on)
 
 func _viewport_res(high_res: bool = res_button.is_pressed()):
 	if high_res:
-		viewport.size = Vector2(visualizer.size.x, visualizer.size.x * 128.0/200.0)
+		visualizer.stretch_shrink = 1
+	elif SettingsHandler.crunch_image:
+		visualizer.stretch_shrink = maxi(int(2 * visualizer.size.x / 200.0), 1)
 	else:
-		viewport.size = Vector2i(100, 64) if (
-			SettingsHandler.crunch_image
-		) else Vector2i(200, 128)
+		visualizer.stretch_shrink = maxi(int(visualizer.size.x / 200.0), 1)
 
 func _on_center_button_pressed():
 	yaw_slider.value = 0
@@ -272,4 +294,4 @@ func _calc_center_button_enabled():
 	)
 
 func _on_copy_button_pressed():
-	DisplayServer.clipboard_set(current_data.to_signal_string() if current_data else "")
+	SigDB.copy_signals(current_data.to_signals())

@@ -1,5 +1,24 @@
 # Versions
 
+## --WIP-- Godot 4.8
+
+### Changes
+
+* Updated to Godot 4.8
+* Moved render (|-53) resize from with the buttons to the right side
+* Changed how |-53 scales to use a more built-in feature. As a side-effect, scaling the visual causes 'shimmering' because the resolution scales until an integer can split it.
+* Halved time it takes for tooltips to appear
+
+### Fixes
+
+* Updated systems to new DSCR changes. Numbers are now digit-by-digit, like in the game! Woo! Also, maximum signals have increased from 2000 to 3000.
+	* Numbers greater than 9 can still be sent by pipe-escaping
+	* `095` will send as `0, 9, 5`, which is three signals
+	* `|095` will send as `95` (9 * 10 + 5), which is one signal
+* Fixed poor performance of Library ([Phizilion](https://github.com/A5TR0spud/dscr_asterclient/commits?author=Phizilion))
+* Disable sorting autocomplete options by size, to allow fuzzy search to sort by its own metric. (Sugar)
+* Fixed image fresnel psuedo-shading in orthographic view pointing at the camera instead of in the direction opposite the camera's direction
+
 ## 0.12.0: Library 2.0
 
 ### ⚠️ ¡! |-230 |-145 ¡! WARNING ¡! UWAGA ¡! AVERTISSEMENT ¡! ОСТОРОЖНО ¡! ⚠️

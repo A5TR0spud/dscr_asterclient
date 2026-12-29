@@ -1,5 +1,7 @@
 shader_type spatial;
-render_mode unshaded, cull_back;
+render_mode unshaded;
+
+instance uniform bool orthographic = false;
 
 float fresnel(float amount, vec3 normal, vec3 view)
 {
@@ -7,6 +9,7 @@ float fresnel(float amount, vec3 normal, vec3 view)
 }
 void fragment()
 {
-	float basic_fresnel = 1.0 - fresnel(0.5, NORMAL, VIEW);
+	vec3 dir = orthographic ? vec3(0.0, 0.0, 1.0) : VIEW;
+	float basic_fresnel = 1.0 - fresnel(0.5, NORMAL, dir);
 	ALBEDO = COLOR.rgb * basic_fresnel;
 }
